@@ -20,7 +20,7 @@ def _build(**kw):
 
 def test_every_session_in_exactly_one_group():
     groups = load_chat_groups(GROUPS)
-    owner = check_groups(groups, {"cp-hoplon_doha-0001", "cp-hoplon_doha-0002", "cp-hoplon_doha-0003"})
+    owner = check_groups(groups, {"cp-hoplon_doha-0001", "cp-hoplon_doha-0002", "cp-hoplon_doha-0003", "cp-hoplon_doha-0004"})
     assert owner["cp-hoplon_doha-0002"] == owner["cp-hoplon_doha-0003"]  # same chat (D-2026-12-21c-4, f)
     assert owner["cp-hoplon_doha-0001"] != owner["cp-hoplon_doha-0002"]
     with pytest.raises(FreezeError, match="without a chat group"):

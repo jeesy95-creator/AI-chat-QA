@@ -8,16 +8,30 @@
   "groups": [
     {
       "group_id": "CG-001",
-      "sessions": ["cp-hoplon_doha-0001"],
+      "sessions": [
+        "cp-hoplon_doha-0001"
+      ],
       "relation_status": "UNCONFIRMED",
       "basis": "다른 세션과의 관계가 확인되지 않음. 병합 근거가 없어 별도 그룹으로 둠",
       "merged_into": null
     },
     {
       "group_id": "CG-002",
-      "sessions": ["cp-hoplon_doha-0002", "cp-hoplon_doha-0003"],
+      "sessions": [
+        "cp-hoplon_doha-0002",
+        "cp-hoplon_doha-0003"
+      ],
       "relation_status": "CONFIRMED",
       "basis": "같은 채팅의 연속 구간(D-2026-12-21c-4, D-2026-12-21f). cp-0002 시작 이전 구간은 미제공",
+      "merged_into": null
+    },
+    {
+      "group_id": "CG-003",
+      "sessions": [
+        "cp-hoplon_doha-0004"
+      ],
+      "relation_status": "CONFIRMED",
+      "basis": "WHIF 실제 플레이 로그. 창작자 확인 '완전 새로운 플랫폼'(D-2026-12-22d-1): cp-0001~0003과 다른 채팅(INDEPENDENT). 동결 전 노출 없음(D-2026-12-22d-2)",
       "merged_into": null
     }
   ]

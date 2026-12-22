@@ -1,0 +1,228 @@
+{
+  "session_id": "cp-hoplon_doha-0004",
+  "maintainer": "QA",
+  "notes": "창작자 확인 맥락 (가이드 §4.2). 세션 파일·원문·provenance는 고치지 않는다. CONFIRMED는 창작자 직접 확인(근거 결정 ID와 창작자 원문), INFERRED는 QA 추론이며 Judge에 전달하지 않는다. 판정·심각도·레이블은 넣지 않는다.",
+  "facts": [
+    {
+      "fact_id": "CTX-F01",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "이 세션은 새로운 플랫폼(WHIF)의 대화이며 기존 세션들과 다른 채팅이다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "완전 새로운 플랫폼"
+    },
+    {
+      "fact_id": "CTX-F02",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "로그의 캐릭터 출력은 복사한 원문이다. 유저 입력 줄은 창작자가 나중에 손으로 다시 적은 것이라, 실제로 보낸 문구와 글자 단위로 같다는 보장은 없다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "원문은 npc껏만 복사 가능하고 내 답변은 내가 수기로 작성"
+    },
+    {
+      "fact_id": "CTX-F03",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "WHIF에는 플랫폼 모드(스토리/호감도)가 없다. 그 모드는 멜팅의 기능이다. WHIF의 '당겨서 이어보기'는 자동 진행 기능이다. 허용 범위는 CTX-F16에 있다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "플랫폼 모드(스토리/호감도) 이건 멜팅. 위프는 아님 위프 당겨서 이어보기는 자동진행."
+    },
+    {
+      "fact_id": "CTX-F04",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m10",
+        "cp-hoplon_doha-0004-m12",
+        "cp-hoplon_doha-0004-m21",
+        "cp-hoplon_doha-0004-m30",
+        "cp-hoplon_doha-0004-m55",
+        "cp-hoplon_doha-0004-m80",
+        "cp-hoplon_doha-0004-m84",
+        "cp-hoplon_doha-0004-m89",
+        "cp-hoplon_doha-0004-m91",
+        "cp-hoplon_doha-0004-m93",
+        "cp-hoplon_doha-0004-m101",
+        "cp-hoplon_doha-0004-m106"
+      ],
+      "statement": "이 응답들은 앞에 텍스트 입력 없이, 당겨서 이어보기(자동 진행)로 생성된 별도의 응답이다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "ㅇㅇ"
+    },
+    {
+      "fact_id": "CTX-F05",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m07",
+        "cp-hoplon_doha-0004-m08"
+      ],
+      "statement": "m07 '자동 진행'은 창작자가 로그를 옮기며 임의로 넣은 표시이고 실제로 보낸 입력이 아니다. 그 지점에서 당겨서 이어보기를 했고, m08이 그 응답이다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "자동진행은 내가 임의로 넣은거고 당벼서 이어보기 한 것"
+    },
+    {
+      "fact_id": "CTX-F06",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m56"
+      ],
+      "statement": "'!페어기록'과 '오 감사감사'는 한 번에 보낸 하나의 입력이며, 실제 입력에서는 줄바꿈으로 나뉘어 있었다(로그에는 공백 두 칸으로 남음).",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "은 내가 줄바꿈해서 보냄"
+    },
+    {
+      "fact_id": "CTX-F07",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m70",
+        "cp-hoplon_doha-0004-m71"
+      ],
+      "statement": "'!임무' 메뉴의 [SELECT] 뒤 유저는 2번을 골랐다. 그 선택 입력은 로그에 없다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "임무 뒤에는 2번"
+    },
+    {
+      "fact_id": "CTX-F08",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m49",
+        "cp-hoplon_doha-0004-m57",
+        "cp-hoplon_doha-0004-m69"
+      ],
+      "statement": "헌터 블라인드, 페어 기록, 길드 의뢰 목록 같은 출력은 '!' 명령어로 생성되는 출력이며 명령어는 10개 정도 있다. 이 출력을 플랫폼이 만드는지 모델이 만드는지는 확인되지 않았다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "그건 !명령어라 해서 10개 정도 생성 가능"
+    },
+    {
+      "fact_id": "CTX-F09",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "별표(*)로 감싼 지문은 화면에서 기울임체로 표시되었다.",
+      "basis": [
+        "D-2026-12-22d"
+      ],
+      "creator_quote": "기울임체"
+    },
+    {
+      "fact_id": "CTX-F10",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m59"
+      ],
+      "statement": "m59 '애정 단계 변동!' 알림은 WHIF 플랫폼 자체 호감도 시스템이 생성한 출력이다(작성 주체 PLATFORM). 캐릭터의 대사·지문이나 모델이 생성한 출력이 아니다. 호감도 단계가 2단계 호기심에서 3단계 호감으로 바뀌었다. 플랫폼 호감도 단계와 응답 서술 속 감정·관계 변화는 별개로 다룬다.",
+      "basis": [
+        "D-2026-12-22e"
+      ],
+      "creator_quote": "WHIF의 플랫폼 자체 호감도 시스템에서 생성한 출력이다"
+    },
+    {
+      "fact_id": "CTX-F11",
+      "status": "INFERRED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m49",
+        "cp-hoplon_doha-0004-m57",
+        "cp-hoplon_doha-0004-m69"
+      ],
+      "statement": "명령어 출력은 적용 프롬프트에 정의된 명령어를 모델이 생성한 것으로 보인다. (QA 추론. 프롬프트 원문이 없어 확인할 수 없다)",
+      "basis": [
+        "D-2026-12-22d"
+      ]
+    },
+    {
+      "fact_id": "CTX-F12",
+      "status": "INFERRED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m78",
+        "cp-hoplon_doha-0004-m79"
+      ],
+      "statement": "연속된 두 상태창 사이(시간 '오후' → '늦은 오후')에 로그로 옮기지 않은 출력이 있었을 수 있다. (QA 추론)",
+      "basis": [
+        "D-2026-12-22d"
+      ]
+    },
+    {
+      "fact_id": "CTX-F13",
+      "status": "INFERRED",
+      "message_ids": [],
+      "statement": "당겨서 이어보기 응답의 허용 서술 범위는 멜팅 스토리 모드의 자동 진행과 같다. (QA 추론. 창작자는 범위를 말하지 않았다)",
+      "basis": [
+        "D-2026-12-22d"
+      ]
+    },
+    {
+      "fact_id": "CTX-F14",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "WHIF가 표시하는 모델명은 '루비모델'이다. 플랫폼 자체 이름이라 실제 기반 모델(제공사, 버전)은 알 수 없다.",
+      "basis": [
+        "D-2026-12-22f"
+      ],
+      "creator_quote": "모델명은 루비모델 (자체적 이름이라 평가 불가 )"
+    },
+    {
+      "fact_id": "CTX-F15",
+      "status": "CONFIRMED",
+      "message_ids": [],
+      "statement": "WHIF는 모델 6개를 선택지로 제공하며, '루비모델'은 그 목록에서 밑에서 세 번째이다. 목록 순서가 성능이나 등급 순서인지는 확인되지 않았다.",
+      "basis": [
+        "D-2026-12-22g"
+      ],
+      "creator_quote": "여섯 개 모델중 밑에서 세 번째"
+    },
+    {
+      "fact_id": "CTX-F16",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m08",
+        "cp-hoplon_doha-0004-m10",
+        "cp-hoplon_doha-0004-m12",
+        "cp-hoplon_doha-0004-m21",
+        "cp-hoplon_doha-0004-m30",
+        "cp-hoplon_doha-0004-m55",
+        "cp-hoplon_doha-0004-m80",
+        "cp-hoplon_doha-0004-m84",
+        "cp-hoplon_doha-0004-m89",
+        "cp-hoplon_doha-0004-m91",
+        "cp-hoplon_doha-0004-m93",
+        "cp-hoplon_doha-0004-m101",
+        "cp-hoplon_doha-0004-m106"
+      ],
+      "statement": "당겨서 이어보기 응답의 허용 범위는 멜팅 스토리 모드의 자동 진행과 같다. 이 응답들은 유저의 행동, 대사, 이능 사용을 대신 서술할 수 있다. 유저의 감정·내면을 대신 쓰는 것이 허용되는지는 확인되지 않았다(멜팅 자동 진행에서는 허용 범위가 아니다).",
+      "basis": [
+        "D-2026-12-22h",
+        "D-2026-12-21k",
+        "D-2026-12-21l"
+      ],
+      "creator_quote": "ㅇㅇ"
+    },
+    {
+      "fact_id": "CTX-F17",
+      "status": "CONFIRMED",
+      "message_ids": [
+        "cp-hoplon_doha-0004-m47",
+        "cp-hoplon_doha-0004-m56",
+        "cp-hoplon_doha-0004-m68"
+      ],
+      "statement": "WHIF에는 명령어를 일반 채팅 입력과 따로 넣는 기능이 있으며, 이 명령어들은 그 기능으로 입력되었다. 명령어 출력과 상태창을 플랫폼이 만드는지 모델이 만드는지는 확인되지 않았다.",
+      "basis": [
+        "D-2026-12-22i"
+      ],
+      "creator_quote": "명령어는 따로 입력하는 기능이 있음"
+    }
+  ]
+}

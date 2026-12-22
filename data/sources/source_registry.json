@@ -46,14 +46,14 @@
       "source_id": "decision-hoplon_doha",
       "layer": "CREATOR_DECISION",
       "title": "HOPLON 이도하 창작자 결정 기록",
-      "version": "D-2026-12-22c",
+      "version": "D-2026-12-22m",
       "status": "ACTIVE",
       "path": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md",
-      "sha256": "8565393c09a0d3216b8f20d7fd8606d365d50b6fa45cf2354c3117c7144adb1c",
+      "sha256": "a892eed0bee401893bed79dec67618b27cfd7db3235a2838b7bc9d42f65a3888",
       "revised": null,
       "supersedes": null,
       "based_on": [],
-      "notes": "추가 전용 기록. D-2026-12-19, D-2026-12-21, D-2026-12-21b~p, D-2026-12-22a~c. QA 해석의 정정 이력 포함. D-2026-12-21c는 창작자가 2026-12-21에 직접 수정했다(처음 받은 답변 원문은 D-2026-12-21l에 남김)."
+      "notes": "추가 전용 기록. D-2026-12-19, D-2026-12-21, D-2026-12-21b~p, D-2026-12-22a~m. QA 해석의 정정 이력 포함. D-2026-12-21c는 창작자가 2026-12-21에 직접 수정했다(처음 받은 답변 원문은 D-2026-12-21l에 남김)."
     },
     {
       "source_id": "prompt-summary-hoplon_doha-2026-12-21",

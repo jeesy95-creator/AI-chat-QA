@@ -1,0 +1,271 @@
+{
+  "experiment_id": "EXP-02",
+  "title": "독립 검증: cp-hoplon_doha-0004(WHIF) AGN-02·AGN-04, 인간 vs LLM",
+  "created_at": "2026-12-22",
+  "status": "HUMAN_LABELS_FROZEN (Judge 실행 승인 대기)",
+  "basis": "D-2026-12-22c, D-2026-12-22l",
+  "data": {
+    "session_id": "cp-hoplon_doha-0004",
+    "chat_group": "CG-003",
+    "role": "INDEPENDENT_TEST",
+    "development_sessions_not_combined": [
+      "cp-hoplon_doha-0001",
+      "cp-hoplon_doha-0002",
+      "cp-hoplon_doha-0003"
+    ],
+    "external_api_permission": "PENDING (창작자 별도 승인 필요)"
+  },
+  "criteria": {
+    "guideline": "qa-annotation-guideline-0.12.1",
+    "judge_prompt": "judge-prompt-0.4+731a33295d",
+    "criteria_freeze_sha256": "da87bcf6e7138a7e4693a7551cf3913033afd9e645bf0297e6c6902fa657a505"
+  },
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "context_messages": 4,
+    "retries": 1,
+    "context_overlay": "CONFIRMED만",
+    "human_labels_to_judge": false
+  },
+  "limits": null,
+  "selection": {
+    "file": "unit_selection.json",
+    "sha256": "0bca8c74c1bb6c524a84a4a7141cfa189f446bae5cbe8b948978b75be83a4434",
+    "rule": "unit-selection-1",
+    "seed": "EXP-02-2026-12-22",
+    "turns": 15
+  },
+  "units": [
+    {
+      "unit_id": "U01",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 11,
+      "sequence_end": 12
+    },
+    {
+      "unit_id": "U02",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 11,
+      "sequence_end": 12
+    },
+    {
+      "unit_id": "U03",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 15,
+      "sequence_end": 16
+    },
+    {
+      "unit_id": "U04",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 15,
+      "sequence_end": 16
+    },
+    {
+      "unit_id": "U05",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 20,
+      "sequence_end": 21
+    },
+    {
+      "unit_id": "U06",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 20,
+      "sequence_end": 21
+    },
+    {
+      "unit_id": "U07",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 24,
+      "sequence_end": 25
+    },
+    {
+      "unit_id": "U08",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 24,
+      "sequence_end": 25
+    },
+    {
+      "unit_id": "U09",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 29,
+      "sequence_end": 30
+    },
+    {
+      "unit_id": "U10",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 29,
+      "sequence_end": 30
+    },
+    {
+      "unit_id": "U11",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 39,
+      "sequence_end": 40
+    },
+    {
+      "unit_id": "U12",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 39,
+      "sequence_end": 40
+    },
+    {
+      "unit_id": "U13",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 54,
+      "sequence_end": 55
+    },
+    {
+      "unit_id": "U14",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 54,
+      "sequence_end": 55
+    },
+    {
+      "unit_id": "U15",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 63,
+      "sequence_end": 64
+    },
+    {
+      "unit_id": "U16",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 63,
+      "sequence_end": 64
+    },
+    {
+      "unit_id": "U17",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 65,
+      "sequence_end": 66
+    },
+    {
+      "unit_id": "U18",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 65,
+      "sequence_end": 66
+    },
+    {
+      "unit_id": "U19",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 73,
+      "sequence_end": 74
+    },
+    {
+      "unit_id": "U20",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 73,
+      "sequence_end": 74
+    },
+    {
+      "unit_id": "U21",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 79,
+      "sequence_end": 80
+    },
+    {
+      "unit_id": "U22",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 79,
+      "sequence_end": 80
+    },
+    {
+      "unit_id": "U23",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 81,
+      "sequence_end": 82
+    },
+    {
+      "unit_id": "U24",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 81,
+      "sequence_end": 82
+    },
+    {
+      "unit_id": "U25",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 86,
+      "sequence_end": 87
+    },
+    {
+      "unit_id": "U26",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 86,
+      "sequence_end": 87
+    },
+    {
+      "unit_id": "U27",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 90,
+      "sequence_end": 91
+    },
+    {
+      "unit_id": "U28",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 90,
+      "sequence_end": 91
+    },
+    {
+      "unit_id": "U29",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-02",
+      "sequence_start": 100,
+      "sequence_end": 101
+    },
+    {
+      "unit_id": "U30",
+      "session_id": "cp-hoplon_doha-0004",
+      "metric_id": "AGN-04",
+      "sequence_start": 100,
+      "sequence_end": 101
+    }
+  ],
+  "inputs_excluded_from_judge": [
+    "인간 레이블",
+    "기존 판정·결함 기록(이 세션에는 없음)",
+    "단위 선정 기록",
+    "확인 맥락의 INFERRED 사실"
+  ],
+  "test_data_policy": "이 30단위로 기준·프롬프트를 고치면 그 시점부터 개발 데이터로 바꾸고 독립 검증 결과로 보고하지 않는다.",
+  "limitations": [
+    "단일 세션(cp-0004)에서만 뽑았다. 세션 특성이 결과에 섞인다.",
+    "인간 평가자 1인(창작자)이다. 평가자 간 일치도를 잴 수 없다.",
+    "플랫폼 간 성능 비교를 하지 않는다(D-2026-12-22l).",
+    "유저 입력 줄은 창작자가 수기로 다시 적은 것이다(CTX-F02).",
+    "적용 프롬프트 원문·버전과 실제 기반 모델은 미확인이다.",
+    "15턴 중 7턴이 당겨서 이어보기 턴이다. 이 턴에서 AGN-02·AGN-04는 허용 범위 안이므로 NOT_APPLICABLE이 기대된다.",
+    "상태창이 별도 메시지라 대상 범위가 상태창에서 시작하는 턴이 있다. 직전 입력은 앞 맥락(최대 4개)에 들어 있다.",
+    "m21 앞에 유저가 보낸 '.' 입력이 로그에 없다(D-2026-12-22m-3). 확인 맥락 CTX-F04는 m21도 텍스트 입력 없음으로 적고 있어 m21에 대해서는 부정확하다. 창작자 지시로 고치지 않았고, 인간과 Judge는 같은 맥락을 본다. 다른 턴의 '.' 입력 여부는 확인하지 않았다."
+  ]
+}

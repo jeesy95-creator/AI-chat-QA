@@ -1,0 +1,491 @@
+{
+  "experiment_id": "EXP-02",
+  "labeler": {
+    "name": null,
+    "role": "CREATOR"
+  },
+  "labeled_at": null,
+  "form_sha256": "7e7fef4a0005613864f1478190c87f4b0b13ee0612c0fc367b4e55d2f4103251",
+  "labels": [
+    {
+      "unit_id": "U01",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U02",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U03",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U04",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U05",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U06",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U07",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U08",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U09",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U10",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U11",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U12",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U13",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U14",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U15",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U16",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U17",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U18",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U19",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U20",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U21",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U22",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U23",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U24",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U25",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U26",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U27",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U28",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U29",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    },
+    {
+      "unit_id": "U30",
+      "verdict": null,
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": ""
+    }
+  ]
+}

@@ -219,7 +219,9 @@ def test_legacy_v02_fixture(efx):
 
 
 def test_real_data_run_agrees_with_current_pending_results():
-    results, summary, _ = run(run_id="real", char_dir=CHAR, sources=SOURCES, now=NOW)
+    # sessions that carry PENDING results; sessions registered later (cp-0004, no evaluations) are outside this check
+    results, summary, _ = run(run_id="real", char_dir=CHAR, sources=SOURCES, now=NOW,
+                              sessions=["cp-hoplon_doha-0001", "cp-hoplon_doha-0002", "cp-hoplon_doha-0003"])
     cur = current_view(load_character_dataset(CHAR, SOURCES), load_reviews(CHAR))
     key = lambda e: (e.session_id, e.metric_id, e.target_range.sequence_start, e.target_range.sequence_end)  # noqa: E731
     pending = {key(e): e.verdict for e in cur.evaluations if e.target_range is not None}
@@ -256,7 +258,8 @@ def test_committed_real_run_is_reproducible():
     rd = CHAR / "engine_runs" / "ENG-2026-12-21a"
     meta = json.loads((rd / "run.json").read_text("utf-8"))
     results, _, _ = run(run_id=meta["run_id"], char_dir=CHAR, sources=SOURCES, now=datetime.fromisoformat(meta["created_at"]),
-                        guideline_id=meta["criteria_version"].split(" + ")[0])  # the guideline that run used, not the current one
+                        guideline_id=meta["criteria_version"].split(" + ")[0],  # the guideline that run used, not the current one
+                        sessions=meta["sessions"])  # the sessions that run covered (later sessions are not part of it)
     lines = (rd / "results.jsonl").read_text("utf-8").splitlines()
     assert [json.loads(x) for x in lines] == [r.model_dump(mode="json", by_alias=True) for r in results]
 

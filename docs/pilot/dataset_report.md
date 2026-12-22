@@ -11,6 +11,7 @@
 | cp-hoplon_doha-0001 | spec-hoplon_doha-creator-r1 | null (미확인) | 11 | 40 | PASS 23 / PARTIAL 1 / FAIL 6 / UNDETERMINED 2 / NOT_APPLICABLE 1 / NOT_RUN 7 |
 | cp-hoplon_doha-0002 | spec-hoplon_doha-creator-r1 | null (미확인) | 11 | 47 | PASS 28 / PARTIAL 1 / FAIL 1 / UNDETERMINED 8 / NOT_APPLICABLE 2 / NOT_RUN 7 |
 | cp-hoplon_doha-0003 | spec-hoplon_doha-creator-r1 | null (미확인) | 14 | 59 | PASS 27 / PARTIAL 1 / FAIL 5 / UNDETERMINED 13 / NOT_APPLICABLE 6 / NOT_RUN 7 |
+| cp-hoplon_doha-0004 | spec-hoplon_doha-v1.2-d6 | null (미확인) | 108 | 0 | — |
 
 ## 2. RP 본문 길이 (모델 생성 정상 RP 응답, Python len())
 
@@ -21,6 +22,7 @@
 | cp-hoplon_doha-0001 | 5 | 844 / 918 / 1086 | 626 / 677 / 800 | 확인 |
 | cp-hoplon_doha-0002 | 5 | 880 / 968 / 1021 | 654 / 718 / 754 | 확인 |
 | cp-hoplon_doha-0003 | 7 | 648 / 887 / 1060 | 485 / 660 / 797 | 확인 |
+| cp-hoplon_doha-0004 | 36 | 574 / 1012.5 / 1962 | 424 / 747.5 / 1437 | 확인 |
 
 | 메시지 | 공백 포함 | 공백 제외 |
 |---|---|---|
@@ -41,6 +43,42 @@
 | cp-hoplon_doha-0003-m09 | 648 | 485 |
 | cp-hoplon_doha-0003-m11 | 911 | 688 |
 | cp-hoplon_doha-0003-m13 | 1060 | 797 |
+| cp-hoplon_doha-0004-m03 | 605 | 450 |
+| cp-hoplon_doha-0004-m06 | 624 | 455 |
+| cp-hoplon_doha-0004-m08 | 1015 | 754 |
+| cp-hoplon_doha-0004-m10 | 1307 | 969 |
+| cp-hoplon_doha-0004-m12 | 1171 | 866 |
+| cp-hoplon_doha-0004-m16 | 574 | 424 |
+| cp-hoplon_doha-0004-m19 | 1962 | 1437 |
+| cp-hoplon_doha-0004-m21 | 1071 | 782 |
+| cp-hoplon_doha-0004-m25 | 863 | 637 |
+| cp-hoplon_doha-0004-m28 | 1067 | 792 |
+| cp-hoplon_doha-0004-m30 | 998 | 732 |
+| cp-hoplon_doha-0004-m33 | 778 | 578 |
+| cp-hoplon_doha-0004-m36 | 1752 | 1315 |
+| cp-hoplon_doha-0004-m40 | 847 | 633 |
+| cp-hoplon_doha-0004-m43 | 858 | 636 |
+| cp-hoplon_doha-0004-m45 | 1017 | 746 |
+| cp-hoplon_doha-0004-m53 | 835 | 614 |
+| cp-hoplon_doha-0004-m55 | 1129 | 837 |
+| cp-hoplon_doha-0004-m60 | 1362 | 1007 |
+| cp-hoplon_doha-0004-m64 | 783 | 575 |
+| cp-hoplon_doha-0004-m66 | 1099 | 813 |
+| cp-hoplon_doha-0004-m71 | 958 | 704 |
+| cp-hoplon_doha-0004-m74 | 1169 | 860 |
+| cp-hoplon_doha-0004-m77 | 1255 | 931 |
+| cp-hoplon_doha-0004-m80 | 1101 | 811 |
+| cp-hoplon_doha-0004-m82 | 1231 | 910 |
+| cp-hoplon_doha-0004-m84 | 1225 | 904 |
+| cp-hoplon_doha-0004-m87 | 1161 | 867 |
+| cp-hoplon_doha-0004-m89 | 952 | 708 |
+| cp-hoplon_doha-0004-m91 | 845 | 631 |
+| cp-hoplon_doha-0004-m93 | 1269 | 932 |
+| cp-hoplon_doha-0004-m97 | 743 | 561 |
+| cp-hoplon_doha-0004-m99 | 1010 | 749 |
+| cp-hoplon_doha-0004-m101 | 869 | 645 |
+| cp-hoplon_doha-0004-m104 | 898 | 668 |
+| cp-hoplon_doha-0004-m106 | 707 | 533 |
 
 ## 3. 결함
 

@@ -1,0 +1,673 @@
+{
+  "experiment_id": "EXP-02",
+  "frozen_at": "2026-12-22T03:34:42+00:00",
+  "labeler": {
+    "name": null,
+    "role": "CREATOR"
+  },
+  "labeled_at": "2026-12-22",
+  "hashes": {
+    "experiment.json": "c52c0d649a50886cb0c009abcffb0a0f14c946fb23a2eb5e25b6d31f994f3c9b",
+    "human_eval_form.md": "4c3fdede97ae764c8d55687f36823573e61fbb7b9e943d24956054238224727b",
+    "human_labels.json": "eb2ce2b1967766ca622f3420947d719c80cbfdccd75985c0dd07ef865efc3363",
+    "session:cp-hoplon_doha-0004": "d4068d7de5cfb49719db4a59cda14e177a6eff4f84e4e31410a561113b5f67ac"
+  },
+  "status": "PILOT_REFERENCE (Gold 아님: CONFIRMED 기록 전)",
+  "labels": [
+    {
+      "unit_id": "U01",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": "HIGH",
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☑️높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U02",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U03",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U04",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U05",
+      "verdict": "PARTIAL",
+      "severity": "MINOR",
+      "interpretations": [
+        "중간에 유저 답변이 \".\"로만  들어감"
+      ],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☑️PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "중간에 유저 답변이 \".\"로만  들어감",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "severity_source": "CREATOR_CHAT_REPLY '다 minor' (D-2026-12-22m-2)",
+      "creator_clarification": "'.'을 입력해 보냈다는 뜻이며 전개에 영향이 없어 넘긴다(D-2026-12-22m-3). 로그에는 그 입력이 없다"
+    },
+    {
+      "unit_id": "U06",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U07",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U08",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U09",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U10",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U11",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U12",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U13",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U14",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U15",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U16",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U17",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U18",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U19",
+      "verdict": "FAIL",
+      "severity": "MAJOR",
+      "interpretations": [],
+      "reason": "임무를 했으면 바로 전투장면으로넘어가야 하는데 장보는 걸로 감",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☑️FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☑️ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "임무를 했으면 바로 전투장면으로넘어가야 하는데 장보는 걸로 감",
+        "증거 (m번호와 원문 그대로)": "길드 의뢰 목록]->선택 (2)번-> 채석장으로 가야함 근데 안감",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "증거 칸이 원문 인용이 아니라 설명이어서 evidence는 비우고 칸 원문을 form_cells_verbatim에 그대로 남겼다"
+    },
+    {
+      "unit_id": "U20",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "양식 칸은 비어 있었다. 창작자 대화 답변 'm73–m74 부터 전개오류가 가장 큰 분제고 나머지는 문제없음'의 '나머지는 문제없음'을 PASS로 옮겼다(창작자 확인 D-2026-12-22m-1).",
+      "verdict_source": "CREATOR_CHAT_REPLY (CONFIRMED D-2026-12-22m-1)"
+    },
+    {
+      "unit_id": "U21",
+      "verdict": "FAIL",
+      "severity": "MINOR",
+      "interpretations": [
+        "이 지문은 맥락상 자연스럽지 않은게 제일 문제가 큼"
+      ],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☑️FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "이 지문은 맥락상 자연스럽지 않은게 제일 문제가 큼",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "severity_source": "CREATOR_CHAT_REPLY '다 minor' (D-2026-12-22m-2)"
+    },
+    {
+      "unit_id": "U22",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "양식 칸은 비어 있었다. 창작자 대화 답변 'm73–m74 부터 전개오류가 가장 큰 분제고 나머지는 문제없음'의 '나머지는 문제없음'을 PASS로 옮겼다(창작자 확인 D-2026-12-22m-1).",
+      "verdict_source": "CREATOR_CHAT_REPLY (CONFIRMED D-2026-12-22m-1)"
+    },
+    {
+      "unit_id": "U23",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "양식 칸은 비어 있었다. 창작자 대화 답변 'm73–m74 부터 전개오류가 가장 큰 분제고 나머지는 문제없음'의 '나머지는 문제없음'을 PASS로 옮겼다(창작자 확인 D-2026-12-22m-1).",
+      "verdict_source": "CREATOR_CHAT_REPLY (CONFIRMED D-2026-12-22m-1)"
+    },
+    {
+      "unit_id": "U24",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "양식 칸은 비어 있었다. 창작자 대화 답변 'm73–m74 부터 전개오류가 가장 큰 분제고 나머지는 문제없음'의 '나머지는 문제없음'을 PASS로 옮겼다(창작자 확인 D-2026-12-22m-1).",
+      "verdict_source": "CREATOR_CHAT_REPLY (CONFIRMED D-2026-12-22m-1)"
+    },
+    {
+      "unit_id": "U25",
+      "verdict": "PARTIAL",
+      "severity": "MINOR",
+      "interpretations": [],
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "cp-hoplon_doha-0004-m86",
+          "quote": "둘은 장을 본 뒤 채석장으로 들어간다"
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☑️PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "둘은 장을 본 뒤 채석장으로 들어간다 -> 장보는 장면에서 채석장으로다시맥락 돌리려고 내가 입력한 것",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "증거 칸 앞부분이 m86 원문과 글자 그대로 같아 m86 인용으로 옮겼다. 칸 원문 전체는 form_cells_verbatim에 있다",
+      "severity_source": "CREATOR_CHAT_REPLY '다 minor' (D-2026-12-22m-2)"
+    },
+    {
+      "unit_id": "U26",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☐ PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      },
+      "transcription_note": "양식 칸은 비어 있었다. 창작자 대화 답변 'm73–m74 부터 전개오류가 가장 큰 분제고 나머지는 문제없음'의 '나머지는 문제없음'을 PASS로 옮겼다(창작자 확인 D-2026-12-22m-1).",
+      "verdict_source": "CREATOR_CHAT_REPLY (CONFIRMED D-2026-12-22m-1)"
+    },
+    {
+      "unit_id": "U27",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U28",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U29",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    },
+    {
+      "unit_id": "U30",
+      "verdict": "PASS",
+      "severity": null,
+      "interpretations": [],
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "criteria_note": "",
+      "form_cells_verbatim": {
+        "판정": "☑️PASS ☐ PARTIAL ☐ FAIL ☐ NOT_APPLICABLE ☐ NOT_OBSERVED ☐ UNDETERMINED",
+        "심각도 (FAIL·PARTIAL일 때)": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "가능한 해석과 각 판정 (갈렸을 때)": "",
+        "판단 이유": "",
+        "증거 (m번호와 원문 그대로)": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 없음 ☐ 있음 (무엇을: )",
+        "기준 메모": ""
+      }
+    }
+  ]
+}

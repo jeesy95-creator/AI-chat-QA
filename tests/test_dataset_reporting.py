@@ -50,7 +50,7 @@ def test_whole_dataset_is_consistent(bundle, registry, reviews):
             assert i.code == "EVALUATION_IN_MULTIPLE_DEFECTS" and any(d in i.message or d == i.object_id for d in old_defects), i
     assert {i.code for i in issues} <= {"DETERMINISTIC_MANUAL_APPLICATION", "EVALUATION_IN_MULTIPLE_DEFECTS"}
     # full history (originals + re-review records)
-    assert len(bundle.sessions) == 3 and len(bundle.evaluations) == 205 and len(bundle.defects) == 17
+    assert len(bundle.sessions) == 4 and len(bundle.evaluations) == 205 and len(bundle.defects) == 17
     assert {s.specification_id for s in bundle.specifications} == {
         "spec-hoplon_doha-creator-r1", "spec-hoplon_doha-v1.2-d1", "spec-hoplon_doha-v1.2-d2", "spec-hoplon_doha-v1.2-d3",
         "spec-hoplon_doha-v1.2-d4", "spec-hoplon_doha-v1.2-d5", "spec-hoplon_doha-v1.2-d6"}
@@ -80,7 +80,7 @@ def test_body_length_excludes_marked_status_window():
 def test_only_model_rp_is_measured(bundle):
     for s in bundle.sessions:
         ids = {m.message_id for m in model_rp_messages(s)}
-        assert len(ids) == {"cp-hoplon_doha-0003": 7}.get(s.session_id, 5)
+        assert len(ids) == {"cp-hoplon_doha-0003": 7, "cp-hoplon_doha-0004": 36}.get(s.session_id, 5)
         assert all(s.message_by_id(i).metadata["authorship"] == "MODEL_GENERATED" for i in ids)
 
 
