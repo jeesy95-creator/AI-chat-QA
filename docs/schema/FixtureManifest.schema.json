@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "DataOrigin": {
+      "description": "Provenance of a data object. SYNTHETIC must never pose as a real log.",
+      "enum": [
+        "SYNTHETIC",
+        "CREATOR_PROVIDED"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Metadata of a fixture directory.",
+  "properties": {
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "fixture_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Fixture Id",
+      "type": "string"
+    },
+    "notice": {
+      "minLength": 1,
+      "title": "Notice",
+      "type": "string"
+    },
+    "schema_version": {
+      "enum": [
+        "0.2",
+        "0.3"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "description",
+    "data_origin",
+    "notice"
+  ],
+  "title": "FixtureManifest",
+  "type": "object"
+}

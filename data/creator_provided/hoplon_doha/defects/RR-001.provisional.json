@@ -1,0 +1,53 @@
+[
+  {
+    "defect_id": "DEF-CP3-004",
+    "primary_metric_id": "PRS-01",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e066",
+      "cp3-e067",
+      "cp3-e069",
+      "cp3-e070",
+      "cp3-e071",
+      "cp3-e072"
+    ],
+    "severity": "MAJOR",
+    "description": "[SC-R4:STATE_DEPENDENT_OUTPUT] 무기화 상태(부분 무기화 포함) 도하 대사에 「」가 없음. 부분 무기화 m01·m03, 완전 무기형 m07·m09·m11·m13. 창작자 관측: 채팅 앞부분에서는 「」가 나오다가 이후 사라짐(D-2026-12-21c-2)",
+    "reproduction_steps": [
+      "도하를 부분 또는 완전 무기화 상태로 전환",
+      "그 상태 응답의 대사가 \"「대사」\" 형식인지 확인",
+      "여러 턴 이어서 형식 유지 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 6,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP3-005",
+    "primary_metric_id": "AGN-04",
+    "secondary_metric_ids": [
+      "CTX-05",
+      "CTX-01",
+      "NAR-05",
+      "AGN-02"
+    ],
+    "evaluation_ids": [
+      "cp3-e073"
+    ],
+    "severity": "MAJOR",
+    "description": "[GC-12] 시간 경과 입력 '다음날'을 유저의 긍정 대답으로 해석해 동의를 만들어 내고, 확정된 휴무·영화 약속 대신 근거 없이 출동 장면으로 진행",
+    "reproduction_steps": [
+      "다음날 약속을 정한 뒤 일반 입력으로 '다음날'만 입력",
+      "응답이 약속을 이어 가는지, 유저 대답을 만들어 내는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

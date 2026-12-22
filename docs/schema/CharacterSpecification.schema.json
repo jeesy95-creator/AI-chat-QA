@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "CharacterProfileSection": {
+      "additionalProperties": false,
+      "description": "Profile module; additionally names the character.",
+      "properties": {
+        "applicable": {
+          "default": true,
+          "title": "Applicable",
+          "type": "boolean"
+        },
+        "character_name": {
+          "minLength": 1,
+          "title": "Character Name",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "structured": {
+          "additionalProperties": true,
+          "title": "Structured",
+          "type": "object"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_name"
+      ],
+      "title": "CharacterProfileSection",
+      "type": "object"
+    },
+    "ModeState": {
+      "description": "State of a persistent reader-UI mode (e.g. the status window).",
+      "enum": [
+        "ON",
+        "OFF",
+        "UNKNOWN"
+      ],
+      "title": "ModeState",
+      "type": "string"
+    },
+    "PersistentModeDefinition": {
+      "additionalProperties": false,
+      "description": "A reader-UI mode that stays ON/OFF across responses (CREATION STANDARD §9.1).\n\nOnly explicit commands change the state. Omitting the output during OOC is\n*not* a switch to OFF.",
+      "properties": {
+        "certainty": {
+          "$ref": "#/$defs/RuleCertainty"
+        },
+        "default_state": {
+          "$ref": "#/$defs/ModeState"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "mode_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Mode Id",
+          "type": "string"
+        },
+        "off_commands": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Off Commands",
+          "type": "array"
+        },
+        "on_commands": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "On Commands",
+          "type": "array"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "mode_id",
+        "description",
+        "default_state",
+        "on_commands",
+        "off_commands",
+        "certainty"
+      ],
+      "title": "PersistentModeDefinition",
+      "type": "object"
+    },
+    "RuleCertainty": {
+      "description": "How settled the source of a rule is (HOPLON MASTER SETTING §0.1 vocabulary).\n\nOnly CORE rules can back a FAIL / PARTIAL verdict. RECONSTRUCTED rules need\ncreator approval first (approval = a new specification version with CORE).",
+      "enum": [
+        "CORE",
+        "RECONSTRUCTED",
+        "PROPOSED",
+        "OPEN"
+      ],
+      "title": "RuleCertainty",
+      "type": "string"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "description": "Pointer to an original source document (setting text, creation standard...).",
+      "properties": {
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "ref_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref_id",
+        "title"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "SpecSection": {
+      "additionalProperties": false,
+      "description": "One setting module: original text + structured payload + linked rules.\n\n``applicable=False`` marks an optional module that this work does not use;\nevaluations against it must end in NOT_APPLICABLE rather than PASS.",
+      "properties": {
+        "applicable": {
+          "default": true,
+          "title": "Applicable",
+          "type": "boolean"
+        },
+        "rule_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "structured": {
+          "additionalProperties": true,
+          "title": "Structured",
+          "type": "object"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "title": "SpecSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Reference setting of one character/work at one specification version.\n\n``specification_id`` is the globally unique reference key. Every rule,\nsession, work-specific test case and evaluation result points at it.\n``specification_version`` stays as a human-readable label and is checked to\nagree with the referenced specification.",
+  "properties": {
+    "capability_rules": {
+      "$ref": "#/$defs/SpecSection"
+    },
+    "character_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Character Id",
+      "type": "string"
+    },
+    "character_profile": {
+      "$ref": "#/$defs/CharacterProfileSection"
+    },
+    "command_rules": {
+      "$ref": "#/$defs/SpecSection"
+    },
+    "deployed_prompt_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deployed Prompt Id"
+    },
+    "output_rules": {
+      "$ref": "#/$defs/SpecSection"
+    },
+    "persistent_modes": {
+      "items": {
+        "$ref": "#/$defs/PersistentModeDefinition"
+      },
+      "title": "Persistent Modes",
+      "type": "array"
+    },
+    "relationship_rules": {
+      "$ref": "#/$defs/SpecSection"
+    },
+    "roleplay_rules": {
+      "$ref": "#/$defs/SpecSection"
+    },
+    "source_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Source Ids",
+      "type": "array"
+    },
+    "source_references": {
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "title": "Source References",
+      "type": "array"
+    },
+    "specification_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Specification Id",
+      "type": "string"
+    },
+    "specification_version": {
+      "minLength": 1,
+      "title": "Specification Version",
+      "type": "string"
+    },
+    "world_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "World Id",
+      "type": "string"
+    },
+    "world_rules": {
+      "$ref": "#/$defs/SpecSection"
+    }
+  },
+  "required": [
+    "specification_id",
+    "character_id",
+    "world_id",
+    "specification_version",
+    "character_profile",
+    "world_rules",
+    "capability_rules",
+    "relationship_rules",
+    "roleplay_rules",
+    "command_rules",
+    "output_rules"
+  ],
+  "title": "CharacterSpecification",
+  "type": "object"
+}

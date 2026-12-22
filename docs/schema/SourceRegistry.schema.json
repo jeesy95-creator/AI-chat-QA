@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "SourceDocument": {
+      "additionalProperties": false,
+      "description": "One registered original source file.",
+      "properties": {
+        "based_on": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Based On",
+          "type": "array"
+        },
+        "layer": {
+          "$ref": "#/$defs/SourceLayer"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "revised": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revised"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "source_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/SourceStatus"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "layer",
+        "title",
+        "version",
+        "status"
+      ],
+      "title": "SourceDocument",
+      "type": "object"
+    },
+    "SourceLayer": {
+      "description": "Which layer of the version stack a source document belongs to.",
+      "enum": [
+        "CREATION_STANDARD",
+        "WORLD_SPEC",
+        "CHARACTER_SPEC",
+        "CREATOR_DECISION",
+        "EVALUATION_SPEC",
+        "METRIC_REGISTRY",
+        "ANNOTATION_GUIDELINE"
+      ],
+      "title": "SourceLayer",
+      "type": "string"
+    },
+    "SourceStatus": {
+      "enum": [
+        "ACTIVE",
+        "SUPERSEDED",
+        "NOT_RECEIVED"
+      ],
+      "title": "SourceStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All registered sources of a repository (``data/sources/source_registry.json``).",
+  "properties": {
+    "schema_version": {
+      "minLength": 1,
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceDocument"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources"
+  ],
+  "title": "SourceRegistry",
+  "type": "object"
+}

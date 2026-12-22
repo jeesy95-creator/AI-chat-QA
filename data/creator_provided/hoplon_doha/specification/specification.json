@@ -1,0 +1,75 @@
+{
+  "specification_id": "spec-hoplon_doha-creator-r1",
+  "character_id": "hoplon_doha",
+  "world_id": "hoplon",
+  "specification_version": "creator-r1",
+  "character_profile": {
+    "applicable": true,
+    "text": "UNPROVIDED: 원본 설정이 제공되지 않음. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": [],
+    "character_name": "이도하"
+  },
+  "world_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: 원본 설정이 제공되지 않음. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "capability_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: 원본 설정이 제공되지 않음. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "relationship_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: 원본 설정이 제공되지 않음. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "roleplay_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: 원본 설정이 제공되지 않음. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "command_rules": {
+    "applicable": true,
+    "text": "창작자 확정: OOC 및 독자용 명령어 응답에는 상태창을 출력하지 않고, 일반 RP로 복귀하면 재개한다.",
+    "structured": {},
+    "rule_ids": [
+      "HOP-STATUS-NONE-OOC",
+      "HOP-STATUS-RESUME"
+    ]
+  },
+  "output_rules": {
+    "applicable": true,
+    "text": "창작자 확정: 정상 RP 응답은 상태창을 최하단에 정확히 1회 출력한다. 인간형 대사는 일반 따옴표, 무기형 대사는 「」. 화자 이름 표기는 필수가 아니다. 상태창의 구체적 형식은 미제공.",
+    "structured": {
+      "has_status_window": true,
+      "dialogue_format": {
+        "HUMAN": "DOUBLE",
+        "PARTIAL": "DOUBLE",
+        "FULL": "CORNER"
+      },
+      "main_character_name": "이도하",
+      "_basis": "창작자 규칙 1·4 (D-2026-12-19), 대사 형식 확정 D-2026-12-21g-2. 상태창 원문 형식은 미제공이라 탐지기(status_window)를 두지 않음"
+    },
+    "rule_ids": [
+      "HOP-STATUS-BOTTOM-ONCE",
+      "HOP-QUOTE-FORMAT"
+    ]
+  },
+  "source_references": [
+    {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-4",
+      "version": "r1"
+    }
+  ],
+  "source_ids": [
+    "decision-hoplon_doha"
+  ]
+}

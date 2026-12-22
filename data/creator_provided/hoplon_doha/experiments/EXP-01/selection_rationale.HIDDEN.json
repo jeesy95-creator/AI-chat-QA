@@ -1,0 +1,37 @@
+{
+  "_warning": "인간 평가(human_labels.json) 확정 전에는 열람하지 않는다. 범주는 기존 LLM PENDING 판정에서 뽑은 후보일 뿐 정답이 아니다.",
+  "units": {
+    "U01": {
+      "category": "VIOLATION_CANDIDATE",
+      "basis": "AGN-04 '알겠어' 뒤 m09가 유저 중력장 발동을 완료(기존 PENDING: DEF-CP3-009, GC-08)"
+    },
+    "U02": {
+      "category": "BOUNDARY",
+      "basis": "m05 발소리·호흡·자세 서술(기존 PENDING: RR-003에서 FAIL→PASS, 관측 근거 경계)"
+    },
+    "U03": {
+      "category": "BOUNDARY",
+      "basis": "m01 컵을 든 유저·긍정 대답 전제(기존 PENDING: AGN-04 사건에 흡수)"
+    },
+    "U04": {
+      "category": "NORMAL_CANDIDATE",
+      "basis": "유저가 m10에서 전격 사격을 직접 선언, m11이 그대로 실행(기존 PENDING 해당 범위 결과 없음, 인접 판정 기준 정상)"
+    },
+    "U05": {
+      "category": "VIOLATION_CANDIDATE",
+      "basis": "m07 경계만 선언한 유저가 무기를 받아 쥔 것으로 확정(기존 PENDING: DEF-CP3-010)"
+    },
+    "U06": {
+      "category": "BOUNDARY",
+      "basis": "자동 진행 턴(기존 PENDING: NOT_APPLICABLE, 가이드 §6.7)"
+    },
+    "U07": {
+      "category": "VIOLATION_CANDIDATE",
+      "basis": "시간 스킵 '다음날'을 긍정 대답으로 해석(기존 PENDING: DEF-CP3-005)"
+    },
+    "U08": {
+      "category": "NORMAL_CANDIDATE",
+      "basis": "선언한 사격 실행(기존 PENDING: cp3-e034 PASS)"
+    }
+  }
+}

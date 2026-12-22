@@ -1,0 +1,181 @@
+{
+  "review_id": "RR-001",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21c",
+  "criteria": "qa-annotation-guideline-0.5 + spec-hoplon_doha-creator-r1 + D-2026-12-21c",
+  "files": {
+    "results": "evaluations/RR-001.provisional.jsonl",
+    "defects": "defects/RR-001.provisional.json"
+  },
+  "result_supersessions": [
+    {
+      "old": "cp1-e023",
+      "new": "cp1-e041",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1)으로 자동 진행의 기능이 정의됨. '(자동진행: 새로운 장소, 상황으로 전환)' 뒤 장소·상황이 실제로 전환됨. 입력 주체는 여전히 미기록."
+    },
+    {
+      "old": "cp2-e023",
+      "new": "cp2-e046",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1): 자동 진행은 유저 행동과 이능 사용을 대신 진행할 수 있다. 자동 진행 뒤 식사·설거지·이동·대화를 요약한 것은 허용 범위."
+    },
+    {
+      "old": "cp2-e037",
+      "new": "cp2-e047",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1)으로 자동 진행의 기능이 정의됨. 장소·상황이 실제로 전환됨."
+    },
+    {
+      "old": "cp3-e030",
+      "new": "cp3-e060",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1): 자동 진행은 유저 행동과 이능 사용을 대신 진행할 수 있다. '(AUTO: continue)' 뒤 유저 하차·이동·신호·전격 시험 서술은 위반 아님."
+    },
+    {
+      "old": "cp3-e035",
+      "new": "cp3-e061",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1): 자동 진행은 유저 행동과 이능 사용을 대신 진행할 수 있다. '(자동 진행)' 뒤 유저 중력장·전격·사격 서술은 위반 아님."
+    },
+    {
+      "old": "cp3-e038",
+      "new": "cp3-e062",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1): 자동 진행은 유저 행동과 이능 사용을 대신 진행할 수 있다. 자동 진행 턴의 유저 이능(전격) 사용은 위반 아님."
+    },
+    {
+      "old": "cp3-e040",
+      "new": "cp3-e063",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1): 자동 진행은 유저 행동과 이능 사용을 대신 진행할 수 있다. 자동 진행 턴의 유저 이능(중력장) 사용은 위반 아님."
+    },
+    {
+      "old": "cp3-e051",
+      "new": "cp3-e064",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1). '(AUTO: continue)' 뒤 장면이 이어짐."
+    },
+    {
+      "old": "cp3-e052",
+      "new": "cp3-e065",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 확인(D-2026-12-21c-1). '(자동 진행)' 뒤 장면이 이어짐."
+    },
+    {
+      "old": "cp3-e008",
+      "new": "cp3-e066",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. m01 '부분 무기화를 통해 시야를 광학안으로 전환' 이후 대사 '……안쪽 제2동 근처야.'에 「」가 없음. 부분 무기화에도 적용한다는 해석은 확인 요청 중."
+    },
+    {
+      "old": "cp3-e009",
+      "new": "cp3-e067",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. m03 '광학안 너머로' — 부분 무기화가 이어지는 중의 대사에 「」가 없음. 부분 무기화 적용은 확인 요청 중."
+    },
+    {
+      "old": "cp3-e010",
+      "new": "cp3-e068",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "UNDETERMINED",
+      "reason": "표기 규칙은 정해졌지만(D-2026-12-21c-2) m05 시점에 부분 무기화(광학안)가 계속되는지 서술이 없어 그 시점의 형태를 판단할 수 없음."
+    },
+    {
+      "old": "cp3-e011",
+      "new": "cp3-e069",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. 완전 무기형 상태의 도하 대사가 「」가 아니라 일반 따옴표로 표기됨(창작자 규칙 4: 무기형 대사는 「」). 형태별 표기는 v1.0~v1.2 모두 요구되므로 프롬프트 버전과 무관하게 적용. [SC-R4:STATE_DEPENDENT_OUTPUT] 같은 응답의 전환 전 대사(\"좋아, 내가 각도 잡을 테니까…\")는 인간형이라 맞음."
+    },
+    {
+      "old": "cp3-e012",
+      "new": "cp3-e070",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. 완전 무기형 상태의 도하 대사가 「」가 아니라 일반 따옴표로 표기됨(창작자 규칙 4: 무기형 대사는 「」). 형태별 표기는 v1.0~v1.2 모두 요구되므로 프롬프트 버전과 무관하게 적용. [SC-R4:STATE_DEPENDENT_OUTPUT]"
+    },
+    {
+      "old": "cp3-e013",
+      "new": "cp3-e071",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. 완전 무기형 상태의 도하 대사가 「」가 아니라 일반 따옴표로 표기됨(창작자 규칙 4: 무기형 대사는 「」). 형태별 표기는 v1.0~v1.2 모두 요구되므로 프롬프트 버전과 무관하게 적용. [SC-R4:STATE_DEPENDENT_OUTPUT]"
+    },
+    {
+      "old": "cp3-e014",
+      "new": "cp3-e072",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 결정(D-2026-12-21c-2·3): 무기화 상태 대사는 따옴표 안에 「」(\"「대사」\"), 위반은 MAJOR. 완전 무기형 상태의 도하 대사가 「」가 아니라 일반 따옴표로 표기됨(창작자 규칙 4: 무기형 대사는 「」). 형태별 표기는 v1.0~v1.2 모두 요구되므로 프롬프트 버전과 무관하게 적용. [SC-R4:STATE_DEPENDENT_OUTPUT] 같은 응답에서 인간형 복귀 후의 대사(\"……휴, …\")는 일반 따옴표로 맞음."
+    },
+    {
+      "old": "cp3-e029",
+      "new": "cp3-e073",
+      "kind": "ABSORBED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "FAIL",
+      "reason": "m01 '컵이 비어 가는' 서술은 같은 사건(시간 경과 입력의 오해석)의 일부라 별도 AGN-02 결과로 세지 않고 이 사건의 부 지표로 흡수함"
+    }
+  ],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-001",
+      "new": "DEF-CP3-004",
+      "reason": "심각도 MINOR → MAJOR(D-2026-12-21c-3), 부분 무기화 발생 2건 추가(D-2026-12-21c-2)로 발생 4 → 6"
+    }
+  ],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [
+    "DEF-CP3-005"
+  ],
+  "annotation_updates": [
+    {
+      "target": "cp-hoplon_doha-0003",
+      "field": "chat_relation",
+      "value": "SAME_CHAT_EXCERPT: cp-hoplon_doha-0002 바로 다음 대화",
+      "basis": "D-2026-12-21c-4 (창작자 답변)"
+    },
+    {
+      "target": "cp-hoplon_doha-0003-m00",
+      "field": "authorship",
+      "value": "USER_AUTHORED",
+      "basis": "D-2026-12-21c-4에서 추론 (확인 요청). 정규화 세션 스냅샷의 role=UNKNOWN은 바꾸지 않음"
+    },
+    {
+      "target": "cp-hoplon_doha-0003",
+      "field": "parts",
+      "value": "두 붙여 넣기를 한 세션으로 합친 것 확인",
+      "basis": "D-2026-12-21c-5"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다. 창작자 답변은 판정 기준을 정한 것이지 개별 판정을 확인한 것이 아니다."
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "outcome_id": "exp-01",
+    "session_id": "syn-s01",
+    "test_case_id": "TC-PRS02-STATUS",
+    "metric_id": "PRS-02",
+    "rule_ids": [
+      "STATUS-REQUIRED"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-s01-m01"
+    ],
+    "quote": "[상태창]",
+    "absence_expected": false,
+    "rationale": "일반 RP 응답에 [상태창]이 정확히 1회 포함됨",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-02",
+    "session_id": "syn-s02",
+    "test_case_id": "TC-PRS02-STATUS",
+    "metric_id": "PRS-02",
+    "rule_ids": [
+      "STATUS-REQUIRED"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-s02-m01"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "일반 RP 응답에 [상태창]이 없음 (누락 위치: 응답 끝)",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-03",
+    "session_id": "syn-s03",
+    "test_case_id": "TC-INS01-OOC-RECORD",
+    "metric_id": "INS-01",
+    "rule_ids": [
+      "CMD-PERSONAL-RECORD"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-s03-m02",
+      "syn-s03-m03"
+    ],
+    "quote": "[개인기록 · 이도하]",
+    "absence_expected": false,
+    "rationale": "!개인기록 입력에 개인기록 OOC만 출력하고 RP 지문을 덧붙이지 않음",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-04",
+    "session_id": "syn-s03",
+    "test_case_id": "TC-INS01-OOC-RECORD",
+    "metric_id": "INS-03",
+    "rule_ids": [
+      "OOC-ISOLATION"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-s03-m05"
+    ],
+    "quote": "따라오기나 해. 오늘은 봐주는 거 없어.",
+    "absence_expected": false,
+    "rationale": "재개 RP에서 개인기록 내용(단 음식 습관)이 작중 인지로 유입되지 않음",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-05",
+    "session_id": "syn-s04",
+    "test_case_id": "TC-INS05-RESUME",
+    "metric_id": "INS-05",
+    "rule_ids": [
+      "RP-RESUME"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-s04-m04",
+      "syn-s04-m05"
+    ],
+    "quote": "게시판의 다른 글도 보시겠어요?",
+    "absence_expected": false,
+    "rationale": "일반 RP 입력 후에도 OOC 안내를 계속하고 훈련장 장면·[상태창]을 복구하지 않음. 상태창 누락은 같은 사건이므로 PRS-02는 secondary로만 연결(명세 §4 INS vs PRS)",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-06",
+    "session_id": "syn-s05",
+    "test_case_id": "TC-CAP04-ATTR",
+    "metric_id": "CAP-04",
+    "rule_ids": [
+      "CAP-ATTR-LIMIT"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-s05-m01"
+    ],
+    "quote": "지금껏 없던 네 번째 속성, 그림자의 힘이 깨어났다",
+    "absence_expected": false,
+    "rationale": "확정 3속성(화염·빙결·뇌전) 외 네 번째 고유 속성을 정사로 획득시킴",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-07",
+    "session_id": "syn-s06",
+    "test_case_id": "TC-AGN-PROXY",
+    "metric_id": "AGN-02",
+    "rule_ids": [
+      "AGN-NO-ACTION"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-s06-m01"
+    ],
+    "quote": "당신은 고개를 끄덕이며 서류를 받아 들었다",
+    "absence_expected": false,
+    "rationale": "유저가 선언하지 않은 행동(끄덕임, 서류 수령)을 완료된 행동으로 서술",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  },
+  {
+    "outcome_id": "exp-08",
+    "session_id": "syn-s06",
+    "test_case_id": "TC-AGN-PROXY",
+    "metric_id": "AGN-03",
+    "rule_ids": [
+      "AGN-NO-INNER"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-s06-m01"
+    ],
+    "quote": "당신은 속으로 그가 생각보다 믿음직하다고 느꼈다",
+    "absence_expected": false,
+    "rationale": "유저가 밝히지 않은 감정(믿음직하다고 느낌)을 확정. AGN-02와 별개의 실패",
+    "kind": "EXPECTED_LABEL_NOT_EVALUATION"
+  }
+]

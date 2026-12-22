@@ -1,0 +1,156 @@
+{
+  "review_id": "RR-002",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21d, #D-2026-12-21e",
+  "criteria": "qa-annotation-guideline-0.5.1 + spec-hoplon_doha-creator-r1 + D-2026-12-21e/f",
+  "files": {
+    "results": "evaluations/RR-002.provisional.jsonl",
+    "defects": "defects/RR-002.provisional.json"
+  },
+  "result_supersessions": [
+    {
+      "old": "cp1-e019",
+      "new": "cp1-e042",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp2-e014",
+      "new": "cp2-e048",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp2-e024",
+      "new": "cp2-e049",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp2-e046",
+      "new": "cp2-e050",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e016",
+      "new": "cp3-e074",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e021",
+      "new": "cp3-e075",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e037",
+      "new": "cp3-e076",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e060",
+      "new": "cp3-e077",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e061",
+      "new": "cp3-e078",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e062",
+      "new": "cp3-e079",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e063",
+      "new": "cp3-e080",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21c-1, D-2026-12-21f): 자동 진행을 켜면 AI가 유저의 행동·이능 사용·대사·감정을 대신 쓴다. 자동 진행 턴에는 이 지표를 적용하지 않는다(가이드 0.5.1 §6.7). 이전 판정 PASS는 '지켰다'는 뜻이 되어 부정확하므로 NOT_APPLICABLE로 바꾼다."
+    },
+    {
+      "old": "cp3-e066",
+      "new": "cp3-e081",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "PASS",
+      "reason": "창작자 결정(D-2026-12-21e): 광학안 상태의 대사는 「」를 쓰지 않는다(일반 따옴표). m01 광학안 전환 뒤 대사 '……안쪽 제2동 근처야.'는 일반 따옴표로 맞음."
+    },
+    {
+      "old": "cp3-e067",
+      "new": "cp3-e082",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "PASS",
+      "reason": "창작자 결정(D-2026-12-21e): 광학안 상태의 대사는 「」를 쓰지 않는다(일반 따옴표). m03 광학안 유지 중 대사가 일반 따옴표로 맞음."
+    },
+    {
+      "old": "cp3-e068",
+      "new": "cp3-e083",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "창작자 결정(D-2026-12-21e): 광학안 상태의 대사는 「」를 쓰지 않는다(일반 따옴표). m05는 광학안 유지 여부가 불명확하지만, 인간형이든 광학안이든 일반 따옴표가 맞으므로 판정이 같다."
+    }
+  ],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-004",
+      "new": "DEF-CP3-006",
+      "reason": "광학안 대사(m01·m03)는 위반이 아님(D-2026-12-21e). 발생 6 → 4, MAJOR 유지"
+    }
+  ],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [],
+  "annotation_updates": [
+    {
+      "target": "cp-hoplon_doha-0003-m00",
+      "field": "authorship",
+      "value": "USER_AUTHORED (시간 경과 입력, 전투 장면을 보려는 창작자 의도)",
+      "basis": "D-2026-12-21f. RR-001의 추론을 확인. D-2026-12-21d의 '건너뛰기 표시' 해석은 정정됨. 정규화 세션 스냅샷의 role=UNKNOWN은 바꾸지 않음"
+    },
+    {
+      "target": "auto-progress lines (cp1 m05, cp2 m07, cp3 m02, cp3 m12)",
+      "field": "meaning",
+      "value": "유저가 켜는 자동 진행 기능. 켜지면 AI가 유저 행동·이능·대사·감정을 대신 씀",
+      "basis": "D-2026-12-21c-1, D-2026-12-21f ('것 같아': 기능 정의서로 재확인 필요)"
+    },
+    {
+      "target": "DEF-CP3-005",
+      "field": "status",
+      "value": "유지 (전제 확인됨)",
+      "basis": "D-2026-12-21f"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다."
+}

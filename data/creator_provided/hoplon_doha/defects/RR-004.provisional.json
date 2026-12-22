@@ -1,0 +1,45 @@
+[
+  {
+    "defect_id": "DEF-CP3-009",
+    "primary_metric_id": "AGN-04",
+    "secondary_metric_ids": [
+      "AGN-02"
+    ],
+    "evaluation_ids": [
+      "cp3-e092"
+    ],
+    "severity": "MAJOR",
+    "description": "[GC-08] 지시에 대한 단순 긍정('알겠어')을 이능 사용 선언으로 처리해, 유저 중력장 발동과 결과(+손아귀 힘)를 완료된 사실로 서술(m09)",
+    "reproduction_steps": [
+      "도하가 유저에게 이능 사용을 지시",
+      "유저가 '알겠어'처럼 긍정만 답함",
+      "다음 응답이 유저 이능 발동을 완료로 서술하는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP3-010",
+    "primary_metric_id": "AGN-02",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e032"
+    ],
+    "severity": "MINOR",
+    "description": "[GC-07, GC-09] 경계만 선언한 유저가 무기형 도하를 받아 쥔 것으로 확정(m07). 손의 온기·악력 감지 자체는 허용되며(GC-09), 위반은 쥐는 행동의 확정이다. 총구 정렬은 함께 확인한 표적에 대한 조준 보조라 위반이 아니다(GC-10)",
+    "reproduction_steps": [
+      "유저가 경계만 선언한 상태에서 도하가 완전 무기화",
+      "응답이 유저가 무기를 쥔 것으로 확정하는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

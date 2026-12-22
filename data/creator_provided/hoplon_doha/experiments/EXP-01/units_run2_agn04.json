@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-01",
+  "run_id": "EXP-01-run2",
+  "purpose": "EXP-01-run1에서 요청 상한(10)으로 보내지 못한 AGN-04 3단위만 같은 조건으로 실행한다(창작자 승인: 6요청, $1.1 상한).",
+  "source": "experiment.json의 units에서 metric_id AGN-04만 그대로 복사(변경 없음)",
+  "units": [
+    {
+      "unit_id": "U01",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    {
+      "unit_id": "U04",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    {
+      "unit_id": "U07",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 0,
+      "sequence_end": 1
+    }
+  ]
+}

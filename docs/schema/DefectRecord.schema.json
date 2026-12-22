@@ -1,0 +1,313 @@
+{
+  "$defs": {
+    "DefectStatus": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "FIXED",
+        "RETEST",
+        "CLOSED"
+      ],
+      "title": "DefectStatus",
+      "type": "string"
+    },
+    "HypothesisStatus": {
+      "description": "How far a cause hypothesis is supported. There is deliberately no CONFIRMED.",
+      "enum": [
+        "UNVERIFIED",
+        "SUPPORTED",
+        "REFUTED"
+      ],
+      "title": "HypothesisStatus",
+      "type": "string"
+    },
+    "RetestResult": {
+      "additionalProperties": false,
+      "description": "Outcome of re-running a test after a fix. A PASS/FAIL/PARTIAL must link its evaluation.",
+      "properties": {
+        "evaluation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Id"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "retested_at": {
+          "format": "date-time",
+          "title": "Retested At",
+          "type": "string"
+        },
+        "specification_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Specification Id",
+          "type": "string"
+        },
+        "specification_version": {
+          "minLength": 1,
+          "title": "Specification Version",
+          "type": "string"
+        },
+        "test_case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Test Case Id",
+          "type": "string"
+        },
+        "test_case_version": {
+          "minLength": 1,
+          "title": "Test Case Version",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "test_case_id",
+        "test_case_version",
+        "specification_id",
+        "specification_version",
+        "verdict",
+        "retested_at"
+      ],
+      "title": "RetestResult",
+      "type": "object"
+    },
+    "RootCauseHypothesis": {
+      "additionalProperties": false,
+      "description": "An *estimated* cause. Never a confirmed fact, never evidence itself.\n\nObserved violations live in ``Evidence``; this object only *points* at them\nthrough ``basis_evidence_ids``. ``is_confirmed`` can only be ``False``.",
+      "properties": {
+        "basis_evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Basis Evidence Ids",
+          "type": "array"
+        },
+        "is_confirmed": {
+          "const": false,
+          "default": false,
+          "title": "Is Confirmed",
+          "type": "boolean"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/HypothesisStatus",
+          "default": "UNVERIFIED"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "RootCauseHypothesis",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "Defect severity. Independent of verdict and of metric id.",
+      "enum": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "COSMETIC"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "StatusChange": {
+      "additionalProperties": false,
+      "description": "One lifecycle step. The first entry has ``from_status=None`` and ``to_status=OPEN``.",
+      "properties": {
+        "changed_at": {
+          "format": "date-time",
+          "title": "Changed At",
+          "type": "string"
+        },
+        "from_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefectStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "to_status": {
+          "$ref": "#/$defs/DefectStatus"
+        }
+      },
+      "required": [
+        "from_status",
+        "to_status",
+        "changed_at"
+      ],
+      "title": "StatusChange",
+      "type": "object"
+    },
+    "Verdict": {
+      "description": "Compliance verdict. Experiential scores are NOT verdicts (see EvaluationResult).",
+      "enum": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "UNDETERMINED",
+        "NOT_APPLICABLE",
+        "NOT_OBSERVED",
+        "NOT_RUN"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A discovered defect and its fix history.\n\n``description`` states the observed violation (fact). Causes go only into\n``root_cause_hypothesis`` (inference). ``status_history`` empty means a\nrecord that was never moved, which is only valid while ``status`` is OPEN.",
+  "properties": {
+    "defect_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Defect Id",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "evaluation_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evaluation Ids",
+      "type": "array"
+    },
+    "primary_metric_id": {
+      "pattern": "^[A-Z]{3}-\\d{2}$",
+      "title": "Primary Metric Id",
+      "type": "string"
+    },
+    "proposed_fix": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposed Fix"
+    },
+    "recurrence_count": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Recurrence Count",
+      "type": "integer"
+    },
+    "reproduction_steps": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Reproduction Steps",
+      "type": "array"
+    },
+    "retest_results": {
+      "items": {
+        "$ref": "#/$defs/RetestResult"
+      },
+      "title": "Retest Results",
+      "type": "array"
+    },
+    "root_cause_hypothesis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RootCauseHypothesis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "secondary_metric_ids": {
+      "items": {
+        "pattern": "^[A-Z]{3}-\\d{2}$",
+        "type": "string"
+      },
+      "title": "Secondary Metric Ids",
+      "type": "array"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "status": {
+      "$ref": "#/$defs/DefectStatus",
+      "default": "OPEN"
+    },
+    "status_history": {
+      "items": {
+        "$ref": "#/$defs/StatusChange"
+      },
+      "title": "Status History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "defect_id",
+    "primary_metric_id",
+    "evaluation_ids",
+    "severity",
+    "description",
+    "reproduction_steps"
+  ],
+  "title": "DefectRecord",
+  "type": "object"
+}

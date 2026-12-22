@@ -1,0 +1,36 @@
+[project]
+name = "character-qa"
+version = "0.5.0"
+description = "Platform-independent QA framework for AI character chat (Phase 1: schemas, registry, validation)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-re2>=1.1.20261208",
+    "pydantic>=2.7,<3",
+]
+
+[project.scripts]
+character-qa-export-schemas = "character_qa.schemas.export:main"
+character-qa-migrate = "character_qa.migration:main"
+character-qa-register-prompt = "character_qa.prompt_registry:main"
+character-qa-report = "character_qa.reporting:main"
+character-qa-freeze = "character_qa.freeze:main"
+character-qa-evaluate = "character_qa.engine.cli:main"
+character-qa-judge = "character_qa.judge.cli:main"
+character-qa-experiment = "character_qa.judge.experiment:main"
+
+[project.optional-dependencies]
+llm = [
+    "anthropic>=2.23.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

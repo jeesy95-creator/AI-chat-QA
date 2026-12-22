@@ -1,0 +1,46 @@
+{
+  "_comment": "Phase 5.3(EXP-02) 신규 로그 등록 양식. 기존 intake.template.json에 플랫폼 비교용 기록 위치를 더한 것이다. 스키마는 바꾸지 않는다: 아래 값은 모두 기존 필드(session.platform, model_name, deployed_prompt_id, test_conditions, metadata)에 들어간다. 확인되지 않은 값은 null 또는 \"UNKNOWN\"이다. 추정해서 채우지 않는다. 창작자용 양식은 docs/collection/phase5_3_intake_form.md.",
+  "provenance": {
+    "session_id": "cp-hoplon_doha-NNNN (0004부터)",
+    "data_origin": "CREATOR_PROVIDED",
+    "received_at": "YYYY-MM-DD",
+    "received_via": "플랫폼 내보내기 | 복사·붙여 넣기 | 화면 캡처",
+    "excerpt": {"truncated_start": null, "truncated_end": null, "missing_context": null},
+    "chat_relation": {"relation": "INDEPENDENT", "related_sessions": [], "creator_statement": "cp-0001~0003, 다른 EXP-02 로그와 다른 채팅이라는 창작자 확인 원문"},
+    "prior_exposure": {"shown_to_qa_or_claude_before_freeze": "NO | YES | UNKNOWN", "note": "YES면 독립 테스트에서 뺀다"},
+    "consent": {"api_evaluation": null, "repository_storage": null},
+    "unconfirmed": [],
+    "sha256": "<raw/transcript.txt의 sha256>"
+  },
+  "session_fields": {
+    "platform": "멜팅 | 위프 | null",
+    "model_name": "플랫폼 표시 이름 그대로 | null",
+    "deployed_prompt_id": "dp-hoplon_doha-vX.Y-<platform> (character-qa-register-prompt로 원문 등록 뒤에만) | null",
+    "created_at": "시간대 포함 일시 | null"
+  },
+  "test_conditions": {
+    "platform_mode": "STORY | AFFECTION | NONE | UNKNOWN",
+    "auto_progress": "USED | NOT_USED | UNKNOWN",
+    "text_capture_stage": "FINAL_OUTPUT | UNKNOWN",
+    "elicitation": "NATURAL | INDUCED | UNKNOWN",
+    "elicitation_plan": "INDUCED일 때 창작자가 미리 적은 의도와 입력 계획 원문 | null",
+    "new_chat": "true | false | null",
+    "regenerated_turns": [],
+    "model_settings": "플랫폼에서 바꾼 설정 원문 | DEFAULT | UNKNOWN",
+    "platform_output_system": {
+      "status_window": "본문 텍스트 | 별도 UI | 없음 | UNKNOWN (+ 켜고 끄는 방법, 형식 예시)",
+      "dialogue_notation": "대사 표기와 플랫폼의 표기 변환 여부",
+      "commands": "지원 명령어와 처리 주체(모델 / 플랫폼)",
+      "length_limits": "입력·출력 제한",
+      "streaming": "있음 | 없음 | UNKNOWN",
+      "post_processing": "알려진 후처리 | UNKNOWN"
+    }
+  },
+  "message_metadata_keys": {
+    "authorship": "CREATOR_OPENING | MODEL_GENERATED | USER_AUTHORED | UNKNOWN",
+    "authorship_basis": "판단 근거 (창작자 확인 원문 우선)",
+    "auto_progress_input": "자동 진행 입력이면 true (창작자 확인이 있을 때만)",
+    "status_window_text": "응답 안 상태창 부분의 원문 그대로"
+  },
+  "context_overlay": "등록 뒤 창작자가 확인한 사실은 세션을 고치지 않고 context/<session_id>.context.json(CONFIRMED / INFERRED)에 넣는다"
+}

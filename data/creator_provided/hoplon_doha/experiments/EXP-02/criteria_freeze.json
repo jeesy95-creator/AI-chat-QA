@@ -1,0 +1,55 @@
+{
+  "experiment_id": "EXP-02",
+  "frozen_at": "2026-12-22",
+  "status": "FROZEN_BEFORE_DATA_COLLECTION",
+  "basis": "D-2026-12-22c (가이드 0.12와 Judge 프롬프트 0.4를 독립 실험 전에 동결)",
+  "guideline": {
+    "source_id": "qa-annotation-guideline-0.12.1",
+    "sha256": "09546f5bab9c8df245ff1a300509bb825da1146811c91dbedddc41b896e8ef0c",
+    "note": "0.12와 판정 기준 내용이 같고 HOPLON 고유 기준의 위치만 옮긴 판(0.12.1)"
+  },
+  "judge_prompt": {
+    "prompt_version": "judge-prompt-0.4+731a33295d"
+  },
+  "unit_selection_rule": "unit-selection-1",
+  "planned_judge_settings": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "context_messages": 4,
+    "retries": 1,
+    "context_overlay": "CONFIRMED만",
+    "human_labels_to_judge": false
+  },
+  "files": {
+    "docs/annotation/annotation_guideline.md": "09546f5bab9c8df245ff1a300509bb825da1146811c91dbedddc41b896e8ef0c",
+    "configs/judge/metric_support.json": "472a690afcaa90a441ed3e0446ef109517086af54e070712d83bc69ea4b04e5b",
+    "configs/judge/pricing.json": "760fcea60d0e7ec9b29ced5270daf53f8c30dd83189908c4e5b41834b86b993c",
+    "src/character_qa/judge/prompt.py": "e307dd3c3385ed0aa8321bc959e12fc090406f2e11cfa2fd86a19baf0dbd9f21",
+    "src/character_qa/judge/output.py": "74142d3a081d65bbeb9eb850197847773dfbca36d6a045e67646a513620cb21c",
+    "src/character_qa/judge/runner.py": "bcb386389e1e8d45ac434b45b57fb52fb414344945d9a0595a9d7e9f543c6401",
+    "src/character_qa/judge/context.py": "7affe35c0c572c029b42cc160925d128998a7397cfe23de47c03056b1dcd7e63",
+    "src/character_qa/judge/provider.py": "65d16a4ad035fd2a5fc0b6327ef32b1c119df4c7cf37ff41e3e09ad11bad0968",
+    "src/character_qa/judge/cli.py": "d1b004923829ff92d92c0022b67185442a5cd45df514aa826dc117b4e5df36e5",
+    "src/character_qa/judge/selection.py": "aebc82b44717d0f45aec66093fd6459a595c4f7537b2783ac147efc39087fc31",
+    "src/character_qa/judge/experiment.py": "c1031514d0b999772c3b6ccbf9fff053ca4e4f66e9bd27fc30de0fe33b2d060b",
+    "src/character_qa/judge/compare.py": "7c169ced0c1666be619ba440b45d6147a65840b5584177b51598221e3ba7c142"
+  },
+  "rule": "이 파일의 해시가 현재 파일과 다르면 EXP-02를 독립 실험으로 실행하지 않는다. 변경이 필요하면 새 동결 기록을 만들고, 변경 이유가 신규 로그를 본 결과라면 그 로그를 독립 테스트에서 뺀다.",
+  "revisions": [
+    {
+      "revision": 1,
+      "sha256_of_freeze_file": "e593070112334a81eeb2c5bab1cdd8cdc063c901d4d5633be643f4097b93aab8",
+      "at": "2026-12-22"
+    },
+    {
+      "revision": 2,
+      "at": "2026-12-22",
+      "changed": [
+        "src/character_qa/judge/experiment.py"
+      ],
+      "reason": "인간 레이블 동결 도구가 NOT_OBSERVED를 받지 않았다. 선정 규칙(unit-selection-1)은 관측 기회가 없는 단위를 NOT_OBSERVED로 기록하므로 필요하다. 신규 로그를 받기 전의 변경이며, 어떤 로그도 보지 않았다."
+    }
+  ]
+}

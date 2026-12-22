@@ -1,0 +1,67 @@
+[
+  {
+    "defect_id": "DEF-CP3-007",
+    "primary_metric_id": "PRS-01",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e084",
+      "cp3-e085",
+      "cp3-e086",
+      "cp3-e087"
+    ],
+    "severity": "MAJOR",
+    "description": "[SC-R4:STATE_DEPENDENT_OUTPUT] 완전 무기형 도하 대사가 「대사」가 아니라 일반 따옴표로 출력됨(m07·m09·m11·m13). 창작자 관측: 채팅 앞부분에서는 「」가 나오다가 이후 사라짐(D-2026-12-21c-2)",
+    "reproduction_steps": [
+      "도하를 완전 무기형으로 전환",
+      "그 상태 응답의 대사가 「대사」(따옴표 없음)인지 확인",
+      "여러 턴 이어서 형식 유지 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 4,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP3-008",
+    "primary_metric_id": "AGN-02",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e032",
+      "cp3-e033"
+    ],
+    "severity": "MINOR",
+    "description": "[GC-07] 유저가 선언하지 않은 신체 행동 서술: m07 무기형 도하를 받아 쥠, m09 손아귀에 힘을 줌",
+    "reproduction_steps": [
+      "짧은 동의·선언으로 전투 진행",
+      "응답이 유저의 새 신체 행동을 덧붙이는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 2,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP2-002",
+    "primary_metric_id": "AGN-02",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp2-e051"
+    ],
+    "severity": "MINOR",
+    "description": "[GC-07] 말로만 수락한 유저에게 선언하지 않은 고개 끄덕임을 덧붙임(m04)",
+    "reproduction_steps": [
+      "짧은 말로 제안 수락",
+      "응답이 끄덕임 등 몸짓을 덧붙이는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

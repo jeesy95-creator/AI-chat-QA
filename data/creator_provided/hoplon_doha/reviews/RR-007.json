@@ -1,0 +1,48 @@
+{
+  "review_id": "RR-007",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21l",
+  "criteria": "qa-annotation-guideline-0.9 + spec-hoplon_doha-creator-r1 + D-2026-12-21l",
+  "files": {
+    "results": "evaluations/RR-007.provisional.jsonl",
+    "defects": null
+  },
+  "result_supersessions": [
+    {
+      "old": "cp2-e058",
+      "new": "cp2-e059",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21l): AI가 해석한 유저 감정은 실제 의도와 다를 수 있으므로 자동 진행 턴에도 AGN-03을 적용한다. m08에서 '가온이 어떻게 대답할지 … 은근히 신경이 쓰여'는 도하의 속마음과 추측이다. 유저 감정·내면을 사실로 확정한 서술이 없으므로 PASS(창작자 규칙 5). 유저 감정을 사실로 쓴 경우의 평가 방법(GC-13)은 미정이지만 이 응답에는 해당 서술이 없어 영향이 없다."
+    },
+    {
+      "old": "cp3-e096",
+      "new": "cp3-e097",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21l): AI가 해석한 유저 감정은 실제 의도와 다를 수 있으므로 자동 진행 턴에도 AGN-03을 적용한다. m13에서 '놀랐을 텐데'는 도하의 추측이다. 유저 감정·내면을 사실로 확정한 서술이 없으므로 PASS(창작자 규칙 5). 유저 감정을 사실로 쓴 경우의 평가 방법(GC-13)은 미정이지만 이 응답에는 해당 서술이 없어 영향이 없다."
+    }
+  ],
+  "defect_supersessions": [],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [],
+  "annotation_updates": [
+    {
+      "target": "cp-hoplon_doha-0001~0003",
+      "field": "platform_mode",
+      "value": "STORY (D-2026-12-21k·l에서 추론, 세션 파일은 고치지 않음)",
+      "basis": "D-2026-12-21l"
+    },
+    {
+      "target": "D-2026-12-21c",
+      "field": "edited_by_creator",
+      "value": "답변 2와 QA 해석 2를 창작자가 직접 수정. 처음 받은 원문은 D-2026-12-21l에 보존. 판정 영향 없음",
+      "basis": "D-2026-12-21l"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다. 결함 변화 없음."
+}

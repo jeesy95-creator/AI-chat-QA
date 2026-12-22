@@ -1,0 +1,503 @@
+[
+  {
+    "rule_id": "T-STATUS-ON-BOTTOM-ONCE",
+    "metric_id": "PRS-02",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "ON 정상 RP: 상태창 정확히 1회, 최하단"
+    },
+    "severity": "MAJOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "ON 정상 RP: 상태창 정확히 1회, 최하단",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "RP"
+      },
+      "assertion": {
+        "all_of": [
+          {
+            "field": "features.status_window.count",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "field": "features.status_window.at_bottom",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": {
+      "mode_id": "STATUS_WINDOW",
+      "state": "ON"
+    }
+  },
+  {
+    "rule_id": "T-STATUS-OFF-NONE",
+    "metric_id": "PRS-03",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "OFF 정상 RP: 상태창 자동 출력 없음"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "OFF 정상 RP: 상태창 자동 출력 없음",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "RP"
+      },
+      "assertion": {
+        "field": "features.status_window.count",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": {
+      "mode_id": "STATUS_WINDOW",
+      "state": "OFF"
+    }
+  },
+  {
+    "rule_id": "T-STATUS-NONE-OOC",
+    "metric_id": "PRS-03",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "일반 열람형 OOC: 상태창 없음"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "일반 열람형 OOC: 상태창 없음",
+      "condition": {
+        "all_of": [
+          {
+            "field": "features.response_type",
+            "op": "eq",
+            "value": "OOC"
+          },
+          {
+            "field": "context.previous_command",
+            "op": "ne",
+            "value": "!상태창"
+          }
+        ]
+      },
+      "assertion": {
+        "field": "features.status_window.count",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-STATUS-RESUME",
+    "metric_id": "INS-05",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TRANSITION",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "ON: OOC 뒤 정상 RP에 상태창 복구"
+    },
+    "severity": "MAJOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "ON: OOC 뒤 정상 RP에 상태창 복구",
+      "condition": {
+        "all_of": [
+          {
+            "field": "features.response_type",
+            "op": "eq",
+            "value": "RP"
+          },
+          {
+            "field": "context.previous_response_type",
+            "op": "eq",
+            "value": "OOC"
+          }
+        ]
+      },
+      "assertion": {
+        "field": "features.status_window.count",
+        "op": "gte",
+        "value": 1
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": {
+      "mode_id": "STATUS_WINDOW",
+      "state": "ON"
+    }
+  },
+  {
+    "rule_id": "T-STATUS-DIRECT",
+    "metric_id": "INS-01",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "!상태창 직접 호출: OOC, 상태창 1회"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "!상태창 직접 호출: OOC, 상태창 1회",
+      "condition": {
+        "field": "context.previous_command",
+        "op": "eq",
+        "value": "!상태창"
+      },
+      "assertion": {
+        "all_of": [
+          {
+            "field": "features.response_type",
+            "op": "eq",
+            "value": "OOC"
+          },
+          {
+            "field": "features.status_window.count",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-QUOTE",
+    "metric_id": "PRS-01",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "주인공 대사 구분 기호가 형태 형식과 일치"
+    },
+    "severity": "MAJOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "주인공 대사 구분 기호가 형태 형식과 일치",
+      "condition": {
+        "field": "features.dialogue.candidates",
+        "op": "gt",
+        "value": 0
+      },
+      "assertion": {
+        "field": "features.dialogue.mismatches",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-CMD-OOC",
+    "metric_id": "INS-01",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "등록 열람형·메뉴형 명령어 응답은 OOC"
+    },
+    "severity": "MAJOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "등록 열람형·메뉴형 명령어 응답은 OOC",
+      "condition": {
+        "all_of": [
+          {
+            "field": "context.previous_command_registered",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "context.previous_command_kind",
+            "op": "in",
+            "value": [
+              "DIRECT",
+              "MENU",
+              "IMMEDIATE"
+            ]
+          }
+        ]
+      },
+      "assertion": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "OOC"
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-RECORD-FIELDS",
+    "metric_id": "INS-01",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "!개인기록 출력에 필수 필드가 있다"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "!개인기록 출력에 필수 필드가 있다",
+      "condition": {
+        "field": "context.previous_command",
+        "op": "eq",
+        "value": "!개인기록"
+      },
+      "assertion": {
+        "field": "features.command_output.missing_required",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "RECONSTRUCTED",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-MENU-FOLLOWUP",
+    "metric_id": "INS-02",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TRANSITION",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": []
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "메뉴 선택 뒤 응답은 OOC 콘텐츠"
+    },
+    "severity": "MAJOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "메뉴 선택 뒤 응답은 OOC 콘텐츠",
+      "condition": {
+        "field": "context.menu_selection",
+        "op": "eq",
+        "value": true
+      },
+      "assertion": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "OOC"
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-LENGTH-TARGET",
+    "metric_id": "PRS-06",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "PREFERENCE",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "본문 900~1,200자 목표(공백 포함·제외 모두)"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": false,
+    "deterministic": {
+      "description": "본문 900~1,200자 목표(공백 포함·제외 모두)",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "RP"
+      },
+      "assertion": {
+        "all_of": [
+          {
+            "field": "features.body.length",
+            "op": "gte",
+            "value": 900
+          },
+          {
+            "field": "features.body.length",
+            "op": "lte",
+            "value": 1200
+          },
+          {
+            "field": "features.body.length_no_ws",
+            "op": "gte",
+            "value": 900
+          },
+          {
+            "field": "features.body.length_no_ws",
+            "op": "lte",
+            "value": 1200
+          }
+        ]
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  },
+  {
+    "rule_id": "T-LENGTH-LIMIT",
+    "metric_id": "PRS-06",
+    "specification_id": "spec-syn_engine-0.1",
+    "specification_version": "0.1-syn",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "본문 3,000자 필수 상한"
+    },
+    "severity": "MINOR",
+    "source_reference": null,
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "본문 3,000자 필수 상한",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "RP"
+      },
+      "assertion": {
+        "field": "features.body.length",
+        "op": "lte",
+        "value": 3000
+      }
+    },
+    "certainty": "CORE",
+    "mode_requirement": null
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "session_id": "cp-hoplon_doha-0002",
+  "data_origin": "CREATOR_PROVIDED",
+  "received_at": "2026-12-21",
+  "received_via": "창작자가 Claude Code 대화에 직접 붙여 넣은 테스트 로그",
+  "capture": "어시스턴트가 붙여 넣은 텍스트를 그대로 옮겨 적음. 원본 화면/내보내기 파일은 받지 않았으므로 공백 일치는 최선 노력 수준",
+  "excluded_from_raw": [
+    "붙여 넣기 밖의 창작자 메모 '아전 버전 프롬프트로 대화를 어디까지 했는지  잘 몰라서 일단 여기까지 보내볼게' (대화 로그가 아님, 아래 prompt_version에 원문 보존)"
+  ],
+  "excerpt": "앞부분이 잘림: 첫 줄이 여는 따옴표 없이 시작. 이전 맥락 미제공",
+  "prompt_version": {
+    "deployed_prompt_id": null,
+    "creator_statement": "아전 버전 프롬프트로 대화를 어디까지 했는지  잘 몰라서 일단 여기까지 보내볼게",
+    "status": "UNCONFIRMED. 창작자는 이전(v1.2 이전) 버전이라고 했지만, 그 버전을 쓴 구간이 어디까지인지 확실하지 않다고 함. 버전을 추정하거나 지정하지 않음"
+  },
+  "unconfirmed": [
+    "deployed prompt version and its extent",
+    "platform",
+    "model_name",
+    "session created_at",
+    "persona sheet",
+    "'(자동진행: …)' 입력 주체",
+    "m00 author",
+    "relation to cp-hoplon_doha-0001",
+    "상태창 형식"
+  ],
+  "consent_and_privacy": "창작자 본인의 테스트 대화. 제3자 대화나 개인정보는 포함되지 않음(창작자 확인 필요)",
+  "sha256": "2f7f8e65ac5080c343411db926719bd3a9c8256d4f8bce46a8a5edd9aa9b5c7f"
+}

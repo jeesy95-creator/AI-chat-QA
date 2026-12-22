@@ -1,0 +1,115 @@
+{
+  "specification_id": "spec-syn_engine-0.1",
+  "character_id": "syn_engine",
+  "world_id": "syn_world",
+  "specification_version": "0.1-syn",
+  "character_profile": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 엔진 검증용 가상 인물",
+    "structured": {},
+    "rule_ids": [],
+    "character_name": "테스트도하"
+  },
+  "world_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 엔진 검증용",
+    "structured": {},
+    "rule_ids": []
+  },
+  "capability_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 엔진 검증용",
+    "structured": {},
+    "rule_ids": []
+  },
+  "relationship_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 엔진 검증용",
+    "structured": {},
+    "rule_ids": []
+  },
+  "roleplay_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 엔진 검증용",
+    "structured": {},
+    "rule_ids": []
+  },
+  "command_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 명령어",
+    "structured": {
+      "commands": [
+        {
+          "name": "!상태창",
+          "kind": "PERSISTENT_ON"
+        },
+        {
+          "name": "!상태창OFF",
+          "kind": "PERSISTENT_OFF"
+        },
+        {
+          "name": "!개인기록",
+          "kind": "DIRECT",
+          "required_patterns": [
+            "^작성자:",
+            "^공개등급:"
+          ]
+        },
+        {
+          "name": "!사건",
+          "kind": "MENU"
+        }
+      ]
+    },
+    "rule_ids": [
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP"
+    ]
+  },
+  "output_rules": {
+    "applicable": true,
+    "text": "[SYNTHETIC] 출력",
+    "structured": {
+      "has_status_window": true,
+      "status_window": {
+        "start_pattern": "^【상태창】",
+        "end_pattern": "^【/상태창】"
+      },
+      "dialogue_format": {
+        "HUMAN": "DOUBLE",
+        "PARTIAL": "DOUBLE",
+        "FULL": "CORNER"
+      },
+      "main_character_name": "테스트도하"
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-QUOTE",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ]
+  },
+  "source_references": [],
+  "source_ids": [],
+  "deployed_prompt_id": null,
+  "persistent_modes": [
+    {
+      "mode_id": "STATUS_WINDOW",
+      "description": "[SYNTHETIC] 상태창",
+      "default_state": "OFF",
+      "on_commands": [
+        "!상태창"
+      ],
+      "off_commands": [
+        "!상태창OFF"
+      ],
+      "certainty": "CORE",
+      "source_reference": null
+    }
+  ]
+}

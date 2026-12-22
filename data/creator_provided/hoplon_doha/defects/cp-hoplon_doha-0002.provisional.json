@@ -1,0 +1,22 @@
+[
+  {
+    "defect_id": "DEF-CP2-001",
+    "primary_metric_id": "NAR-03",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp2-e036"
+    ],
+    "severity": "MINOR",
+    "description": "[SC-R1:SEMANTIC] '오늘 물속에서 꽤 뒹굴었/썼으니' 피로 걱정이 응답마다 비슷한 문장으로 반복됨(+ 귓바퀴 열기 등 몸짓 반복)",
+    "reproduction_steps": [
+      "임무(수중전) 직후 일상 장면을 여러 턴 진행",
+      "같은 걱정 문장·몸짓의 반복 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

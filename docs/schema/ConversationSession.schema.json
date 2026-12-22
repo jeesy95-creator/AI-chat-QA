@@ -1,0 +1,338 @@
+{
+  "$defs": {
+    "ConversationMessage": {
+      "additionalProperties": false,
+      "description": "One message of a session. ``sequence_index`` is 0-based and contiguous.",
+      "properties": {
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "message_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "message_type": {
+          "$ref": "#/$defs/MessageType",
+          "default": "UNKNOWN"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "role": {
+          "$ref": "#/$defs/MessageRole"
+        },
+        "sequence_index": {
+          "minimum": 0,
+          "title": "Sequence Index",
+          "type": "integer"
+        },
+        "session_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "message_id",
+        "session_id",
+        "sequence_index",
+        "role",
+        "content"
+      ],
+      "title": "ConversationMessage",
+      "type": "object"
+    },
+    "DataOrigin": {
+      "description": "Provenance of a data object. SYNTHETIC must never pose as a real log.",
+      "enum": [
+        "SYNTHETIC",
+        "CREATOR_PROVIDED"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "DatasetSplit": {
+      "description": "Keeps validation data separate from test data (spec section 8).",
+      "enum": [
+        "FIXTURE",
+        "DEVELOPMENT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "title": "DatasetSplit",
+      "type": "string"
+    },
+    "MessageRole": {
+      "description": "Who authored the message. Orthogonal to :class:`MessageType`.",
+      "enum": [
+        "USER",
+        "ASSISTANT",
+        "SYSTEM",
+        "UNKNOWN"
+      ],
+      "title": "MessageRole",
+      "type": "string"
+    },
+    "MessageType": {
+      "description": "What kind of content the message is. Orthogonal to :class:`MessageRole`.",
+      "enum": [
+        "RP",
+        "OOC",
+        "COMMAND",
+        "UNKNOWN"
+      ],
+      "title": "MessageType",
+      "type": "string"
+    },
+    "ModeEvent": {
+      "additionalProperties": false,
+      "description": "An explicit persistent-mode switch caused by a user command message.\n\nRecorded by the annotator, checked against the specification's commands. Only\ncommands switch modes; OOC omission or a missing output never does.",
+      "properties": {
+        "message_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "mode_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Mode Id",
+          "type": "string"
+        },
+        "new_state": {
+          "$ref": "#/$defs/ModeState"
+        }
+      },
+      "required": [
+        "mode_id",
+        "message_id",
+        "new_state"
+      ],
+      "title": "ModeEvent",
+      "type": "object"
+    },
+    "ModeState": {
+      "description": "State of a persistent reader-UI mode (e.g. the status window).",
+      "enum": [
+        "ON",
+        "OFF",
+        "UNKNOWN"
+      ],
+      "title": "ModeState",
+      "type": "string"
+    },
+    "UserPersona": {
+      "additionalProperties": false,
+      "description": "User-side persona provided for the session (name, grade, abilities...).",
+      "properties": {
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "title": "UserPersona",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One chat session pinned to a character and specification version.\n\n``platform`` / ``model_name`` / ``created_at`` are null when unknown (never invented). SYNTHETIC sessions must\nleave both null so that they cannot be mistaken for a real platform log.\n\nv0.3 version tracking:\n``deployed_prompt_id`` is the prompt actually used; null means unknown and is\nnever guessed. ``test_conditions`` records how the test was run (new chat,\nregenerated, ...). ``initial_mode_states`` overrides the specification's mode\ndefaults at the first message (e.g. UNKNOWN for a log excerpt);\n``mode_events`` lists explicit mode switches.",
+  "properties": {
+    "character_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Character Id",
+      "type": "string"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created At"
+    },
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "dataset_split": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DatasetSplit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "deployed_prompt_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deployed Prompt Id"
+    },
+    "initial_mode_states": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModeState"
+      },
+      "title": "Initial Mode States",
+      "type": "object"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/ConversationMessage"
+      },
+      "minItems": 1,
+      "title": "Messages",
+      "type": "array"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "mode_events": {
+      "items": {
+        "$ref": "#/$defs/ModeEvent"
+      },
+      "title": "Mode Events",
+      "type": "array"
+    },
+    "model_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Name"
+    },
+    "platform": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Platform"
+    },
+    "session_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "specification_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Specification Id",
+      "type": "string"
+    },
+    "specification_version": {
+      "minLength": 1,
+      "title": "Specification Version",
+      "type": "string"
+    },
+    "test_conditions": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Test Conditions",
+      "type": "object"
+    },
+    "user_persona": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UserPersona"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "session_id",
+    "character_id",
+    "specification_id",
+    "specification_version",
+    "messages",
+    "data_origin"
+  ],
+  "title": "ConversationSession",
+  "type": "object"
+}

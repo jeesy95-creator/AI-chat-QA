@@ -1,0 +1,42 @@
+{
+  "review_id": "RR-008",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21n, #D-2026-12-21o",
+  "criteria": "qa-annotation-guideline-0.10 + spec-hoplon_doha-creator-r1 + D-2026-12-21n + D-2026-12-21o",
+  "files": {
+    "results": "evaluations/RR-008.provisional.jsonl",
+    "defects": "defects/RR-008.provisional.json"
+  },
+  "result_supersessions": [
+    {
+      "old": "cp3-e073",
+      "new": "cp3-e098",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확인(D-2026-12-21n '상황 전환이잖아', EXP-01 U07 레이블): m00 '다음날' 뒤 m01의 문제는 상황 전환 문제이며 유저 선택권(AGN-04)의 문제가 아니다. 확정 일정은 건너뛴 시간 동안 수행된 것으로 본다(D-2026-12-21o). 이 사건은 NAR-05로 판정한다."
+    }
+  ],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-005",
+      "new": "DEF-CP3-012",
+      "reason": "주 지표 AGN-04 → CTX-01(없던 대답 재구성), 상황 전환은 부 지표 NAR-05(D-2026-12-21n; 전환 앞 장면이 다른 세션이라 NAR-05 TRANSITION 결과를 만들 수 없음). 부 지표 CTX-05(일정 소실)·AGN-02(컵) 제거. 확정 일정은 수행된 것으로 봄(D-2026-12-21o). MAJOR → MINOR(QA 잠정, 확인 요청)"
+    }
+  ],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [
+    "cp3-e099"
+  ],
+  "new_defects_without_predecessor": [],
+  "annotation_updates": [
+    {
+      "target": "가이드 §6.8",
+      "field": "pending_revision",
+      "value": "시간 스킵 = 확정 일정 수행 전제(D-2026-12-21o). EXP-01 LLM 실행 뒤 가이드 0.11에 반영",
+      "basis": "D-2026-12-21o"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다. EXP-01 인간 레이블과 실험 정의는 바꾸지 않았다."
+}

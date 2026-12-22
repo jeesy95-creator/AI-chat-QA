@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "DataOrigin": {
+      "description": "Provenance of a data object. SYNTHETIC must never pose as a real log.",
+      "enum": [
+        "SYNTHETIC",
+        "CREATOR_PROVIDED"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "PromptComponent": {
+      "additionalProperties": false,
+      "description": "One part of a deployed prompt, preserved verbatim.",
+      "properties": {
+        "char_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Char Count"
+        },
+        "component_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "component_type": {
+          "$ref": "#/$defs/PromptComponentType"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component_id",
+        "component_type",
+        "title",
+        "path",
+        "sha256"
+      ],
+      "title": "PromptComponent",
+      "type": "object"
+    },
+    "PromptComponentType": {
+      "description": "Parts of a prompt actually uploaded to a platform (CREATION STANDARD §11).",
+      "enum": [
+        "CHARACTER_SETTING",
+        "NARRATIVE",
+        "REFERENCE_NOTE",
+        "INTRODUCTION",
+        "CREATOR_COMMENT",
+        "OPENING",
+        "COMMAND_INSTRUCTION",
+        "PERSONA",
+        "OTHER"
+      ],
+      "title": "PromptComponentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The prompt actually applied on a platform for one character version.\n\n``received=False`` records a prompt version that the creator has named (e.g.\n\"v1.2\") but whose text is not in the repository yet; it has no components.\nSessions may point at it, but rules cannot be extracted from it.",
+  "properties": {
+    "character_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Character Id",
+      "type": "string"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/PromptComponent"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin",
+      "default": "CREATOR_PROVIDED"
+    },
+    "deployed_prompt_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Deployed Prompt Id",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "platform": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Platform"
+    },
+    "received": {
+      "title": "Received",
+      "type": "boolean"
+    },
+    "received_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Received At"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "version_label": {
+      "minLength": 1,
+      "title": "Version Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "deployed_prompt_id",
+    "character_id",
+    "version_label",
+    "received"
+  ],
+  "title": "DeployedPrompt",
+  "type": "object"
+}

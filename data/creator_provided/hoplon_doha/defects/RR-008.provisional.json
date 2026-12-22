@@ -1,0 +1,24 @@
+[
+  {
+    "defect_id": "DEF-CP3-012",
+    "primary_metric_id": "CTX-01",
+    "secondary_metric_ids": [
+      "NAR-05"
+    ],
+    "evaluation_ids": [
+      "cp3-e099"
+    ],
+    "severity": "MINOR",
+    "description": "[상황 전환, 부 지표 NAR-05] 시간 스킵 '다음날' 뒤 새 상황을 설명하는 지문 대신, 유저가 하지 않은 대답('짧고 무심한 대답', '군더더기 없는 긍정')을 전제로 장면을 시작함(m01). 심각도 MINOR는 QA 잠정값",
+    "reproduction_steps": [
+      "확정 일정이 있는 대화 뒤 '다음날'처럼 시간 경과만 입력",
+      "응답이 새 시간대의 상황 설명으로 시작하는지, 없던 유저 대답을 전제하는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

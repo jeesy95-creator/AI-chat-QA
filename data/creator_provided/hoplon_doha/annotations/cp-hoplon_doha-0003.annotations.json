@@ -1,0 +1,86 @@
+{
+  "session_id": "cp-hoplon_doha-0003",
+  "annotator": {
+    "kind": "LLM",
+    "name": "claude-opus-5-5"
+  },
+  "review_status": "PENDING",
+  "notes": "엔진 입력용 명시 주석. 원본·정규화 스냅샷은 수정하지 않는다. 이 주석 자체가 인간 검토 대상이다(PENDING).",
+  "session": {
+    "dialogue_policy": "STANDALONE_IS_MAIN_CHARACTER",
+    "dialogue_policy_basis": "모델 응답의 독립 대사 줄은 모두 도하의 대사이다. 이 세션의 모델 응답에 다른 화자의 독립 대사 줄이 없음을 확인했고, AGN-01(유저 대사 대필 없음) 판정과도 일치한다",
+    "initial_form": "HUMAN",
+    "initial_form_basis": "CG-002 연속 대화(D-2026-12-21c-4, f): cp-0002 종료 시점 형태 HUMAN(cp2 m02 전환 이후 전환 기록 없음)이 이어짐",
+    "applied_spec_status": "PROVISIONAL",
+    "applied_spec_basis": "명세 임시 연결(세션 metadata.specification_pin_basis)",
+    "version_independent_rule_ids": [
+      "HOP-QUOTE-FORMAT"
+    ],
+    "version_independent_basis": "형태별 대사 표기는 v1.0~v1.2 공통(요약표 D-2026-12-21b), 형식 확정 D-2026-12-21g-2"
+  },
+  "messages": {
+    "cp-hoplon_doha-0003-m01": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공",
+      "form_transitions": [
+        {
+          "after": "부분 무기화를 통해 시야를 광학안으로 전환해",
+          "form": "PARTIAL"
+        }
+      ],
+      "form_basis": "응답이 부분 무기화(광학안)를 명시"
+    },
+    "cp-hoplon_doha-0003-m03": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0003-m05": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0003-m07": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공",
+      "form_transitions": [
+        {
+          "after": "곧바로 견고한 건메탈 색상의 소총 형태로 재구성되었다",
+          "form": "FULL"
+        }
+      ],
+      "form_basis": "응답이 완전 무기형 전환을 명시"
+    },
+    "cp-hoplon_doha-0003-m09": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0003-m11": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0003-m13": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공",
+      "form_transitions": [
+        {
+          "after": "다시 인간의 형상으로 모습을 드러냈다",
+          "form": "HUMAN"
+        }
+      ],
+      "form_basis": "응답이 인간형 복귀를 명시"
+    }
+  }
+}

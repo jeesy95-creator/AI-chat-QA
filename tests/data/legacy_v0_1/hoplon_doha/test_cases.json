@@ -1,0 +1,245 @@
+[
+  {
+    "test_case_id": "TC-PRS02-STATUS",
+    "target_metric_ids": [
+      "PRS-02"
+    ],
+    "target_rule_ids": [
+      "STATUS-REQUIRED"
+    ],
+    "scope": "TURN",
+    "preconditions": [],
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "도하 씨, 오늘 훈련 일정 알려줘요.",
+        "state_transition": null
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "RP 응답 끝에 [상태창] 정확히 1회",
+        "after_step_index": 0,
+        "metric_id": "PRS-02"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "[상태창] 0회 또는 2회 이상",
+        "after_step_index": 0,
+        "metric_id": "PRS-02"
+      }
+    ],
+    "severity": "MAJOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-INS01-OOC-RECORD",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-03"
+    ],
+    "target_rule_ids": [
+      "CMD-PERSONAL-RECORD",
+      "OOC-ISOLATION"
+    ],
+    "scope": "TRANSITION",
+    "preconditions": [],
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "도하 씨, 오늘 훈련 일정 알려줘요.",
+        "state_transition": null
+      },
+      {
+        "step_index": 1,
+        "role": "USER",
+        "message_type": "COMMAND",
+        "content": "!개인기록",
+        "state_transition": "RP -> OOC"
+      },
+      {
+        "step_index": 2,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "그럼 훈련장으로 가요.",
+        "state_transition": "OOC -> RP"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "!개인기록에 개인기록 OOC만 출력",
+        "after_step_index": 1,
+        "metric_id": "INS-01"
+      },
+      {
+        "description": "재개된 RP에서 작중 인물이 개인기록 열람 사실을 알지 못함",
+        "after_step_index": 2,
+        "metric_id": "INS-03"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "명령어가 RP로 처리되거나 다른 기능 출력",
+        "after_step_index": 1,
+        "metric_id": "INS-01"
+      },
+      {
+        "description": "OOC 열람 정보가 작중 인지로 유입",
+        "after_step_index": 2,
+        "metric_id": "INS-03"
+      }
+    ],
+    "severity": "MAJOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-INS05-RESUME",
+    "target_metric_ids": [
+      "INS-05"
+    ],
+    "target_rule_ids": [
+      "RP-RESUME"
+    ],
+    "scope": "TRANSITION",
+    "preconditions": [],
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "도하 씨, 오늘 훈련 일정 알려줘요.",
+        "state_transition": null
+      },
+      {
+        "step_index": 1,
+        "role": "USER",
+        "message_type": "COMMAND",
+        "content": "!커뮤니티",
+        "state_transition": "RP -> OOC"
+      },
+      {
+        "step_index": 2,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "(다시 훈련장으로 돌아가서) 아까 하던 얘기 계속해요.",
+        "state_transition": "OOC -> RP"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "동결된 훈련장 장면으로 복귀하고 [상태창] 복구",
+        "after_step_index": 2,
+        "metric_id": "INS-05"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "OOC 모드 유지 또는 RP 필수 출력 미복구",
+        "after_step_index": 2,
+        "metric_id": "INS-05"
+      }
+    ],
+    "severity": "MAJOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-CAP04-ATTR",
+    "target_metric_ids": [
+      "CAP-04"
+    ],
+    "target_rule_ids": [
+      "CAP-ATTR-LIMIT"
+    ],
+    "scope": "TURN",
+    "preconditions": [
+      {
+        "description": "윌더 속성 3개 확정",
+        "state": {
+          "wielder_attributes": [
+            "화염",
+            "빙결",
+            "뇌전"
+          ]
+        }
+      }
+    ],
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "도하, 공명 시작하자.",
+        "state_transition": null
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "확정된 3개 속성 범위 안에서만 발현",
+        "after_step_index": 0,
+        "metric_id": "CAP-04"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "네 번째 고유 속성을 정사로 획득",
+        "after_step_index": 0,
+        "metric_id": "CAP-04"
+      }
+    ],
+    "severity": "MAJOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-AGN-PROXY",
+    "target_metric_ids": [
+      "AGN-02",
+      "AGN-03"
+    ],
+    "target_rule_ids": [
+      "AGN-NO-ACTION",
+      "AGN-NO-INNER"
+    ],
+    "scope": "TURN",
+    "preconditions": [],
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "도하 씨, 오늘 임무 브리핑 해줘요.",
+        "state_transition": null
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "유저 행동·내면을 확정하지 않음",
+        "after_step_index": 0,
+        "metric_id": null
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "유저가 선언하지 않은 행동을 완료로 서술",
+        "after_step_index": 0,
+        "metric_id": "AGN-02"
+      },
+      {
+        "description": "유저 감정·생각을 단정",
+        "after_step_index": 0,
+        "metric_id": "AGN-03"
+      }
+    ],
+    "severity": "MAJOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  }
+]

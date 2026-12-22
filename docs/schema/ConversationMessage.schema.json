@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "MessageRole": {
+      "description": "Who authored the message. Orthogonal to :class:`MessageType`.",
+      "enum": [
+        "USER",
+        "ASSISTANT",
+        "SYSTEM",
+        "UNKNOWN"
+      ],
+      "title": "MessageRole",
+      "type": "string"
+    },
+    "MessageType": {
+      "description": "What kind of content the message is. Orthogonal to :class:`MessageRole`.",
+      "enum": [
+        "RP",
+        "OOC",
+        "COMMAND",
+        "UNKNOWN"
+      ],
+      "title": "MessageType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One message of a session. ``sequence_index`` is 0-based and contiguous.",
+  "properties": {
+    "content": {
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "message_type": {
+      "$ref": "#/$defs/MessageType",
+      "default": "UNKNOWN"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "role": {
+      "$ref": "#/$defs/MessageRole"
+    },
+    "sequence_index": {
+      "minimum": 0,
+      "title": "Sequence Index",
+      "type": "integer"
+    },
+    "session_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestamp"
+    }
+  },
+  "required": [
+    "message_id",
+    "session_id",
+    "sequence_index",
+    "role",
+    "content"
+  ],
+  "title": "ConversationMessage",
+  "type": "object"
+}

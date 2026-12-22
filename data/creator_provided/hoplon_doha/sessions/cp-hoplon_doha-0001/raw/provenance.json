@@ -1,0 +1,20 @@
+{
+  "session_id": "cp-hoplon_doha-0001",
+  "data_origin": "CREATOR_PROVIDED",
+  "received_at": "2026-12-19",
+  "received_via": "창작자가 Claude Code 대화에 직접 붙여 넣은 테스트 로그",
+  "capture": "어시스턴트가 붙여 넣은 텍스트를 그대로 옮겨 적음. 원본 화면/내보내기 파일은 받지 않았으므로 공백 일치는 최선 노력 수준",
+  "excluded_from_raw": [
+    "마지막 줄 '-> 지금가지 테스트한 거 평가해줘' (평가 요청 지시이며 대화 로그가 아님)"
+  ],
+  "unconfirmed": [
+    "platform",
+    "model_name",
+    "session created_at",
+    "persona sheet",
+    "'(자동진행: …)' 입력 주체",
+    "상태창 형식"
+  ],
+  "consent_and_privacy": "창작자 본인의 테스트 대화. 제3자 대화나 개인정보는 포함되지 않음(창작자 확인 필요)",
+  "sha256": "98eca1f5bba3799cf3fb938a1d8dcc16a5c7da22d3619708d37121aa6080e85a"
+}

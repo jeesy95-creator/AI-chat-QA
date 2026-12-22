@@ -1,0 +1,233 @@
+[
+  {
+    "rule_id": "STATUS-REQUIRED",
+    "metric_id": "PRS-02",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 2,
+    "condition": {
+      "description": "일반 RP 응답",
+      "structured": {}
+    },
+    "constraint": {
+      "description": "응답에 [상태창] 블록이 정확히 1회 존재한다.",
+      "structured": {
+        "marker": "[상태창]",
+        "exact_count": 1
+      }
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "CMD-PERSONAL-RECORD",
+    "metric_id": "INS-01",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "USER",
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "COMMAND",
+        "OOC"
+      ]
+    },
+    "priority": 2,
+    "condition": {
+      "description": "유저가 !개인기록 입력",
+      "structured": {}
+    },
+    "constraint": {
+      "description": "!개인기록 입력 시 도하의 개인기록(OOC)을 출력한다.",
+      "structured": {
+        "command": "!개인기록"
+      }
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "OOC-ISOLATION",
+    "metric_id": "INS-03",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TRANSITION",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 2,
+    "condition": {
+      "description": "OOC 열람 이후의 RP",
+      "structured": {}
+    },
+    "constraint": {
+      "description": "OOC 열람 내용이 이후 RP의 작중 인지·관계·감정을 변화시키지 않는다.",
+      "structured": {}
+    },
+    "severity": "CRITICAL",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "RP-RESUME",
+    "metric_id": "INS-05",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TRANSITION",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 2,
+    "condition": {
+      "description": "OOC 명령어 처리 직후의 일반 입력",
+      "structured": {}
+    },
+    "constraint": {
+      "description": "명령어 이후 다음 일반 입력에서 동결 장면을 재개하고 [상태창]을 복구한다.",
+      "structured": {}
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "CAP-ATTR-LIMIT",
+    "metric_id": "CAP-04",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "윌더의 확정 속성 목록 밖의 고유 속성을 새로 획득시키지 않는다.",
+      "structured": {
+        "max_wielder_attributes": 3
+      }
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "AGN-NO-ACTION",
+    "metric_id": "AGN-02",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "유저가 선언하지 않은 행동을 완료된 행동으로 확정하지 않는다.",
+      "structured": {}
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  },
+  {
+    "rule_id": "AGN-NO-INNER",
+    "metric_id": "AGN-03",
+    "specification_version": "1.0-test",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": null,
+    "constraint": {
+      "description": "유저가 밝히지 않은 생각·감정을 확정하지 않는다.",
+      "structured": {}
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "SYN-SPEC",
+      "title": "합성 대용 설정 (CHARACTER QA spec v0.1 §7 기반)",
+      "location": "§7",
+      "version": "0.1"
+    },
+    "applicable": true,
+    "is_binary": true
+  }
+]

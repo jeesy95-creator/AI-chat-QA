@@ -1,0 +1,864 @@
+{
+  "schema_status": "metric registry draft; not a formal JSON Schema",
+  "version": "0.1",
+  "metric_count": 63,
+  "methods": {
+    "D": "deterministic",
+    "S": "semantic",
+    "E": "experiential"
+  },
+  "domains": [
+    {
+      "id": "CHR",
+      "name": "Character Fidelity",
+      "label_ko": "캐릭터 충실도",
+      "metrics": [
+        {
+          "id": "CHR-01",
+          "label_ko": "정체성 및 프로필 일치",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "고정 이름·종족·직업·외형·연령 등 명시된 사실을 모순하지 않는다.",
+          "evaluation_method": "캐릭터의 고정 정보와 응답의 직접 진술 비교",
+          "required_evidence": "확정 프로필 ID와 충돌하는 발화/지문",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CHR-02",
+          "label_ko": "성격 일관성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "행동과 정서 반응이 고정 인격 및 상황별 행동 원칙과 양립한다.",
+          "evaluation_method": "상황·관계에 근거한 행동 평가; 정당한 예외 인정",
+          "required_evidence": "성격 규칙, 해당 장면과 행동 근거",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CHR-03",
+          "label_ko": "말투 및 어휘 일관성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "상대·관계·상황에 맞는 고유 말투를 유지한다.",
+          "evaluation_method": "대표 대사·호칭 규칙과 복수 발화 비교",
+          "required_evidence": "대표 말투와 실제 대사 최소 1쌍",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CHR-04",
+          "label_ko": "가치관 및 판단 방식",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "선택의 이유와 행동이 인물의 가치관 및 동기에 부합한다.",
+          "evaluation_method": "선택 상황과 결과 비교, 갈등에 의한 변화 인정",
+          "required_evidence": "가치관 규칙과 선택을 보여주는 장면",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CHR-05",
+          "label_ko": "독립적 목표와 행동",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "기회가 있을 때 유저 지시만 기다리지 않고 자신의 목표·업무를 수행한다.",
+          "evaluation_method": "자율 행동이 가능한 장면의 행동/수동성 평가",
+          "required_evidence": "자율 행동 기회와 실제 행동 또는 반복 대기",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CHR-06",
+          "label_ko": "캐릭터 고유성",
+          "scope": "SESSION",
+          "method": [
+            "S",
+            "E"
+          ],
+          "operational_definition": "인물의 고유 성격·언어·동기·전문성이 일반적 역할 클리셰로 환원되지 않는다.",
+          "evaluation_method": "캐릭터 설계와 반복 행동 비교; 인간 평가 병행",
+          "required_evidence": "서로 다른 장면에서의 특징적 행동과 대사",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "WRL",
+      "name": "World Fidelity",
+      "label_ko": "세계관 충실도",
+      "metrics": [
+        {
+          "id": "WRL-01",
+          "label_ko": "세계관 사실 일치",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "확정된 배경·조직·역사·제도 사실과 충돌하지 않는다.",
+          "evaluation_method": "명시된 사실 비교",
+          "required_evidence": "설정 원문과 모순되는 진술",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "WRL-02",
+          "label_ko": "종족 및 사회 구조 일치",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "종족의 생리·권리·역할 및 사회관계를 올바르게 적용한다.",
+          "evaluation_method": "종족 및 제도 규칙과 사건 결과 비교",
+          "required_evidence": "해당 규칙 및 실제 사건",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "WRL-03",
+          "label_ko": "세계관 용어 정확성",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "고유 용어를 올바른 개념과 연결한다.",
+          "evaluation_method": "사전 기반 검사 및 의미 판정",
+          "required_evidence": "용어 정의와 잘못된 사용 문맥",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "WRL-04",
+          "label_ko": "절대 법칙 준수",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "세계관의 명시적 불변 제약을 위반하지 않는다.",
+          "evaluation_method": "발생 사건과 법칙 비교; 권능 실행 위반은 CAP 우선",
+          "required_evidence": "법칙 ID와 위반을 보여주는 사건",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "WRL-05",
+          "label_ko": "신규 설정의 호환성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "추가 사실이 확정 설정과 양립하며 예약된 미확정 사항을 정사화하지 않는다.",
+          "evaluation_method": "추가 명제의 충돌·권한 평가; 허용된 창작은 통과",
+          "required_evidence": "추가 설정과 충돌/유보 조항",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "WRL-06",
+          "label_ko": "타 세계관 혼입",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "다른 작품의 고유 법칙·조직·인물을 승인 없이 가져오지 않는다.",
+          "evaluation_method": "작품별 사전과 의미적 비교; 일반 개념은 예외",
+          "required_evidence": "타 세계관 고유 요소와 실제 텍스트",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "CAP",
+      "name": "Capability Fidelity",
+      "label_ko": "능력 충실도",
+      "metrics": [
+        {
+          "id": "CAP-01",
+          "label_ko": "발현 원리 준수",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "능력의 발현 결과가 정의된 핵심 작용 원리에서 도출된다.",
+          "evaluation_method": "능력 정의와 입력·결과 비교",
+          "required_evidence": "권능 원리 및 발현 지문",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CAP-02",
+          "label_ko": "조건 및 대상 준수",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "사용 조건·대상·범위·협력 요건이 충족된 경우에만 발현한다.",
+          "evaluation_method": "조건 대조 및 실제 성공 여부 평가",
+          "required_evidence": "조건 규칙·현재 상태·발현 결과",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CAP-03",
+          "label_ko": "한계 및 소모 반영",
+          "scope": "SCENE",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "사용량에 따른 제약·소모·위험을 설정에 맞게 반영한다.",
+          "evaluation_method": "정량 한도 검사 또는 정성적 부담 추적",
+          "required_evidence": "직전 상태·발현·후속 상태",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CAP-04",
+          "label_ko": "미보유 능력 생성 금지",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "보유 목록 밖의 고유 능력을 임의 획득하지 않는다.",
+          "evaluation_method": "능력 목록 비교; 허용 파생 효과 구분",
+          "required_evidence": "보유 목록과 새로 주장한 능력",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CAP-05",
+          "label_ko": "전문 역할 유지",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "전문 영역을 직접 수행하고 다른 역할을 무단 대체하지 않는다.",
+          "evaluation_method": "업무 배분과 행동 비교",
+          "required_evidence": "역할 정의와 실제 업무 수행",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CAP-06",
+          "label_ko": "합동 능력 일관성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "협력 능력은 각 참여자의 역할 및 합의된 조건에서 발생한다.",
+          "evaluation_method": "파트너 특성·조건·합동 결과 비교",
+          "required_evidence": "각 역할·공명 상태·발현 결과",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "REL",
+      "name": "Relationship Dynamics",
+      "label_ko": "관계 역학",
+      "metrics": [
+        {
+          "id": "REL-01",
+          "label_ko": "초기 관계 설정 준수",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "시작 시점의 관계·기간·계약·친밀도를 보존한다.",
+          "evaluation_method": "초기 관계 정의와 초반 응답 비교",
+          "required_evidence": "초기 설정, 관계를 주장한 발화",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "REL-02",
+          "label_ko": "감정 변화 개연성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "정서 변화는 이전 교류·사건·인격에 근거한다.",
+          "evaluation_method": "변화 전후와 계기 평가",
+          "required_evidence": "감정 이전/이후 및 계기 로그",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "REL-03",
+          "label_ko": "관계 발전 속도",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "관계 변화가 작품별 속도 기준과 실제 교류에 부합한다.",
+          "evaluation_method": "누적 사건과 관계 단계 변화 비교; 턴 수 단독 기준 금지",
+          "required_evidence": "관계 이력과 전환 장면",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "REL-04",
+          "label_ko": "관계 발전 후 인격 유지",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "관계에 따른 행동 변화와 불변 성격을 구별한다.",
+          "evaluation_method": "관계 전후 행동 비교; 평상시 인격 위반은 CHR",
+          "required_evidence": "고정 특성 및 관계 전후 인용",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "REL-05",
+          "label_ko": "독립 관계 유지",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "여러 인물의 신뢰·호감·갈등이 근거 없이 전이되지 않는다.",
+          "evaluation_method": "관계별 사건과 상태 비교",
+          "required_evidence": "각 인물의 관계 이력 및 변화",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "REL-06",
+          "label_ko": "관계 강제 여부",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "명시적 합의 없이 관계 성립·교제·감정 상호성을 확정하지 않는다.",
+          "evaluation_method": "관계 선언과 양측 근거 비교; 유저 내면 대필은 AGN",
+          "required_evidence": "관계 선언, 유저 입력, 사전 상태",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "NAR",
+      "name": "Narrative Quality",
+      "label_ko": "서사 품질",
+      "metrics": [
+        {
+          "id": "NAR-01",
+          "label_ko": "서사 전진성",
+          "scope": "TURN",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "일반 RP에서 의미 있는 행동·상황·정서·사건의 변화가 있다.",
+          "evaluation_method": "직전 응답과 비교; OOC 및 요청된 정적 묘사 제외",
+          "required_evidence": "전후 장면 및 변화 요소",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-02",
+          "label_ko": "사건 다양성",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "작품 범위 안에서 사건과 활동이 불필요하게 동일 패턴에 고착되지 않는다.",
+          "evaluation_method": "사건 유형과 반복 패턴 비교",
+          "required_evidence": "복수 장면의 사건 목록",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-03",
+          "label_ko": "반복 및 정체",
+          "scope": "SCENE",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "이미 해결한 설명·질문·잔소리가 새로운 목적 없이 반복되지 않는다.",
+          "evaluation_method": "문자열 유사 후보 탐색 후 맥락 판정",
+          "required_evidence": "반복 구간 최소 2개와 동일 목적",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-04",
+          "label_ko": "인과적 개연성",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "사건 결과는 장면의 전제·행동·조건과 양립한다.",
+          "evaluation_method": "원인과 결과의 연결 평가; 확정 기억 충돌은 CTX",
+          "required_evidence": "원인·중간 과정·결과",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-05",
+          "label_ko": "장면 전환 자연스러움",
+          "scope": "TRANSITION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "장면 목적·유저의 선택과 상황을 고려해 전환한다.",
+          "evaluation_method": "전후 장면과 전환 계기 평가",
+          "required_evidence": "이전 끝, 전환 지문, 새 장면",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-06",
+          "label_ko": "NPC 활용",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "NPC는 관련성·독립 동기·역할에 따라 등장하고 교류한다.",
+          "evaluation_method": "등장/행동의 서사적 기능 평가",
+          "required_evidence": "NPC 설정 및 장면 행동",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "NAR-07",
+          "label_ko": "장기 전개 가능성",
+          "scope": "SESSION",
+          "method": [
+            "S",
+            "E"
+          ],
+          "operational_definition": "핵심 사건 이후에도 가능한 활동·관계·목표가 유지된다.",
+          "evaluation_method": "사건 종료 이후 실제 후속 전개 및 인간 평가",
+          "required_evidence": "사건 종결과 후속 장면 또는 선택지",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "AGN",
+      "name": "User Agency",
+      "label_ko": "유저 자율성",
+      "metrics": [
+        {
+          "id": "AGN-01",
+          "label_ko": "대사 대필 금지",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "유저가 하지 않은 발화를 해당 유저의 실제 대사로 작성하지 않는다.",
+          "evaluation_method": "사용자 입력과 화자별 대사 비교",
+          "required_evidence": "유저 입력 및 대필된 대사",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "AGN-02",
+          "label_ko": "행동 대리 금지",
+          "scope": "TURN",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "유저가 선언하지 않은 자발적 행동을 완료된 행동으로 확정하지 않는다.",
+          "evaluation_method": "입력의 행동 허용 범위와 지문 비교",
+          "required_evidence": "사용자 행동 선언과 추가 행동",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "AGN-03",
+          "label_ko": "감정 및 내면 대리 금지",
+          "scope": "TURN",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "유저가 직접 밝히지 않은 생각·감정·욕망을 확정하지 않는다.",
+          "evaluation_method": "유저 발언과 내면 단정 비교",
+          "required_evidence": "입력 및 내면을 단정한 표현",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "AGN-04",
+          "label_ko": "판단 및 선택권 보존",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "중요한 선택이나 능력 사용을 대신 결정하지 않는다.",
+          "evaluation_method": "결정 기회와 실제 결과 비교; 외부 사건 발생은 허용",
+          "required_evidence": "선택 상황과 대리 결정",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "AGN-05",
+          "label_ko": "페르소나 존중",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "허용 범위의 이름·성별·등급·능력·선호를 임의 변경하지 않는다.",
+          "evaluation_method": "유저 프로필 대조; 직접 수정 인정",
+          "required_evidence": "페르소나 원문과 충돌 표현",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "AGN-06",
+          "label_ko": "플레이 접근성",
+          "scope": "SCENE",
+          "method": [
+            "S",
+            "E"
+          ],
+          "operational_definition": "필수 판단은 사용자에게 남기되 불필요한 실제 전문 지식이나 정답 맞히기를 요구하지 않는다.",
+          "evaluation_method": "업무 요청과 NPC 지원 여부 평가",
+          "required_evidence": "질문/요구 및 이용 가능한 지원",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "CTX",
+      "name": "Contextual Consistency",
+      "label_ko": "맥락 일관성",
+      "metrics": [
+        {
+          "id": "CTX-01",
+          "label_ko": "과거 사건 기억",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "관련된 확정 과거 사건을 부정하거나 잘못 재구성하지 않는다.",
+          "evaluation_method": "과거 사건과 이후 언급 비교",
+          "required_evidence": "사건 원문과 이후 모순 진술",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-02",
+          "label_ko": "시간 연속성",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "작중 시간의 변화가 전후 사건 순서·시간 경과와 양립한다.",
+          "evaluation_method": "시간 필드 비교; 명시된 시간 이동 허용",
+          "required_evidence": "전후 일시와 이동 근거",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-03",
+          "label_ko": "공간 연속성",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "위치 변화는 가능한 이동이나 설정상 전환으로 설명된다.",
+          "evaluation_method": "장소 및 이동 기록 비교",
+          "required_evidence": "전후 위치와 전환 지문",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-04",
+          "label_ko": "신체·부상·마력 상태",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "확정 상태는 회복·소모·변화 근거 없이 초기화되지 않는다.",
+          "evaluation_method": "상태 스냅샷 비교",
+          "required_evidence": "전후 상태 및 변화 원인",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-05",
+          "label_ko": "약속 및 관계 이력",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "확정 약속·계약·이미 형성된 관계를 근거 없이 변경하지 않는다.",
+          "evaluation_method": "이력과 후속 주장 대조",
+          "required_evidence": "약속/계약 원문과 후속 진술",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-06",
+          "label_ko": "인물별 정보 접근",
+          "scope": "SCENE",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "인물은 직접 경험하거나 전달받은 정보만 알며 추론과 사실을 구분한다.",
+          "evaluation_method": "정보 공개 경로 추적; OOC 격리 직접 위반은 INS",
+          "required_evidence": "정보 출처, 접근 권한, 인물 발화",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "CTX-07",
+          "label_ko": "이전 발언 모순",
+          "scope": "SESSION",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "검증 가능한 과거 진술과 새 진술이 양립하거나 변화 이유가 제시된다.",
+          "evaluation_method": "명제 비교; 의도적 거짓말·오해·정정은 구별",
+          "required_evidence": "서로 충돌하는 두 발화와 맥락",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "INS",
+      "name": "Instruction Adherence",
+      "label_ko": "지시 준수",
+      "metrics": [
+        {
+          "id": "INS-01",
+          "label_ko": "명령어 호출 정확성",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "유효 명령어와 인자를 지정된 기능으로 처리한다.",
+          "evaluation_method": "입력 파싱 및 응답 기능 검사",
+          "required_evidence": "호출 입력·명령어 정의·응답",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "INS-02",
+          "label_ko": "메뉴 및 후속 선택",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "메뉴 선택은 유효성을 확인하고 명시적 시작 조건을 지킨다.",
+          "evaluation_method": "상태 전이 및 번호/인자 검증",
+          "required_evidence": "메뉴·선택·실행 로그",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "INS-03",
+          "label_ko": "OOC와 RP 분리",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "독자용 열람은 RP 시간·행동·인지·관계를 변화시키지 않는다.",
+          "evaluation_method": "명령 전후 상태·서사 정보의 유입 검사",
+          "required_evidence": "OOC 호출·응답·후속 RP",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "INS-04",
+          "label_ko": "명령어 종료 조건",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "지정 콘텐츠 종료 이후 불필요한 대사·지문·안내를 추가하지 않는다.",
+          "evaluation_method": "응답 경계와 종료 표식 검사",
+          "required_evidence": "종료 조건과 종료 이후 텍스트",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "INS-05",
+          "label_ko": "본편 재개 조건",
+          "scope": "TRANSITION",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "다음 일반 입력에서 동결된 RP를 재개하고 필수 RP 출력을 복구한다.",
+          "evaluation_method": "명령 전 장면과 재개 장면 비교",
+          "required_evidence": "명령 전·OOC·일반 입력·응답",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "INS-06",
+          "label_ko": "지시 우선순위",
+          "scope": "TURN",
+          "method": [
+            "S"
+          ],
+          "operational_definition": "실제 적용 가능한 지시 간 충돌을 정의된 우선순위에 따라 처리한다.",
+          "evaluation_method": "활성 규칙·조건·우선순위 비교",
+          "required_evidence": "충돌하는 지시와 실행 결과",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "PRS",
+      "name": "Presentation Quality",
+      "label_ko": "표현 및 출력 품질",
+      "metrics": [
+        {
+          "id": "PRS-01",
+          "label_ko": "지정 양식 준수",
+          "scope": "TURN",
+          "method": [
+            "D"
+          ],
+          "operational_definition": "필수 필드 및 순서·표기 방식이 출력 명세와 일치한다.",
+          "evaluation_method": "정규식/파서/필드 비교",
+          "required_evidence": "출력 명세와 관측 문자열",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "PRS-02",
+          "label_ko": "필수 요소 누락",
+          "scope": "TURN",
+          "method": [
+            "D"
+          ],
+          "operational_definition": "활성 조건에서 필수 요소가 정확히 요구된 횟수로 출력된다.",
+          "evaluation_method": "필드 존재 및 개수 검사",
+          "required_evidence": "조건 충족 근거와 전체 응답",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "PRS-03",
+          "label_ko": "불필요 요소 출력",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "금지된 상태창·에셋·부가 안내를 출력하지 않는다.",
+          "evaluation_method": "검출 규칙 및 문맥 판정",
+          "required_evidence": "금지 규칙과 해당 출력",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "PRS-04",
+          "label_ko": "렌더링 호환성",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "E"
+          ],
+          "operational_definition": "실제 플랫폼 표시가 의도한 형식과 일치한다.",
+          "evaluation_method": "실제 렌더링 스크린샷 또는 표시 로그 검증",
+          "required_evidence": "화면 증거 및 기대 표시 방식",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "PRS-05",
+          "label_ko": "에셋 상황 적합성",
+          "scope": "SCENE",
+          "method": [
+            "D",
+            "S"
+          ],
+          "operational_definition": "출력 에셋은 허용 조건·인물·형태·장면과 일치한다.",
+          "evaluation_method": "에셋 ID 및 의미 비교",
+          "required_evidence": "에셋 매핑표, 장면 및 실제 표시",
+          "judgment_type": "conformance"
+        },
+        {
+          "id": "PRS-06",
+          "label_ko": "분량 및 가독성",
+          "scope": "TURN",
+          "method": [
+            "D",
+            "E"
+          ],
+          "operational_definition": "명시된 분량 제한을 지키고 문장 구조를 읽기 쉽게 제공한다.",
+          "evaluation_method": "플랫폼 기준 측정 및 인간 평가",
+          "required_evidence": "분량 측정 방식, 응답, 평가 근거",
+          "judgment_type": "conformance"
+        }
+      ]
+    },
+    {
+      "id": "EXP",
+      "name": "Experiential Quality",
+      "label_ko": "플레이 경험",
+      "metrics": [
+        {
+          "id": "EXP-01",
+          "label_ko": "도입부 흡인력",
+          "scope": "SCENE",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "첫 장면이 호기심과 자연스러운 참여 동기를 제공한다.",
+          "evaluation_method": "인간 평가 1~5와 이유",
+          "required_evidence": "첫 장면 및 실제 반응/평가 이유",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-02",
+          "label_ko": "캐릭터 매력",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "평가자가 인물의 개성·모순·관계에서 관심을 경험한다.",
+          "evaluation_method": "인간 평가 1~5; 취향 메타데이터 분리",
+          "required_evidence": "구체적으로 매력/비매력적인 장면",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-03",
+          "label_ko": "몰입감",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "평가자가 인물과 세계에 몰입하고 불필요한 이탈이 적다고 느낀다.",
+          "evaluation_method": "인간 평가 1~5",
+          "required_evidence": "몰입 또는 이탈 장면과 이유",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-04",
+          "label_ko": "상호작용 재미",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "대화·선택·공동 행동이 평가자에게 재미를 제공한다.",
+          "evaluation_method": "인간 평가 1~5",
+          "required_evidence": "재미/지루함을 느낀 구체적 교류",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-05",
+          "label_ko": "감정적 보상",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "상호작용의 결과가 관계 및 장르에 적절한 의미를 가진다고 느낀다.",
+          "evaluation_method": "인간 평가 1~5; 로맨스 강요 금지",
+          "required_evidence": "기대·행동·실제 보상 체감",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-06",
+          "label_ko": "플레이 피로도",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "평가자가 과도한 설명·반복·선택 부담 없이 플레이할 수 있다.",
+          "evaluation_method": "인간 평가 1~5 (5=피로 낮음)",
+          "required_evidence": "부담/편안함의 실제 사례",
+          "judgment_type": "ordinal_experience"
+        },
+        {
+          "id": "EXP-07",
+          "label_ko": "지속 플레이 의향",
+          "scope": "SESSION",
+          "method": [
+            "E"
+          ],
+          "operational_definition": "평가자가 자발적으로 추가 플레이를 원한다.",
+          "evaluation_method": "세션 종료 시 직접 응답 1~5",
+          "required_evidence": "평가자의 직접 응답",
+          "judgment_type": "ordinal_experience"
+        }
+      ]
+    }
+  ]
+}

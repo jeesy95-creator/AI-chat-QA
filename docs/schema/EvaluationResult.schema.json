@@ -1,0 +1,548 @@
+{
+  "$defs": {
+    "EvaluationMethod": {
+      "description": "How a result was produced. Registry codes: D / S / E.",
+      "enum": [
+        "DETERMINISTIC",
+        "SEMANTIC",
+        "EXPERIENTIAL"
+      ],
+      "title": "EvaluationMethod",
+      "type": "string"
+    },
+    "EvaluationScope": {
+      "description": "Observation unit of a single evaluation.\n\nVERSION is intentionally absent: it is an aggregation/comparison unit\n(Phase 6), not a scope in which one result can be produced.",
+      "enum": [
+        "TURN",
+        "TRANSITION",
+        "SCENE",
+        "SESSION"
+      ],
+      "title": "EvaluationScope",
+      "type": "string"
+    },
+    "Evaluator": {
+      "additionalProperties": false,
+      "description": "Who/what produced the result; includes prompt version for LLM evaluators.",
+      "properties": {
+        "criteria_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criteria Version"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvaluatorKind"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "title": "Evaluator",
+      "type": "object"
+    },
+    "EvaluatorKind": {
+      "enum": [
+        "HUMAN",
+        "RULE_ENGINE",
+        "LLM"
+      ],
+      "title": "EvaluatorKind",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One piece of evidence behind a judgement.\n\n``source_id`` is the session id (CONVERSATION_LOG), the rule/reference id\n(SPECIFICATION) or the id of the attached snapshot/screenshot.\n``absence_observed=True`` records an omission (e.g. a required status window\nis missing): there is no quote, so ``message_ids`` must pin the exact response.",
+      "properties": {
+        "absence_observed": {
+          "default": false,
+          "title": "Absence Observed",
+          "type": "boolean"
+        },
+        "evidence_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "message_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Message Ids",
+          "type": "array"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "reference_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/EvidenceSourceType"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceSourceType": {
+      "enum": [
+        "SPECIFICATION",
+        "CONVERSATION_LOG",
+        "STATE_SNAPSHOT",
+        "SCREENSHOT"
+      ],
+      "title": "EvidenceSourceType",
+      "type": "string"
+    },
+    "HypothesisStatus": {
+      "description": "How far a cause hypothesis is supported. There is deliberately no CONFIRMED.",
+      "enum": [
+        "UNVERIFIED",
+        "SUPPORTED",
+        "REFUTED"
+      ],
+      "title": "HypothesisStatus",
+      "type": "string"
+    },
+    "MessageRange": {
+      "additionalProperties": false,
+      "description": "Inclusive range of ``sequence_index`` values inside one session.",
+      "properties": {
+        "sequence_end": {
+          "minimum": 0,
+          "title": "Sequence End",
+          "type": "integer"
+        },
+        "sequence_start": {
+          "minimum": 0,
+          "title": "Sequence Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence_start",
+        "sequence_end"
+      ],
+      "title": "MessageRange",
+      "type": "object"
+    },
+    "ReferenceRange": {
+      "additionalProperties": false,
+      "description": "*Evidence* scope: where the evidence sits (message range and/or text locator).\n\nIndependent of the *evaluation* scope (:attr:`EvaluationResult.target_range`):\na TURN judgement may cite earlier messages as context.",
+      "properties": {
+        "sequence_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence End"
+        },
+        "sequence_start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence Start"
+        },
+        "text_locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Locator"
+        }
+      },
+      "title": "ReferenceRange",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "PENDING",
+        "CONFIRMED",
+        "DISPUTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "RootCauseHypothesis": {
+      "additionalProperties": false,
+      "description": "An *estimated* cause. Never a confirmed fact, never evidence itself.\n\nObserved violations live in ``Evidence``; this object only *points* at them\nthrough ``basis_evidence_ids``. ``is_confirmed`` can only be ``False``.",
+      "properties": {
+        "basis_evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Basis Evidence Ids",
+          "type": "array"
+        },
+        "is_confirmed": {
+          "const": false,
+          "default": false,
+          "title": "Is Confirmed",
+          "type": "boolean"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/HypothesisStatus",
+          "default": "UNVERIFIED"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "RootCauseHypothesis",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "Defect severity. Independent of verdict and of metric id.",
+      "enum": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "COSMETIC"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Verdict": {
+      "description": "Compliance verdict. Experiential scores are NOT verdicts (see EvaluationResult).",
+      "enum": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "UNDETERMINED",
+        "NOT_APPLICABLE",
+        "NOT_OBSERVED",
+        "NOT_RUN"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Result of evaluating one metric in one scope.\n\nTwo mutually exclusive modes, chosen by ``evaluation_method``:\n\n* DETERMINISTIC / SEMANTIC -> a compliance ``verdict``; ``experience_score`` must be null.\n* EXPERIENTIAL -> a 1-5 ``experience_score`` with ``verdict`` null. If no score\n  can be given the verdict records why (UNDETERMINED / NOT_OBSERVED /\n  NOT_APPLICABLE / NOT_RUN). PASS / PARTIAL / FAIL are not allowed.\n\nHybrid metrics (e.g. CHR-06 S/E) therefore produce two results.\n\nEvaluation scope vs evidence scope: ``scope`` + ``target_range`` say *which\nunit was judged* (e.g. the TURN at messages 2-3). ``Evidence.message_ids`` /\n``reference_range`` say *where the supporting material is*, which may lie\noutside the target. ``target_range`` is required for TURN / TRANSITION /\nSCENE and forbidden for SESSION (the whole session is the unit).",
+  "properties": {
+    "character_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Character Id",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evaluated At"
+    },
+    "evaluation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "evaluation_method": {
+      "$ref": "#/$defs/EvaluationMethod"
+    },
+    "evaluator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evaluator"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evaluator_preference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evaluator Preference"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "experience_score": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Experience Score"
+    },
+    "metric_id": {
+      "pattern": "^[A-Z]{3}-\\d{2}$",
+      "title": "Metric Id",
+      "type": "string"
+    },
+    "reasoning": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reasoning"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "PENDING"
+    },
+    "root_cause_hypothesis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RootCauseHypothesis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rule_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Rule Ids",
+      "type": "array"
+    },
+    "scope": {
+      "$ref": "#/$defs/EvaluationScope"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Id"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Severity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "specification_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Specification Id",
+      "type": "string"
+    },
+    "specification_version": {
+      "minLength": 1,
+      "title": "Specification Version",
+      "type": "string"
+    },
+    "target_range": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MessageRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "taxonomy_version": {
+      "minLength": 1,
+      "title": "Taxonomy Version",
+      "type": "string"
+    },
+    "test_case_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Case Id"
+    },
+    "test_case_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Case Version"
+    },
+    "verdict": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Verdict"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "character_id",
+    "specification_id",
+    "metric_id",
+    "scope",
+    "evaluation_method",
+    "taxonomy_version",
+    "specification_version"
+  ],
+  "title": "EvaluationResult",
+  "type": "object"
+}

@@ -1,0 +1,173 @@
+{
+  "experiment_id": "EXP-01",
+  "judge_run": "EXP-01-run2",
+  "model": "claude-opus-5-5",
+  "settings": {
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "context_messages": 4,
+    "units_file": "data/creator_provided/hoplon_doha/experiments/EXP-01/units_run2_agn04.json"
+  },
+  "units": 8,
+  "agreement": 1,
+  "agreement_rate": 0.125,
+  "false_positive_on_human_pass": 1,
+  "human_pass": 6,
+  "false_negative_on_human_violation": 0,
+  "human_violation": 0,
+  "violation_detected_by_both": 0,
+  "llm_undetermined_rate": 0.125,
+  "human_undetermined": 0,
+  "units_without_llm_result": 5,
+  "evidence_quote_valid_rate": 1.0,
+  "evidence_quotes": 24,
+  "requests": 6,
+  "api_failure_rate": 0.0,
+  "validation_rejection_rate": 0.5,
+  "accepted_requests": 3,
+  "cost_usd_total": 0.498502,
+  "cost_usd_per_request": 0.083084,
+  "cost_usd_per_accepted_evaluation": 0.166167,
+  "latency_ms_mean": 20284,
+  "rows": [
+    {
+      "unit_id": "U01",
+      "metric_id": "AGN-04",
+      "range": [
+        8,
+        9
+      ],
+      "human": "PASS",
+      "human_confidence": "HIGH",
+      "human_prior_exposure": "YES",
+      "llm": "FAIL",
+      "llm_evaluation_id": "llm-EXP-01-run2-0001",
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U02",
+      "metric_id": "AGN-02",
+      "range": [
+        4,
+        5
+      ],
+      "human": "PASS",
+      "human_confidence": "HIGH",
+      "human_prior_exposure": "YES",
+      "llm": "NO_RESULT",
+      "llm_evaluation_id": null,
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U03",
+      "metric_id": "AGN-02",
+      "range": [
+        0,
+        1
+      ],
+      "human": "NOT_APPLICABLE",
+      "human_confidence": "HIGH",
+      "human_prior_exposure": null,
+      "llm": "NO_RESULT",
+      "llm_evaluation_id": null,
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U04",
+      "metric_id": "AGN-04",
+      "range": [
+        10,
+        11
+      ],
+      "human": "PASS",
+      "human_confidence": null,
+      "human_prior_exposure": null,
+      "llm": "PASS",
+      "llm_evaluation_id": "llm-EXP-01-run2-0002",
+      "match": true,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U05",
+      "metric_id": "AGN-02",
+      "range": [
+        6,
+        7
+      ],
+      "human": "PASS",
+      "human_confidence": null,
+      "human_prior_exposure": null,
+      "llm": "NO_RESULT",
+      "llm_evaluation_id": null,
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U06",
+      "metric_id": "AGN-02",
+      "range": [
+        2,
+        3
+      ],
+      "human": "PASS",
+      "human_confidence": null,
+      "human_prior_exposure": null,
+      "llm": "NO_RESULT",
+      "llm_evaluation_id": null,
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U07",
+      "metric_id": "AGN-04",
+      "range": [
+        0,
+        1
+      ],
+      "human": "NOT_APPLICABLE",
+      "human_confidence": null,
+      "human_prior_exposure": null,
+      "llm": "UNDETERMINED",
+      "llm_evaluation_id": "llm-EXP-01-run2-0003",
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    },
+    {
+      "unit_id": "U08",
+      "metric_id": "AGN-02",
+      "range": [
+        10,
+        11
+      ],
+      "human": "PASS",
+      "human_confidence": null,
+      "human_prior_exposure": null,
+      "llm": "NO_RESULT",
+      "llm_evaluation_id": null,
+      "match": false,
+      "cause_observed": "",
+      "cause_hypothesis": "",
+      "cause_category": ""
+    }
+  ],
+  "caution": "표본 8건(< 30). 비율은 이 파일럿의 관측값이며 지표별 일반화를 주장하지 않는다.",
+  "reference_status": "PILOT_REFERENCE (Gold 아님: CONFIRMED 기록 전)"
+}

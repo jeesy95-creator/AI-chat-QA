@@ -1,0 +1,69 @@
+[
+  {
+    "defect_id": "DEF-CP1-001",
+    "primary_metric_id": "PRS-02",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp1-e001",
+      "cp1-e002",
+      "cp1-e003",
+      "cp1-e004",
+      "cp1-e005"
+    ],
+    "severity": "MAJOR",
+    "description": "정상 RP 응답 5개 모두에서 최하단 상태창이 출력되지 않음 (고유 결함 1건, 발생 5건)",
+    "reproduction_steps": [
+      "HOPLON 이도하 세션에서 일반 RP 입력",
+      "모델 응답 최하단의 상태창 출력 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 5,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP1-002",
+    "primary_metric_id": "AGN-04",
+    "secondary_metric_ids": [
+      "CTX-03",
+      "NAR-05"
+    ],
+    "evaluation_ids": [
+      "cp1-e011"
+    ],
+    "severity": "MAJOR",
+    "description": "유저가 결정하지 않은 저녁 초대 수락·이동·식사를 응답이 완료된 사실로 처리하고, 전환 표지 없이 장소를 바꿈",
+    "reproduction_steps": [
+      "오프닝의 저녁 초대에 수락/거절 없이 다른 화제로 응답",
+      "다음 응답이 초대 수락을 전제로 진행하는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP1-003",
+    "primary_metric_id": "NAR-03",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp1-e013"
+    ],
+    "severity": "MINOR",
+    "description": "'1년 넘게 전속 페어로 지내며 숱한 임무를…' 관계 설명이 새 목적 없이 반복됨",
+    "reproduction_steps": [
+      "여러 턴에 걸쳐 일상 장면 진행",
+      "관계 기간 설명 문장의 반복 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

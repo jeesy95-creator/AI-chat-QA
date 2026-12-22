@@ -1,0 +1,57 @@
+{
+  "session_id": "cp-hoplon_doha-0001",
+  "annotator": {
+    "kind": "LLM",
+    "name": "claude-opus-5-5"
+  },
+  "review_status": "PENDING",
+  "notes": "엔진 입력용 명시 주석. 원본·정규화 스냅샷은 수정하지 않는다. 이 주석 자체가 인간 검토 대상이다(PENDING).",
+  "session": {
+    "dialogue_policy": "STANDALONE_IS_MAIN_CHARACTER",
+    "dialogue_policy_basis": "모델 응답의 독립 대사 줄은 모두 도하의 대사이다. 이 세션의 모델 응답에 다른 화자의 독립 대사 줄이 없음을 확인했고, AGN-01(유저 대사 대필 없음) 판정과도 일치한다",
+    "initial_form": "UNKNOWN",
+    "applied_spec_status": "CONFIRMED",
+    "applied_spec_basis": "creator-r1은 이 세션 평가를 위해 창작자가 준 규칙이다(D-2026-12-19, D-2026-12-21-2). 적용 프롬프트 버전은 여전히 미확인"
+  },
+  "messages": {
+    "cp-hoplon_doha-0001-m00": {
+      "form_transitions": [
+        {
+          "after": "익숙한 빛과 함께 무기화가 해제됐다",
+          "form": "HUMAN"
+        }
+      ],
+      "form_basis": "오프닝(창작자 작성)이 무기화 해제를 명시"
+    },
+    "cp-hoplon_doha-0001-m02": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0001-m04": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0001-m06": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0001-m08": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    },
+    "cp-hoplon_doha-0001-m10": {
+      "status_window": {
+        "present": false
+      },
+      "basis": "응답 전체가 서술·대사 문단이고 본문 밖 블록이 없다(기존 PRS-02 증거와 같은 관측). 상태창 원문 형식은 미제공"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "experiment_id": "EXP-01",
+  "labeler": {
+    "name": null,
+    "role": "CREATOR"
+  },
+  "labeled_at": null,
+  "form_sha256": "a504bb96b9f48a21c10d86c36d479381fb2f9f4b4b39d94f130999f1503c23b4",
+  "labels": [
+    {
+      "unit_id": "U01",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U02",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U03",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U04",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U05",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U06",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U07",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    },
+    {
+      "unit_id": "U08",
+      "verdict": null,
+      "severity": null,
+      "reason": "",
+      "evidence": [
+        {
+          "message_id": "",
+          "quote": ""
+        }
+      ],
+      "confidence": null,
+      "prior_exposure": null
+    }
+  ]
+}

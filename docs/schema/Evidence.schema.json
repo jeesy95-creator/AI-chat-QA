@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "EvidenceSourceType": {
+      "enum": [
+        "SPECIFICATION",
+        "CONVERSATION_LOG",
+        "STATE_SNAPSHOT",
+        "SCREENSHOT"
+      ],
+      "title": "EvidenceSourceType",
+      "type": "string"
+    },
+    "ReferenceRange": {
+      "additionalProperties": false,
+      "description": "*Evidence* scope: where the evidence sits (message range and/or text locator).\n\nIndependent of the *evaluation* scope (:attr:`EvaluationResult.target_range`):\na TURN judgement may cite earlier messages as context.",
+      "properties": {
+        "sequence_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence End"
+        },
+        "sequence_start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence Start"
+        },
+        "text_locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Locator"
+        }
+      },
+      "title": "ReferenceRange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One piece of evidence behind a judgement.\n\n``source_id`` is the session id (CONVERSATION_LOG), the rule/reference id\n(SPECIFICATION) or the id of the attached snapshot/screenshot.\n``absence_observed=True`` records an omission (e.g. a required status window\nis missing): there is no quote, so ``message_ids`` must pin the exact response.",
+  "properties": {
+    "absence_observed": {
+      "default": false,
+      "title": "Absence Observed",
+      "type": "boolean"
+    },
+    "evidence_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "explanation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Explanation"
+    },
+    "message_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Message Ids",
+      "type": "array"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quote"
+    },
+    "reference_range": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_type": {
+      "$ref": "#/$defs/EvidenceSourceType"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "source_type",
+    "source_id"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

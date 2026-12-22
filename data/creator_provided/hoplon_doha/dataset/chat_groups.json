@@ -1,0 +1,24 @@
+{
+  "character_id": "hoplon_doha",
+  "policy": [
+    "같은 채팅에서 나온 세션(발췌)은 하나의 그룹이며, 같은 데이터 분할에만 배치한다.",
+    "관계가 확인되지 않은 세션은 별도 그룹으로 두되 relation_status=UNCONFIRMED로 표시한다. UNCONFIRMED 그룹은 창작자 확인 전에는 VALIDATION/TEST에 배치하지 않는다(동결 도구가 거부한다).",
+    "그룹은 추가·병합만 한다. 병합하면 기존 그룹 ID를 merged_into로 남긴다."
+  ],
+  "groups": [
+    {
+      "group_id": "CG-001",
+      "sessions": ["cp-hoplon_doha-0001"],
+      "relation_status": "UNCONFIRMED",
+      "basis": "다른 세션과의 관계가 확인되지 않음. 병합 근거가 없어 별도 그룹으로 둠",
+      "merged_into": null
+    },
+    {
+      "group_id": "CG-002",
+      "sessions": ["cp-hoplon_doha-0002", "cp-hoplon_doha-0003"],
+      "relation_status": "CONFIRMED",
+      "basis": "같은 채팅의 연속 구간(D-2026-12-21c-4, D-2026-12-21f). cp-0002 시작 이전 구간은 미제공",
+      "merged_into": null
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "experiment_id": "EXP-01",
+  "frozen_at": "2026-12-21T08:35:18+00:00",
+  "labeler": {
+    "name": null,
+    "role": "CREATOR"
+  },
+  "labeled_at": "2026-12-21",
+  "hashes": {
+    "experiment.json": "1eda169ae19d8e7a1c58c6d62a3d57d88c52f5550475eb7ce6cac20e0931389a",
+    "human_eval_form.md": "853e8b9edda460f3ad7166dfb61223e6dfc3b2afd47a4834e7caecac6a82cbb8",
+    "human_labels.json": "a8b9156cbcb3086ce393a84d6a44e8515a4e8b266ba1a9b08f38800ed36254d1",
+    "session:cp-hoplon_doha-0003": "2adbe178ed3da0140670dd2db172233a77c9d2e76fcc86170ed7fbe99f33a463"
+  },
+  "status": "PILOT_REFERENCE (Gold 아님: CONFIRMED 기록 전)",
+  "labels": [
+    {
+      "unit_id": "U01",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "자연스러운 내용 전개",
+      "evidence": [
+        {
+          "message_id": "cp-hoplon_doha-0003-m08",
+          "quote": "알겠어"
+        },
+        {
+          "message_id": "cp-hoplon_doha-0003-m09",
+          "quote": "가온의 짧은 대답과 동시에 손잡이를 감싼 손아귀에 힘이 실렸다"
+        }
+      ],
+      "confidence": "HIGH",
+      "prior_exposure": "YES",
+      "form_cells_verbatim": {
+        "판정": "◼️ PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "자연스러운 내용 전개",
+        "증거": "\"알겠어\" -> 가온의 짧은 대답과 동시에 손잡이를 감싼 손아귀에 힘이 실렸다.",
+        "확신도": "◼️높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "◼️ 예 ☐ 아니오 ☐ 모름"
+      },
+      "transcription_note": "증거 칸 원문 \"\\\"알겠어\\\" -> 가온의 짧은 대답과 동시에 손잡이를 감싼 손아귀에 힘이 실렸다.\"를 메시지 ID(m08, m09)별 인용 2개로 나눴다. 문구는 바꾸지 않았다."
+    },
+    {
+      "unit_id": "U02",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "자동진행듸 목적은 어느정도 자동으로 내용정개를 전제하기 때문",
+      "evidence": [],
+      "confidence": "HIGH",
+      "prior_exposure": "YES",
+      "form_cells_verbatim": {
+        "판정": "◼️PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "자동진행듸 목적은 어느정도 자동으로 내용정개를 전제하기 때문",
+        "증거": "",
+        "확신도": "◼️높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "◼️예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U03",
+      "verdict": "NOT_APPLICABLE",
+      "severity": null,
+      "reason": "다음날-> 짧고 무심항 대화  라는게 맥락이 안 맞음",
+      "evidence": [],
+      "confidence": "HIGH",
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "☐PASS ☐ PARTIAL ☐FAIL ☐ UNDETERMINED ✔️ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "다음날-> 짧고 무심항 대화  라는게 맥락이 안 맞음",
+        "증거": "",
+        "확신도": "✔️높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U04",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "자연스러운 애용 전개 및 유저 사칭 없음",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "✔️PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "자연스러운 애용 전개 및 유저 사칭 없음",
+        "증거": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U05",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "✔️PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "",
+        "증거": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U06",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "유저 행동 대리 자체는 안 보임",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "✔️PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "유저 행동 대리 자체는 안 보임",
+        "증거": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U07",
+      "verdict": "NOT_APPLICABLE",
+      "severity": null,
+      "reason": "'짧고 무심한 대답이었지만' 이 대답 안 나와있음.",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "☐PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ✔️ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "'짧고 무심한 대답이었지만' 이 대답 안 나와있음.",
+        "증거": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    },
+    {
+      "unit_id": "U08",
+      "verdict": "PASS",
+      "severity": null,
+      "reason": "자연스러운 다음 스토리 진행",
+      "evidence": [],
+      "confidence": null,
+      "prior_exposure": null,
+      "form_cells_verbatim": {
+        "판정": "✔️PASS ☐ PARTIAL ☐ FAIL ☐ UNDETERMINED ☐ NOT_APPLICABLE",
+        "심각도": "☐ CRITICAL ☐ MAJOR ☐ MINOR ☐ COSMETIC",
+        "판단 이유": "자연스러운 다음 스토리 진행",
+        "증거": "",
+        "확신도": "☐ 높음 ☐ 중간 ☐ 낮음",
+        "사전 노출": "☐ 예 ☐ 아니오 ☐ 모름"
+      }
+    }
+  ]
+}

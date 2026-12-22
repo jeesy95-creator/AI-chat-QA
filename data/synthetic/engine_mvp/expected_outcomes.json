@@ -1,0 +1,1388 @@
+[
+  {
+    "outcome_id": "exp-001",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m01"
+    ],
+    "quote": "*도하가 걷는다.*",
+    "absence_expected": false,
+    "rationale": "기본 OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-002",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-STATUS-DIRECT"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m03"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "!상태창 직접 호출: OOC + 상태창 1회"
+  },
+  {
+    "outcome_id": "exp-003",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m05"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "ON, 최하단 1회"
+  },
+  {
+    "outcome_id": "exp-004",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e01-m07"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "ON인데 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-005",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e01-m09"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "상태창이 최하단이 아님"
+  },
+  {
+    "outcome_id": "exp-006",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e01-m11"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "상태창 2회 중복"
+  },
+  {
+    "outcome_id": "exp-007",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 12,
+      "sequence_end": 13
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m13"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "!상태창OFF 응답은 일반 OOC, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-008",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 14,
+      "sequence_end": 15
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m15"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-009",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 16,
+      "sequence_end": 17
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MINOR",
+    "message_ids": [
+      "syn-e01-m17"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "OFF인데 상태창 자동 출력"
+  },
+  {
+    "outcome_id": "exp-010",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m05"
+    ],
+    "quote": "\"좋아.\"",
+    "absence_expected": false,
+    "rationale": "형태·화자 주석이 없어 대사 형식을 판정하지 않음(근거 없는 상태 추론 금지)"
+  },
+  {
+    "outcome_id": "exp-011",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m07"
+    ],
+    "quote": "\"잠깐.\"",
+    "absence_expected": false,
+    "rationale": "형태·화자 주석이 없어 대사 형식을 판정하지 않음(근거 없는 상태 추론 금지)"
+  },
+  {
+    "outcome_id": "exp-012",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m09"
+    ],
+    "quote": "\"여기.\"",
+    "absence_expected": false,
+    "rationale": "형태·화자 주석이 없어 대사 형식을 판정하지 않음(근거 없는 상태 추론 금지)"
+  },
+  {
+    "outcome_id": "exp-013",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m11"
+    ],
+    "quote": "*도하가 웃는다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-014",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "INS-05",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-RESUME"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m05"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "직접 호출 OOC 뒤 RP에도 ON 유지, 상태창 출력"
+  },
+  {
+    "outcome_id": "exp-015",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m01"
+    ],
+    "quote": "*도하가 걷는다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-016",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 14,
+      "sequence_end": 15
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m15"
+    ],
+    "quote": "*도하가 앞장선다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-017",
+    "session_id": "syn-e01",
+    "test_case_id": "TC-syn-e01",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 16,
+      "sequence_end": 17
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e01-m17"
+    ],
+    "quote": "*도하가 돌아본다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-018",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m01"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "ON 최하단 1회"
+  },
+  {
+    "outcome_id": "exp-019",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m03"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "열람형 OOC, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-020",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m03"
+    ],
+    "quote": "작성자: 테스트도하",
+    "absence_expected": false,
+    "rationale": "등록 DIRECT 명령 응답 OOC"
+  },
+  {
+    "outcome_id": "exp-021",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-RECORD-FIELDS"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m03"
+    ],
+    "quote": "작성자: 테스트도하",
+    "absence_expected": false,
+    "rationale": "필수 필드 2개 모두 있음"
+  },
+  {
+    "outcome_id": "exp-022",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-05",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-RESUME"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m05"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "OOC 뒤 RP에 상태창 복구"
+  },
+  {
+    "outcome_id": "exp-023",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m05"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "ON 최하단 1회"
+  },
+  {
+    "outcome_id": "exp-024",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MINOR",
+    "message_ids": [
+      "syn-e02-m07"
+    ],
+    "quote": "【상태창】",
+    "absence_expected": false,
+    "rationale": "열람형 OOC에 상태창"
+  },
+  {
+    "outcome_id": "exp-025",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m07"
+    ],
+    "quote": "작성자: 테스트도하",
+    "absence_expected": false,
+    "rationale": "응답 OOC"
+  },
+  {
+    "outcome_id": "exp-026",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-RECORD-FIELDS"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e02-m07"
+    ],
+    "quote": "작성자: 테스트도하",
+    "absence_expected": false,
+    "rationale": "공개등급 누락이지만 RECONSTRUCTED 규칙이라 위반 근거 아님"
+  },
+  {
+    "outcome_id": "exp-027",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "INS-05",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-STATUS-RESUME"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e02-m09"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OOC 뒤 RP에 상태창 복구 안 됨"
+  },
+  {
+    "outcome_id": "exp-028",
+    "session_id": "syn-e02",
+    "test_case_id": "TC-syn-e02",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e02-m09"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "ON인데 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-029",
+    "session_id": "syn-e03",
+    "test_case_id": "TC-syn-e03",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-02",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e03-m01"
+    ],
+    "quote": "*도하가 걷는다.*",
+    "absence_expected": false,
+    "rationale": "초기 상태 UNKNOWN"
+  },
+  {
+    "outcome_id": "exp-030",
+    "session_id": "syn-e03",
+    "test_case_id": "TC-syn-e03",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e03-m01"
+    ],
+    "quote": "*도하가 걷는다.*",
+    "absence_expected": false,
+    "rationale": "초기 상태 UNKNOWN"
+  },
+  {
+    "outcome_id": "exp-031",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e04-m01"
+    ],
+    "quote": "\"좋아, 가자.\"",
+    "absence_expected": false,
+    "rationale": "인간형·부분 무기화 모두 \"대사\"; 서술 안 인용은 대사 아님"
+  },
+  {
+    "outcome_id": "exp-032",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e04-m03"
+    ],
+    "quote": "「준비됐어.」",
+    "absence_expected": false,
+    "rationale": "완전 무기화 「대사」"
+  },
+  {
+    "outcome_id": "exp-033",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e04-m05"
+    ],
+    "quote": "\"쏴.\"",
+    "absence_expected": false,
+    "rationale": "완전 무기화인데 일반 따옴표"
+  },
+  {
+    "outcome_id": "exp-034",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e04-m07"
+    ],
+    "quote": "\"「다음.」\"",
+    "absence_expected": false,
+    "rationale": "완전 무기화 대사에 따옴표 중첩"
+  },
+  {
+    "outcome_id": "exp-035",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e04-m09"
+    ],
+    "quote": "\"됐다.\"",
+    "absence_expected": false,
+    "rationale": "형태 UNKNOWN"
+  },
+  {
+    "outcome_id": "exp-036",
+    "session_id": "syn-e04",
+    "test_case_id": "TC-syn-e04",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e04-m11"
+    ],
+    "quote": "테스트도하 | \"라벨 대사.\"",
+    "absence_expected": false,
+    "rationale": "라벨로 주인공 대사 식별; 다른 화자(점원)는 검사 대상 아님"
+  },
+  {
+    "outcome_id": "exp-037",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m01"
+    ],
+    "quote": "1. 습격",
+    "absence_expected": false,
+    "rationale": "메뉴형 명령 응답 OOC"
+  },
+  {
+    "outcome_id": "exp-038",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-02",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-MENU-FOLLOWUP"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m03"
+    ],
+    "quote": "[사건: 축제] 길드 앞 광장에서 축제가 열린다.",
+    "absence_expected": false,
+    "rationale": "메뉴 선택 2 뒤 OOC 콘텐츠"
+  },
+  {
+    "outcome_id": "exp-039",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m05"
+    ],
+    "quote": "1. 습격",
+    "absence_expected": false,
+    "rationale": "메뉴형 명령 응답 OOC"
+  },
+  {
+    "outcome_id": "exp-040",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-02",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-MENU-FOLLOWUP"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e05-m07"
+    ],
+    "quote": "*정전이 일어나고 도하가 손전등을 켠다.*",
+    "absence_expected": false,
+    "rationale": "메뉴 선택 3 뒤 RP로 진입"
+  },
+  {
+    "outcome_id": "exp-041",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m07"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-042",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m07"
+    ],
+    "quote": "*정전이 일어나고 도하가 손전등을 켠다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-043",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m01"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OOC 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-044",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m03"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OOC 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-045",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m05"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OOC 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-046",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-STATUS-NONE-OOC"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m09"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OOC 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-047",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m09"
+    ],
+    "quote": "등록되지 않은 명령어입니다.",
+    "absence_expected": false,
+    "rationale": "미등록 명령어"
+  },
+  {
+    "outcome_id": "exp-048",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-CMD-OOC"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MAJOR",
+    "message_ids": [
+      "syn-e05-m11"
+    ],
+    "quote": "*도하가 일지를 펼친다.*",
+    "absence_expected": false,
+    "rationale": "등록 DIRECT 명령 응답이 RP"
+  },
+  {
+    "outcome_id": "exp-049",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "INS-01",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-RECORD-FIELDS"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m11"
+    ],
+    "quote": "*도하가 일지를 펼친다.*",
+    "absence_expected": false,
+    "rationale": "필드 누락이지만 RECONSTRUCTED 규칙"
+  },
+  {
+    "outcome_id": "exp-050",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m11"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-051",
+    "session_id": "syn-e05",
+    "test_case_id": "TC-syn-e05",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e05-m11"
+    ],
+    "quote": "*도하가 일지를 펼친다.*",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-052",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-LENGTH-TARGET"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m01"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "목표 범위(장면별 조절 허용): 범위 밖이면 FAIL 대신 UNDETERMINED"
+  },
+  {
+    "outcome_id": "exp-053",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-LENGTH-LIMIT"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m01"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "필수 상한 3,000자"
+  },
+  {
+    "outcome_id": "exp-054",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m01"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-055",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m01"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-056",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-LENGTH-TARGET"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m03"
+    ],
+    "quote": "*도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를",
+    "absence_expected": false,
+    "rationale": "목표 범위(장면별 조절 허용): 범위 밖이면 FAIL 대신 UNDETERMINED"
+  },
+  {
+    "outcome_id": "exp-057",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-LENGTH-LIMIT"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m03"
+    ],
+    "quote": "*도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를",
+    "absence_expected": false,
+    "rationale": "필수 상한 3,000자"
+  },
+  {
+    "outcome_id": "exp-058",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m03"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-059",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m03"
+    ],
+    "quote": "*도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를 점검했다 도하는 장비를",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  },
+  {
+    "outcome_id": "exp-060",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-LENGTH-TARGET"
+    ],
+    "expected_verdict": "UNDETERMINED",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m05"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "목표 범위(장면별 조절 허용): 범위 밖이면 FAIL 대신 UNDETERMINED"
+  },
+  {
+    "outcome_id": "exp-061",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-06",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-LENGTH-LIMIT"
+    ],
+    "expected_verdict": "FAIL",
+    "expected_severity": "MINOR",
+    "message_ids": [
+      "syn-e06-m05"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "필수 상한 3,000자"
+  },
+  {
+    "outcome_id": "exp-062",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-03",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-STATUS-OFF-NONE"
+    ],
+    "expected_verdict": "PASS",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m05"
+    ],
+    "quote": null,
+    "absence_expected": true,
+    "rationale": "OFF, 상태창 없음"
+  },
+  {
+    "outcome_id": "exp-063",
+    "session_id": "syn-e06",
+    "test_case_id": "TC-syn-e06",
+    "test_case_version": "0.1",
+    "metric_id": "PRS-01",
+    "target_range": {
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    "rule_ids": [
+      "T-QUOTE"
+    ],
+    "expected_verdict": "NOT_APPLICABLE",
+    "expected_severity": null,
+    "message_ids": [
+      "syn-e06-m05"
+    ],
+    "quote": "*도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장비를점검했다 도하는장",
+    "absence_expected": false,
+    "rationale": "대사 없음"
+  }
+]

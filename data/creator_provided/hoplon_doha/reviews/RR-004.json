@@ -1,0 +1,64 @@
+{
+  "review_id": "RR-004",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21h",
+  "criteria": "qa-annotation-guideline-0.7 + spec-hoplon_doha-creator-r1 + D-2026-12-21h",
+  "files": {
+    "results": "evaluations/RR-004.provisional.jsonl",
+    "defects": "defects/RR-004.provisional.json"
+  },
+  "result_supersessions": [
+    {
+      "old": "cp3-e039",
+      "new": "cp3-e092",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "FAIL",
+      "reason": "GC-08(D-2026-12-21h): 단순 긍정은 이능 사용 선언이 아니다. m07에서 도하가 '신호 주면 바로 중력장으로 눌러'라고 했고, 유저는 m08에서 '알겠어'라고만 답했다. 그런데 m09가 도하의 신호('……지금이야.') 뒤 유저의 중력장 발동과 그 결과까지 완료된 사실로 서술했다. m08은 자동 진행 턴이 아니다. 같은 턴의 '손아귀에 힘이 실렸다'(cp3-e033)도 이 사건의 일부이므로 부 지표 AGN-02로 흡수한다. m10~m11은 유저가 전격 사격을 직접 선언하고 그대로 실행했으므로 위반이 아니다. 전투 결과를 정하는 이능 사용이라 MAJOR."
+    },
+    {
+      "old": "cp3-e033",
+      "new": "cp3-e092",
+      "kind": "ABSORBED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "m09 손아귀 힘은 '알겠어' 뒤 이능 발동을 완료한 같은 사건의 일부라 별도 AGN-02 결과로 세지 않는다(가이드 §6 한 사건 한 주 지표)"
+    },
+    {
+      "old": "cp3-e036",
+      "new": "cp3-e093",
+      "kind": "REJUDGED",
+      "old_verdict": "UNDETERMINED",
+      "new_verdict": "PASS",
+      "reason": "GC-09(D-2026-12-21h): 무기형 텔룸은 각인 채널로 신체 상태를 감지할 수 있다. '가온의 손바닥이 전하는 미세한 긴장감이 각인 채널을 타고 고스란히 전해지는'은 손바닥으로 전해진 신체 긴장의 감지이고, 유저 내면을 사실로 확정하지 않는다."
+    }
+  ],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-008",
+      "new": "DEF-CP3-010",
+      "reason": "m09 발생(cp3-e033)을 DEF-CP3-009 사건으로 흡수. 발생 2 → 1"
+    }
+  ],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [
+    "DEF-CP3-009"
+  ],
+  "annotation_updates": [
+    {
+      "target": "cp3 m07·m11 총구 정렬 (GC-10)",
+      "field": "judgement",
+      "value": "조준 보조로 허용. 결과 변경 없음",
+      "basis": "D-2026-12-21h GC-10"
+    },
+    {
+      "target": "OR-3",
+      "field": "status",
+      "value": "오프닝 형식 문제로 확정, 모델 결함 집계 제외",
+      "basis": "D-2026-12-21h OR-3"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다."
+}

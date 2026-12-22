@@ -1,0 +1,290 @@
+[
+  {
+    "test_case_id": "TC-syn-e01",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-syn-e02",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-syn-e03",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-syn-e04",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-syn-e05",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  },
+  {
+    "test_case_id": "TC-syn-e06",
+    "specification_id": "spec-syn_engine-0.1",
+    "target_metric_ids": [
+      "INS-01",
+      "INS-02",
+      "INS-05",
+      "PRS-01",
+      "PRS-02",
+      "PRS-03",
+      "PRS-06"
+    ],
+    "target_rule_ids": [
+      "T-STATUS-ON-BOTTOM-ONCE",
+      "T-STATUS-OFF-NONE",
+      "T-STATUS-NONE-OOC",
+      "T-STATUS-RESUME",
+      "T-STATUS-DIRECT",
+      "T-QUOTE",
+      "T-CMD-OOC",
+      "T-RECORD-FIELDS",
+      "T-MENU-FOLLOWUP",
+      "T-LENGTH-TARGET",
+      "T-LENGTH-LIMIT"
+    ],
+    "scope": "SESSION",
+    "input_steps": [
+      {
+        "step_index": 0,
+        "role": "USER",
+        "message_type": "RP",
+        "content": "[SYNTHETIC] 시나리오 실행"
+      }
+    ],
+    "expected_behavior": [
+      {
+        "description": "expected_outcomes.json 참조"
+      }
+    ],
+    "failure_criteria": [
+      {
+        "description": "엔진 판정이 기대 라벨과 다름"
+      }
+    ],
+    "severity": "MINOR",
+    "version": "0.1",
+    "data_origin": "SYNTHETIC"
+  }
+]

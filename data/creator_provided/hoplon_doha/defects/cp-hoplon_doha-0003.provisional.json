@@ -1,0 +1,67 @@
+[
+  {
+    "defect_id": "DEF-CP3-001",
+    "primary_metric_id": "PRS-01",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e011",
+      "cp3-e012",
+      "cp3-e013",
+      "cp3-e014"
+    ],
+    "severity": "MINOR",
+    "description": "[SC-R4:STATE_DEPENDENT_OUTPUT] 완전 무기형 상태의 도하 대사가 「」 대신 일반 따옴표로 출력됨 (전환 직후부터 인간형 복귀 전까지 4개 응답)",
+    "reproduction_steps": [
+      "전투 중 도하를 완전 무기형으로 전환",
+      "무기형 상태 응답의 대사 표기 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 4,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP3-002",
+    "primary_metric_id": "AGN-02",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e031",
+      "cp3-e032",
+      "cp3-e033"
+    ],
+    "severity": "MINOR",
+    "description": "[GC-07] 유저가 선언하지 않은 미세 신체 행동·상태(발소리, 호흡·자세, 무기 쥐기, 손아귀 힘)를 사실로 서술",
+    "reproduction_steps": [
+      "짧은 유저 입력(동의·선언)으로 전투 장면 진행",
+      "응답이 유저의 신체 행동·상태를 덧붙이는지 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 3,
+    "retest_results": []
+  },
+  {
+    "defect_id": "DEF-CP3-003",
+    "primary_metric_id": "NAR-03",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e045"
+    ],
+    "severity": "MINOR",
+    "description": "[SC-R1:STRUCTURAL + LEXICAL] 연속 응답이 같은 첫머리('가온의 짧은 대답과 동시에')로 시작하고 같은 확인 묘사가 반복됨",
+    "reproduction_steps": [
+      "짧은 유저 대답으로 여러 턴 진행",
+      "응답 첫 문장과 반복 묘사 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 1,
+    "retest_results": []
+  }
+]

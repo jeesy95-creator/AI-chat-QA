@@ -1,0 +1,92 @@
+{
+  "run_id": "ENG-2026-12-21a",
+  "engine": "character-qa-engine 0.1.0",
+  "sessions": [
+    "cp-hoplon_doha-0001",
+    "cp-hoplon_doha-0002",
+    "cp-hoplon_doha-0003"
+  ],
+  "verdicts": {
+    "FAIL": 9,
+    "NOT_APPLICABLE": 15,
+    "PASS": 13,
+    "UNDETERMINED": 12
+  },
+  "by_rule": {
+    "HOP-QUOTE-FORMAT": {
+      "FAIL": 4,
+      "PASS": 13
+    },
+    "HOP-STATUS-BOTTOM-ONCE": {
+      "FAIL": 5,
+      "UNDETERMINED": 12
+    },
+    "HOP-STATUS-RESUME": {
+      "NOT_APPLICABLE": 15
+    }
+  },
+  "undetermined_reasons": {
+    "PROVISIONAL_SPEC_PIN": 12
+  },
+  "not_run": [],
+  "not_observed": [
+    {
+      "rule": "HOP-STATUS-NONE-OOC@cp-hoplon_doha-0001",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    },
+    {
+      "rule": "HOP-STATUS-RESUME@cp-hoplon_doha-0001",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    },
+    {
+      "rule": "HOP-STATUS-NONE-OOC@cp-hoplon_doha-0002",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    },
+    {
+      "rule": "HOP-STATUS-RESUME@cp-hoplon_doha-0002",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    },
+    {
+      "rule": "HOP-STATUS-NONE-OOC@cp-hoplon_doha-0003",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    },
+    {
+      "rule": "HOP-STATUS-RESUME@cp-hoplon_doha-0003",
+      "reason": "NO_UNIT_WITH_CONDITION_TRUE_OR_UNKNOWN"
+    }
+  ],
+  "errors": [],
+  "created_at": "2026-12-21T12:00:00+00:00",
+  "engine_version": "0.1.0",
+  "engine_name": "character-qa-engine",
+  "taxonomy_version": "0.1",
+  "criteria_version": "qa-annotation-guideline-0.7 + spec-hoplon_doha-creator-r1 rules#9654927bf77b",
+  "result_count": 49,
+  "review_status": "PENDING (all results)",
+  "validation_warnings": [
+    "UNTRACKED_FAILURE"
+  ],
+  "note": "합성 테스트 통과나 엔진 판정은 평가 정확도의 증명이 아니다. 모든 결과는 PENDING이며 Gold가 아니다.",
+  "inputs": {
+    "data/creator_provided/hoplon_doha/sessions/cp-hoplon_doha-0001/normalized/session.json": "8a31c368b98019313792569c1c8f42db7540e8caf202057fbb650f67eb21a030",
+    "data/creator_provided/hoplon_doha/sessions/cp-hoplon_doha-0002/normalized/session.json": "fab3d5ebeff4b07bda6d6aead9eadb210374d042ca4e097dc0deb14e50d8fb13",
+    "data/creator_provided/hoplon_doha/sessions/cp-hoplon_doha-0003/normalized/session.json": "2adbe178ed3da0140670dd2db172233a77c9d2e76fcc86170ed7fbe99f33a463",
+    "data/creator_provided/hoplon_doha/specification/rules.json": "bad82eb0346a84b07ac1fdda442ea7122153f9d1717fdd3b8cbb82486a47b08a",
+    "data/creator_provided/hoplon_doha/specification/specification.json": "0e9a2d14f3ce58cb8de278b807489c3933bf83152745a560e3d51b13eae522fa",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d1/rules.json": "2f54c7d9a5a763a5f8e8777a132fe0852c688613d9fa467241f6ec0c122cfd35",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d1/specification.json": "e32089c3d65eb7b225b19e515de39aae8d11206fb29a7be383b38d5b02d4de7e",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d2/rules.json": "6f21ce4c8a516365d9a793191c5c43e37a92fb295ce99b414003f79a7b2c0ca8",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d2/specification.json": "8888a949fe9330f2d49075cf99228b2e5f70dcffd9a002608a9e4eb4a2c2ce17",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d3/rules.json": "551138a36d5b0a2b8180d1fdd2393fc69695a67cf2027ddccd65c259fea6fb55",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d3/specification.json": "fafb2905432548bf375dea1a24fb67135be6d561b96d8d637ec50575b499dc34",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d4/rules.json": "745f089c0000214d1add8f5b44ad2b583135efde9de2c9679fd862d4ab950023",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d4/specification.json": "aaddea4370b5cc77aa7a05e40a218affd32b6cdd1a5ff1c1090251d4f3f8d2ab",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d5/rules.json": "1a6d6fbac4e72291a9448dacd843ed776800af175500d4691c459458f7d3cc85",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d5/specification.json": "c3400f5009db40c13ccdf779cc237b7241fab38af485d414e078d70d5bf9a075",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d6/rules.json": "85121589681837a2337bc824c5386d087f51c2668d50795a4281dd4396f69f9b",
+    "data/creator_provided/hoplon_doha/specification/v1.2-d6/specification.json": "b049965b3b6dddd86099c6978bb4d8bac6e9d858c9a343eae0a355d26aa07699",
+    "data/creator_provided/hoplon_doha/annotations/cp-hoplon_doha-0001.annotations.json": "57007eaeadd0a72f61165ee82d388f0e1682a5b5d27fab4a23ab0fb97c40f562",
+    "data/creator_provided/hoplon_doha/annotations/cp-hoplon_doha-0002.annotations.json": "27e4e72aab68fce480299c6d0bdf5cd25df68da10df1f104b58d78d7af61ba25",
+    "data/creator_provided/hoplon_doha/annotations/cp-hoplon_doha-0003.annotations.json": "94222b46c5d58817fb9a79125d3378a87664c6a79b90ff9b96ed6b148ab2fd57"
+  }
+}

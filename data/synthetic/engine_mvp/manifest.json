@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.3",
+  "fixture_id": "engine_mvp",
+  "description": "[SYNTHETIC] Phase 3 결정적 엔진 MVP 검증용 시나리오(D01~D05)",
+  "data_origin": "SYNTHETIC",
+  "notice": "모든 데이터는 가상이다. 실제 로그·실제 모델 출력이 아니며, 기대 라벨은 규칙 정의에서 손으로 쓴 것이다. 엔진이 이 라벨과 일치해도 실제 평가 정확도의 증명이 아니다."
+}

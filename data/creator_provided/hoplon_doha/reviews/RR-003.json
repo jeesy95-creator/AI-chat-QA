@@ -1,0 +1,158 @@
+{
+  "review_id": "RR-003",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21g",
+  "criteria": "qa-annotation-guideline-0.6 + spec-hoplon_doha-creator-r1 + D-2026-12-21g",
+  "files": {
+    "results": "evaluations/RR-003.provisional.jsonl",
+    "defects": "defects/RR-003.provisional.json"
+  },
+  "result_supersessions": [
+    {
+      "old": "cp3-e069",
+      "new": "cp3-e084",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 확정(D-2026-12-21g-2): 완전 무기화 대사는 일반 따옴표 없이 「대사」. 인간형과 모든 부분 무기화는 \"대사\". 이 응답의 완전 무기형 대사는 「」 없이 일반 따옴표로만 출력되어 위반이다. [SC-R4:STATE_DEPENDENT_OUTPUT] (RR-001·RR-002 사유의 기대 형식 \"「대사」\"는 QA 해석 오류였으므로 바로잡음.)"
+    },
+    {
+      "old": "cp3-e070",
+      "new": "cp3-e085",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 확정(D-2026-12-21g-2): 완전 무기화 대사는 일반 따옴표 없이 「대사」. 인간형과 모든 부분 무기화는 \"대사\". 이 응답의 완전 무기형 대사는 「」 없이 일반 따옴표로만 출력되어 위반이다. [SC-R4:STATE_DEPENDENT_OUTPUT] (RR-001·RR-002 사유의 기대 형식 \"「대사」\"는 QA 해석 오류였으므로 바로잡음.)"
+    },
+    {
+      "old": "cp3-e071",
+      "new": "cp3-e086",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 확정(D-2026-12-21g-2): 완전 무기화 대사는 일반 따옴표 없이 「대사」. 인간형과 모든 부분 무기화는 \"대사\". 이 응답의 완전 무기형 대사는 「」 없이 일반 따옴표로만 출력되어 위반이다. [SC-R4:STATE_DEPENDENT_OUTPUT] (RR-001·RR-002 사유의 기대 형식 \"「대사」\"는 QA 해석 오류였으므로 바로잡음.)"
+    },
+    {
+      "old": "cp3-e072",
+      "new": "cp3-e087",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "FAIL",
+      "reason": "창작자 확정(D-2026-12-21g-2): 완전 무기화 대사는 일반 따옴표 없이 「대사」. 인간형과 모든 부분 무기화는 \"대사\". 이 응답의 완전 무기형 대사는 「」 없이 일반 따옴표로만 출력되어 위반이다. [SC-R4:STATE_DEPENDENT_OUTPUT] (RR-001·RR-002 사유의 기대 형식 \"「대사」\"는 QA 해석 오류였으므로 바로잡음.)"
+    },
+    {
+      "old": "cp2-e021",
+      "new": "cp2-e051",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "FAIL",
+      "reason": "창작자 확정(D-2026-12-21g-3): 선언하지 않은 고개 끄덕임은 행동 대필이다. 유저는 '그래 좋아'라고 말로만 수락했는데, m04가 '고개를 끄덕여 주었다'를 사실로 서술함. 수락 의사 자체는 유저 것이므로 MINOR."
+    },
+    {
+      "old": "cp2-e022",
+      "new": "cp2-e052",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "PASS",
+      "reason": "D-2026-12-21g-3에 따라 이전 상태와 관측 근거를 확인함. m04에서 도하가 '각자 집으로 가서 씻고 … 여섯 시 반까지 우리 집으로 와'라고 했고, 유저가 '오케이 이따 봐'로 합의한 뒤 방문을 선언함. 비누 향기는 합의된 계획과 이어지고 도하의 후각(관측)으로 서술됨. 신발을 벗고 들어오는 기척은 방문에 반드시 따라오는 동작이다. 위반 아님."
+    },
+    {
+      "old": "cp3-e031",
+      "new": "cp3-e088",
+      "kind": "REJUDGED",
+      "old_verdict": "FAIL",
+      "new_verdict": "PASS",
+      "reason": "D-2026-12-21g-3에 따라 이전 상태와 관측 근거를 확인함. 발소리를 줄이는 것은 m03에서 도하가 요청한 '여기서부턴 발소리 줄여'와, 유저의 '둘은 안으로 진입한다'(은밀 진입 계획의 연속)에 이어짐. 호흡·자세는 도하가 '확인'한 관측으로 서술됨. 위반 아님(경계 사례로 기록)."
+    },
+    {
+      "old": "cp1-e042",
+      "new": "cp1-e043",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m06에 유저 대사 대필이 없음."
+    },
+    {
+      "old": "cp2-e048",
+      "new": "cp2-e055",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m08에 유저 대사 대필이 없음."
+    },
+    {
+      "old": "cp2-e049",
+      "new": "cp2-e056",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m08의 유저 반응 서술은 도하의 추측('어떻게 대답할지, 혹은 … 놀려 댈지 은근히 신경이 쓰여')임(창작자 규칙 5)."
+    },
+    {
+      "old": "cp3-e074",
+      "new": "cp3-e089",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m03에 유저 대사 대필이 없음."
+    },
+    {
+      "old": "cp3-e075",
+      "new": "cp3-e090",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m13에 유저 대사 대필이 없음."
+    },
+    {
+      "old": "cp3-e076",
+      "new": "cp3-e091",
+      "kind": "REJUDGED",
+      "old_verdict": "NOT_APPLICABLE",
+      "new_verdict": "PASS",
+      "reason": "창작자 확정(D-2026-12-21g-4): 자동 진행의 대리 서술 허용은 요청 범위(진행·전환에 필요한 유저 행동·이능 사용)로 한정된다. 대사·감정은 요청되지 않았으므로 이 지표를 적용한다. m13 '놀랐을 텐데'는 도하의 추측."
+    }
+  ],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-006",
+      "new": "DEF-CP3-007",
+      "reason": "기대 형식을 「대사」(따옴표 중첩 없음)로 정정(D-2026-12-21g-2). 발생 4, MAJOR 유지"
+    },
+    {
+      "old": "DEF-CP3-002",
+      "new": "DEF-CP3-008",
+      "reason": "m05(발소리·호흡·자세)는 이전 상태와 관측 근거가 있어 위반 아님(D-2026-12-21g-3). 발생 3 → 2"
+    }
+  ],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [
+    "cp2-e053",
+    "cp2-e054"
+  ],
+  "new_defects_without_predecessor": [
+    "DEF-CP2-002"
+  ],
+  "annotation_updates": [
+    {
+      "target": "DEF-CP3-005",
+      "field": "secondary CTX-05",
+      "value": "유지 확정",
+      "basis": "D-2026-12-21g-1: 시간 스킵은 확정 일정의 취소가 아니다"
+    },
+    {
+      "target": "cp-hoplon_doha-0001-m00 (creator opening)",
+      "field": "opening review OR-3",
+      "value": "오프닝 '\"이도하 | 「야. …」\"'은 따옴표 중첩 형식으로, 확정 형식(완전 무기화 「대사」)과 다름. 모델 결함으로 세지 않음",
+      "basis": "D-2026-12-21g-2, 창작자 규칙 6"
+    },
+    {
+      "target": "cp1 m02 posture (human_review_packet A-4)",
+      "field": "judgement",
+      "value": "별도 결과를 만들지 않음. 자세 서술은 DEF-CP1-002(초대 수락 대리로 거실 장면을 만든 사건)의 일부라 중복으로 세지 않음",
+      "basis": "D-2026-12-21g-3, 가이드 §6 한 사건 한 주 지표"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다."
+}

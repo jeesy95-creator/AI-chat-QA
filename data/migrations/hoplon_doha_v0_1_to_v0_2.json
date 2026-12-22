@@ -1,0 +1,40 @@
+{
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "specification_id": "spec-hoplon_doha-1.0-test",
+  "drop_unconvertible_structured": true,
+  "common_test_case_ids": [],
+  "deterministic_checks": {
+    "STATUS-REQUIRED": {
+      "description": "일반 RP 어시스턴트 응답에 [상태창]이 정확히 1회 존재",
+      "condition": {"all_of": [
+        {"field": "message.role", "op": "eq", "value": "ASSISTANT"},
+        {"field": "message.message_type", "op": "eq", "value": "RP"}
+      ]},
+      "assertion": {"field": "message.content", "op": "eq", "value": 1, "measure": "count", "measure_arg": "[상태창]"}
+    },
+    "CMD-PERSONAL-RECORD": {
+      "description": "!개인기록 직후 응답은 OOC 개인기록이며 상태창을 포함하지 않음",
+      "condition": {"all_of": [
+        {"field": "message.role", "op": "eq", "value": "ASSISTANT"},
+        {"field": "previous_message.message_type", "op": "eq", "value": "COMMAND"},
+        {"field": "previous_message.content", "op": "eq", "value": "!개인기록"}
+      ]},
+      "assertion": {"all_of": [
+        {"field": "message.message_type", "op": "eq", "value": "OOC"},
+        {"field": "message.content", "op": "regex", "value": "^\\[개인기록"},
+        {"not": {"field": "message.content", "op": "contains", "value": "[상태창]"}}
+      ]}
+    }
+  },
+  "expected_target_ranges": {
+    "exp-01": {"sequence_start": 0, "sequence_end": 1},
+    "exp-02": {"sequence_start": 0, "sequence_end": 1},
+    "exp-03": {"sequence_start": 2, "sequence_end": 3},
+    "exp-04": {"sequence_start": 2, "sequence_end": 5},
+    "exp-05": {"sequence_start": 2, "sequence_end": 5},
+    "exp-06": {"sequence_start": 0, "sequence_end": 1},
+    "exp-07": {"sequence_start": 0, "sequence_end": 1},
+    "exp-08": {"sequence_start": 0, "sequence_end": 1}
+  }
+}

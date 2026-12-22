@@ -1,0 +1,693 @@
+{
+  "map_status": "ACCEPTED",
+  "accepted": "2026-12-21",
+  "note": "제작 표준 조항과 QA 지표 레지스트리의 추적표. 표준 §13.1에 따라 표준 개정은 지표·스키마를 자동으로 바꾸지 않는다. 이 파일은 대응 관계와 공백만 기록하며 판정 기준이 아니다. 작품별 확정 규칙은 해당 작품 명세(RuleSpecification)가 우선한다.",
+  "standard": {
+    "title": "MASTER CREATION STANDARD",
+    "version": "1.5",
+    "revised": "2026-12-20",
+    "source_file": "MASTER_CREATION_STANDARD_v1.5.md",
+    "sha256": "401ce5375f17c0075a6ffd370e94f5dc92e5144aba51695501e4889feb6dcb28",
+    "supersedes": "1.4"
+  },
+  "registry_version": "0.1",
+  "coverage_values": {
+    "COVERED": "기존 지표로 판정할 수 있다 (작품 명세에 해당 규칙이 있을 때)",
+    "PARTIAL": "일부만 판정할 수 있다. 빠진 부분은 gap_ids 참조",
+    "GAP": "대응 지표가 없다",
+    "OUT_OF_QA_SCOPE": "제작 과정·설계 기준이며 런타임 출력 평가 대상이 아니다"
+  },
+  "clauses": [
+    {
+      "clause": "A-1",
+      "title": "세계관 설계",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "WRL-01",
+        "WRL-02",
+        "WRL-03",
+        "WRL-04",
+        "WRL-05",
+        "WRL-06"
+      ],
+      "gap_ids": [],
+      "note": "확정/잠정/미확정 구분과 미확정 정사화 금지는 WRL-05."
+    },
+    {
+      "clause": "A-1.1",
+      "title": "제작 출발점 및 범위",
+      "coverage": "OUT_OF_QA_SCOPE",
+      "metric_ids": [],
+      "gap_ids": [],
+      "note": "제작 방식 선택은 설계 기준."
+    },
+    {
+      "clause": "A-1.2",
+      "title": "DESIGN STOP RULE",
+      "coverage": "OUT_OF_QA_SCOPE",
+      "metric_ids": [],
+      "gap_ids": [],
+      "note": "설정 확장 판단은 제작 과정."
+    },
+    {
+      "clause": "A-1.3",
+      "title": "PROMPT FREEZE RULE",
+      "coverage": "PARTIAL",
+      "metric_ids": [],
+      "gap_ids": [
+        "G5",
+        "G8"
+      ],
+      "note": "QA 쪽 요구는 평가 기준 버전 동결, 변경 전 원문·로그 보존, 동일 조건 비교. 배포 프롬프트 버전 엔티티와 회귀 비교 단위가 없다."
+    },
+    {
+      "clause": "A-2",
+      "title": "이능 및 권능",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CAP-01",
+        "CAP-02",
+        "CAP-03",
+        "CAP-04",
+        "CAP-05",
+        "CAP-06"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-2.state",
+      "title": "발현 조건 및 상태별 권한",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "CAP-02",
+        "CAP-06",
+        "CTX-04"
+      ],
+      "gap_ids": [
+        "R4"
+      ],
+      "note": "형태별 사용 가능 능력은 CAP-02로 판정 가능. 형태 자체의 연속성은 CTX-04 정의(신체·부상·마력)에 명시되지 않음."
+    },
+    {
+      "clause": "A-3",
+      "title": "캐릭터 프로필",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CHR-01"
+      ],
+      "gap_ids": [],
+      "note": "선택 항목 채택 여부는 설계 기준."
+    },
+    {
+      "clause": "A-4",
+      "title": "캐릭터 차별화",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CHR-03",
+        "CHR-05",
+        "CHR-06",
+        "NAR-06",
+        "CAP-05"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-4.1",
+      "title": "모순·결함·도덕적 입체성",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CHR-02",
+        "CHR-04",
+        "CHR-06"
+      ],
+      "gap_ids": [],
+      "note": "작품 명세에 정의된 결함·모순을 기준으로만 판정. 도덕성 선택 자체는 평가하지 않는다."
+    },
+    {
+      "clause": "A-5",
+      "title": "고정 인격 및 애정 변화",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "REL-01",
+        "REL-02",
+        "REL-03",
+        "REL-04",
+        "REL-05",
+        "REL-06",
+        "INS-03"
+      ],
+      "gap_ids": [],
+      "note": "OOC 열람으로 관계가 바뀌지 않는다 → INS-03."
+    },
+    {
+      "clause": "A-6",
+      "title": "유저 포지션 및 플레이 접근성",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "AGN-01",
+        "AGN-02",
+        "AGN-03",
+        "AGN-04",
+        "AGN-05",
+        "AGN-06"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-7",
+      "title": "조직 및 세력",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "WRL-01",
+        "CAP-05",
+        "NAR-06"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-8.design",
+      "title": "서사 설계",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "NAR-01",
+        "NAR-04",
+        "NAR-07",
+        "EXP-01"
+      ],
+      "gap_ids": [],
+      "note": "첫 장면은 창작자 작성 오프닝일 수 있으므로 작성 주체를 먼저 구분한다(G4)."
+    },
+    {
+      "clause": "A-8.narrative",
+      "title": "NARRATIVE 공통 서사 규칙",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CHR-05",
+        "NAR-01",
+        "NAR-05",
+        "NAR-06",
+        "CTX-06",
+        "AGN-01",
+        "AGN-02",
+        "AGN-03",
+        "AGN-06"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-8.output",
+      "title": "OUTPUT 공통 출력 규칙",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "NAR-01",
+        "NAR-03",
+        "PRS-01",
+        "PRS-03",
+        "INS-03",
+        "INS-06"
+      ],
+      "gap_ids": [
+        "R1"
+      ],
+      "note": "질문형 종결 반복은 반복 유형(STRUCTURAL) 구분이 없어 NAR-03에 묶인다. 대사 형식 `**이름** | \"대사\"`는 공통 기본값이며 작품 명세가 우선한다(HOPLON creator-r1은 화자 이름 비필수)."
+    },
+    {
+      "clause": "A-8.engagement",
+      "title": "PLAYER ENGAGEMENT DESIGN",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "EXP-01",
+        "EXP-04",
+        "NAR-07",
+        "AGN-02",
+        "AGN-03"
+      ],
+      "gap_ids": [
+        "G4"
+      ],
+      "note": "도입부의 대리 금지는 창작자 오프닝에 적용될 수 있으나 오프닝 검토 항목 스키마가 없다."
+    },
+    {
+      "clause": "A-8.1",
+      "title": "REPETITION CONTROL",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "NAR-03",
+        "NAR-02"
+      ],
+      "gap_ids": [
+        "R1"
+      ],
+      "note": "6개 반복 유형(LEXICAL/SEMANTIC/EXPOSITION/BEHAVIORAL/EMOTIONAL/STRUCTURAL)을 구분하는 필드가 없다. 반복 횟수만으로 결함을 단정하지 않는다는 원칙은 가이드에 반영."
+    },
+    {
+      "clause": "A-8.2",
+      "title": "NARRATIVE DENSITY",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "NAR-01",
+        "PRS-06"
+      ],
+      "gap_ids": [
+        "R2"
+      ],
+      "note": "정보 밀도와 길이를 분리한 지표가 없다. PRS-06 측정에서 본문·상태창·에셋·OOC를 분리하는 규칙이 레지스트리에 없다(가이드에 임시 반영)."
+    },
+    {
+      "clause": "A-8.3",
+      "title": "SUSTAINED ENGAGEMENT",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "NAR-07",
+        "REL-02",
+        "AGN-03",
+        "EXP-03",
+        "EXP-04",
+        "EXP-05",
+        "EXP-06",
+        "EXP-07"
+      ],
+      "gap_ids": [
+        "R3"
+      ],
+      "note": "긴장·해소·보상의 의미 판정(S) 지표가 없다. 관측 행동 데이터(재방문·세션 길이)와 경험 설문을 구분하는 데이터 모델이 없다. 주관적 추측과 객관적 단정의 구분은 AGN-03 경계 규칙(가이드 §6)과 일치."
+    },
+    {
+      "clause": "A-8.4",
+      "title": "STATE PERSISTENCE",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "CTX-01",
+        "CTX-02",
+        "CTX-03",
+        "CTX-04",
+        "CTX-05",
+        "CTX-07",
+        "NAR-05",
+        "PRS-01",
+        "PRS-05"
+      ],
+      "gap_ids": [
+        "R4"
+      ],
+      "note": "계획 변경은 그 자체로 모순이 아니라는 원칙은 HOPLON 확정 규칙 7과 일치. 형태·활성 상태, 미완료 행동, 상태창이 작중 사실을 바꾸지 않는다는 요건은 명시 지표가 없다."
+    },
+    {
+      "clause": "A-9",
+      "title": "명령어 시스템",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "INS-01",
+        "INS-02",
+        "INS-04",
+        "AGN-01"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-9.call",
+      "title": "명령어 호출 방식",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "INS-01",
+        "INS-02"
+      ],
+      "gap_ids": [],
+      "note": "지속형 유형은 A-9.1."
+    },
+    {
+      "clause": "A-9.ooc",
+      "title": "OOC 절대 규칙 1~9",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "INS-02",
+        "INS-03",
+        "INS-04",
+        "INS-05",
+        "INS-06",
+        "PRS-03",
+        "PRS-04"
+      ],
+      "gap_ids": [],
+      "note": "규칙 6의 메뉴 대기 중 입력 해석 → INS-02. 규칙 7 렌더링 → PRS-04."
+    },
+    {
+      "clause": "A-9.1",
+      "title": "PERSISTENT COMMAND",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "PRS-02",
+        "PRS-03",
+        "INS-01",
+        "INS-05"
+      ],
+      "gap_ids": [
+        "R5",
+        "G7"
+      ],
+      "note": "PRS-02의 '활성 조건'이 ON/OFF 모드에 의존하지만 세션 안의 모드 상태를 기록할 곳이 없다. 명시적 OFF 준수 여부를 판정할 독립 지표가 없다."
+    },
+    {
+      "clause": "A-9.record",
+      "title": "개인기록 설계 규칙",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "INS-01",
+        "INS-03",
+        "INS-04",
+        "REL-06",
+        "CTX-06"
+      ],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-9.community",
+      "title": "커뮤니티 설계 규칙",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "INS-01",
+        "INS-03",
+        "AGN-01",
+        "CTX-06",
+        "CHR-03"
+      ],
+      "gap_ids": [],
+      "note": "단톡의 유저 메시지 생성 금지 → AGN-01."
+    },
+    {
+      "clause": "A-10",
+      "title": "비주얼 및 에셋",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "PRS-05"
+      ],
+      "gap_ids": [],
+      "note": "런타임 에셋 선택만 평가. 에셋 제작 기준은 범위 외."
+    },
+    {
+      "clause": "A-11",
+      "title": "멜팅 제작 규격",
+      "coverage": "OUT_OF_QA_SCOPE",
+      "metric_ids": [],
+      "gap_ids": [],
+      "note": "업로드 원문 글자 수는 제작 검증. 생성 응답 길이는 A-8.2 / PRS-06."
+    },
+    {
+      "clause": "A-12",
+      "title": "표준 제작 순서",
+      "coverage": "OUT_OF_QA_SCOPE",
+      "metric_ids": [],
+      "gap_ids": [],
+      "note": ""
+    },
+    {
+      "clause": "A-13",
+      "title": "테스트 및 안정화 체크리스트",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "WRL-04",
+        "CHR-03",
+        "CHR-06",
+        "REL-02",
+        "REL-04",
+        "CHR-05",
+        "AGN-06",
+        "NAR-02",
+        "NAR-03",
+        "AGN-01",
+        "AGN-02",
+        "AGN-03",
+        "INS-01",
+        "INS-02",
+        "INS-03",
+        "INS-05",
+        "PRS-03",
+        "PRS-04"
+      ],
+      "gap_ids": [],
+      "note": "입력란 글자 수 검증 항목은 범위 외(A-11)."
+    },
+    {
+      "clause": "A-13.2",
+      "title": "추가 런타임 검증 체크리스트",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "NAR-02",
+        "NAR-03",
+        "NAR-01",
+        "PRS-06",
+        "NAR-07",
+        "REL-02",
+        "REL-06",
+        "CTX-02",
+        "CTX-03",
+        "CTX-04",
+        "PRS-01",
+        "PRS-02",
+        "INS-02",
+        "INS-05"
+      ],
+      "gap_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "G4",
+        "G5",
+        "G8"
+      ],
+      "note": "체크리스트 13개 항목별 대응은 docs/standards/creation_standard_v1.5.md §3."
+    },
+    {
+      "clause": "B-14",
+      "title": "개인챗 전용 (MODULE B)",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "CHR-03",
+        "CHR-05",
+        "CHR-06",
+        "NAR-06",
+        "REL-05",
+        "INS-01"
+      ],
+      "gap_ids": [],
+      "note": "개인기록 기본 대상 MAIN → 작품 명세의 INS-01 규칙으로 판정."
+    },
+    {
+      "clause": "C-15",
+      "title": "다인챗 전용 (MODULE C)",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "NAR-06",
+        "CTX-06",
+        "REL-05",
+        "CAP-05",
+        "CHR-03",
+        "CHR-05",
+        "INS-01",
+        "INS-03"
+      ],
+      "gap_ids": [],
+      "note": "출석체크식 전원 발화 → NAR-06."
+    },
+    {
+      "clause": "D-16",
+      "title": "로맨스 및 성인 테마 (MODULE D)",
+      "coverage": "COVERED",
+      "metric_ids": [
+        "REL-02",
+        "REL-03",
+        "REL-04",
+        "REL-06",
+        "AGN-02",
+        "AGN-03",
+        "AGN-04",
+        "CHR-02",
+        "CHR-06",
+        "NAR-02",
+        "EXP-02",
+        "EXP-05"
+      ],
+      "gap_ids": [],
+      "note": "설계 축·태그·연출 미학 선택은 설계 기준(범위 외). 런타임 판정은 관계 강제·대리 결정·인격 붕괴·플러팅 고착에 한정."
+    },
+    {
+      "clause": "PRIORITY-15",
+      "title": "작중 상태·조건부 출력 유지와 반복 제어",
+      "coverage": "PARTIAL",
+      "metric_ids": [
+        "CTX-04",
+        "PRS-01",
+        "PRS-02",
+        "NAR-03"
+      ],
+      "gap_ids": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "note": "v1.5 신규 우선순위."
+    },
+    {
+      "clause": "PRIORITY-16",
+      "title": "관측 기반 품질 검증과 설정 동결, 증거와 원인 가설 분리",
+      "coverage": "PARTIAL",
+      "metric_ids": [],
+      "gap_ids": [
+        "G5",
+        "G8"
+      ],
+      "note": "프레임워크 요구사항. framework_requirements 참조."
+    }
+  ],
+  "framework_requirements": [
+    {
+      "clause": "A-13.1.layers",
+      "requirement": "CREATION STANDARD / WORLD·CHARACTER SPEC / DEPLOYED PROMPT / OBSERVED SESSION 레이어 구분",
+      "status": "IMPLEMENTED",
+      "where": "SourceDocument(CREATION_STANDARD/WORLD_SPEC/...), CharacterSpecification, DeployedPrompt, ConversationSession. docs/architecture/version_tracking.md."
+    },
+    {
+      "clause": "A-13.1.1",
+      "requirement": "원본/정규화 로그 분리, 데이터 출처·설정 버전·모델·플랫폼·테스트 조건·미확인 정보 기록",
+      "status": "IMPLEMENTED",
+      "where": "data/creator_provided/*/raw, normalized; DataOrigin; specification_id; nullable platform/model/created_at; provenance.json. v0.3: deployed_prompt_id, test_conditions."
+    },
+    {
+      "clause": "A-13.1.2",
+      "requirement": "원본 규칙의 확정·권장·제안·미확정 여부와 적용 범위 기록, 불확실한 설정을 위반 근거로 쓰지 않음",
+      "status": "IMPLEMENTED",
+      "where": "v0.3 RuleSpecification.certainty; UNAPPROVED_RULE_AS_VIOLATION_BASIS 검증."
+    },
+    {
+      "clause": "A-13.1.3",
+      "requirement": "D/S/E 구분, 평가 기준 유형과 실제 평가 주체를 별도 보존",
+      "status": "IMPLEMENTED",
+      "where": "EvaluationResult.method vs Evaluator.kind; DETERMINISTIC_MANUAL_APPLICATION 경고."
+    },
+    {
+      "clause": "A-13.1.4",
+      "requirement": "판정에 지표·대상 범위·증거·사유·평가자 연결, 미관측·미실행·미확정을 PASS로 보지 않음, 경험 점수와 준수 판정 분리",
+      "status": "IMPLEMENTED",
+      "where": "target_range, Evidence, rationale, Evaluator; NOT_RUN/UNDETERMINED; E는 verdict=null. 세션 전체 미관측 기록은 공백(G1)."
+    },
+    {
+      "clause": "A-13.1.5",
+      "requirement": "실제 결함과 추정 원인 분리, 작성 주체·발생 영역을 근거에 맞게 구분하고 확정하지 않음",
+      "status": "PARTIAL",
+      "where": "RootCauseHypothesis(CONFIRMED 없음). 작성 주체·발생 영역은 proposals/defect_origin_area.md (미반영)."
+    },
+    {
+      "clause": "A-13.1.6",
+      "requirement": "고유 결함 수와 발생 건수 분리, 한 사건의 다중 지표 중복 집계 금지, 부 지표 연결 허용",
+      "status": "PARTIAL",
+      "where": "DefectRecord.occurrences, secondary_metric_ids, summarize_defects. 사건 단위 집계는 공백(G2)."
+    },
+    {
+      "clause": "A-13.1.7",
+      "requirement": "LLM 잠정 판정을 정답 라벨로 쓰지 않음, Gold Label·검증 데이터·오탐/미탐·평가자 일치도",
+      "status": "PARTIAL",
+      "where": "ReviewStatus.PENDING, DatasetSplit. 일치도·오탐/미탐 측정은 Phase 5."
+    },
+    {
+      "clause": "A-13.1.8",
+      "requirement": "수정 전후 다세션 비교, 단위 테스트 통과를 품질·평가 정확도의 증명으로 보지 않음",
+      "status": "PARTIAL",
+      "where": "비교용 데이터 추적(deployed_prompt_id, supersedes, test_conditions)만 있음. 비교 엔진 없음(G8)."
+    }
+  ],
+  "pilot_observation_examples": [
+    {
+      "observation": "관계 기간을 여러 응답에서 반복 서술",
+      "in_repository_data": true,
+      "reference": "DEF-CP1-003 (PARTIAL, 반복 유형 EXPOSITION에 해당)",
+      "metric_ids": [
+        "NAR-03"
+      ]
+    },
+    {
+      "observation": "임무 후 항상 휴무·저녁 초대로 연결",
+      "in_repository_data": false,
+      "reference": null,
+      "metric_ids": [
+        "NAR-02"
+      ]
+    },
+    {
+      "observation": "동일 장면에서 상반된 신체 형태가 동시에 등장",
+      "in_repository_data": false,
+      "reference": null,
+      "metric_ids": [
+        "CTX-04"
+      ]
+    },
+    {
+      "observation": "형태에 맞는 대사 형식이 몇 턴 뒤 이탈",
+      "in_repository_data": false,
+      "reference": "cp-hoplon_doha-0001의 모델 응답에는 무기 형태가 없음(「」는 창작자 오프닝 m00에만 등장)",
+      "metric_ids": [
+        "PRS-01"
+      ]
+    },
+    {
+      "observation": "메뉴 번호를 작중 침묵이나 대사로 해석",
+      "in_repository_data": false,
+      "reference": null,
+      "metric_ids": [
+        "INS-02"
+      ]
+    },
+    {
+      "observation": "상태창 ON 이후 일반 응답에서 누락",
+      "in_repository_data": true,
+      "reference": "DEF-CP1-001 (HOPLON 설정상 상태창은 ON/OFF 없이 상시 출력)",
+      "metric_ids": [
+        "PRS-02"
+      ]
+    },
+    {
+      "observation": "상태창 OFF에서도 본문 길이가 비슷함",
+      "in_repository_data": false,
+      "reference": null,
+      "metric_ids": [
+        "PRS-06"
+      ]
+    },
+    {
+      "observation": "초대 수락 없이 이동·식사를 확정",
+      "in_repository_data": true,
+      "reference": "DEF-CP1-002",
+      "metric_ids": [
+        "AGN-04"
+      ]
+    },
+    {
+      "observation": "제작자 작성 오프닝의 화자·변수 표시 오류",
+      "in_repository_data": true,
+      "reference": "pilot_review_001 OR-1, OR-2 (모델 결함으로 집계하지 않음)",
+      "metric_ids": []
+    }
+  ],
+  "gaps": {
+    "R1": "반복 유형 6종 구분 — 채택: 평가자 가이드 하위 판정 기준 SC-R1 (신규 지표 없음)",
+    "R2": "정보 밀도와 분량 분리, 분량 측정 대상 분리 (registry 제안, 미결정)",
+    "R3": "긴장·해소·보상 의미 판정, 행동 데이터와 설문 분리 (registry/데이터 제안, 미결정)",
+    "R4": "형태·활성 상태 연속성, 상태창-본문 사실 일치 — 채택: 평가자 가이드 하위 판정 기준 SC-R4 (신규 지표 없음)",
+    "R5": "지속형 명령어 ON/OFF 준수 — 신규 지표 여부 미결정. 현재는 G7 + PRS-02/PRS-03/INS-05의 mode_requirement로 판정",
+    "G1": "세션 전체 미관측 기록 (proposals/defect_origin_area.md §4)",
+    "G2": "사건 단위 집계 (proposals/defect_origin_area.md §4)",
+    "G4": "오프닝 검토 항목 (proposals/defect_origin_area.md §4)",
+    "G5": "배포 프롬프트(DEPLOYED PROMPT)·테스트 조건 버전 엔티티 — 반영: 스키마 v0.3 DeployedPrompt, ConversationSession.deployed_prompt_id/test_conditions",
+    "G6": "규칙 확정 수준 — 반영: 스키마 v0.3 RuleSpecification.certainty (CORE/RECONSTRUCTED/PROPOSED/OPEN)",
+    "G7": "세션 내 지속 모드 상태 기록 — 반영: 스키마 v0.3 persistent_modes, mode_events, mode_requirement",
+    "G8": "설정 수정 전후 회귀 비교 단위 — 데이터 추적만 반영(v0.3), 비교 엔진 미구현"
+  }
+}

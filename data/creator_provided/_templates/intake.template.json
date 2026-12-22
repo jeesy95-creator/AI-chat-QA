@@ -1,0 +1,45 @@
+{
+  "_comment": "새 실제 로그 등록용 양식. 확인되지 않은 값은 null 또는 \"UNKNOWN\"으로 둔다. 추정해서 채우지 않는다. docs/collection/intake_procedure.md 참조.",
+  "provenance": {
+    "session_id": "cp-<character>-NNNN",
+    "data_origin": "CREATOR_PROVIDED",
+    "received_at": "YYYY-MM-DD",
+    "received_via": "창작자가 Claude Code 대화에 직접 붙여 넣은 테스트 로그 | 내보내기 파일 | 화면 캡처",
+    "capture": "원문을 어떻게 옮겼는지. 붙여 넣기를 옮겨 적었으면 공백 일치는 최선 노력 수준이라고 적는다",
+    "excluded_from_raw": [],
+    "excerpt": {
+      "truncated_start": null,
+      "truncated_end": null,
+      "missing_context": null
+    },
+    "prompt_version": {
+      "deployed_prompt_id": null,
+      "creator_statement": null,
+      "status": "UNCONFIRMED | CONFIRMED"
+    },
+    "model_name": null,
+    "platform": null,
+    "chat_relation": {
+      "relation": "UNKNOWN | SAME_CHAT_EXCERPT | INDEPENDENT",
+      "related_sessions": [],
+      "creator_statement": null
+    },
+    "unconfirmed": [],
+    "consent_and_privacy": "창작자 본인의 테스트 대화인지, 제3자 정보가 있는지 (창작자 확인)",
+    "sha256": "<raw/transcript.txt의 sha256>"
+  },
+  "session_metadata_keys": {
+    "prompt_version_creator_statement": "창작자 메모 원문 (있을 때)",
+    "prompt_version_status": "UNCONFIRMED | CONFIRMED: <근거>",
+    "specification_pin_basis": "이 명세를 연결한 근거",
+    "excerpt": "발췌 여부와 누락된 맥락",
+    "chat_relation": "UNKNOWN | SAME_CHAT_EXCERPT:<session_id> | INDEPENDENT"
+  },
+  "message_metadata_keys": {
+    "authorship": "CREATOR_OPENING | MODEL_GENERATED | USER_AUTHORED | UNKNOWN",
+    "authorship_basis": "판단 근거",
+    "truncated_start": "메시지가 중간에서 시작하면 true",
+    "status_window_text": "응답 안 상태창 부분의 원문 그대로 (분량 측정에서 제외)",
+    "note": "기타"
+  }
+}

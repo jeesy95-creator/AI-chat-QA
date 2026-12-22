@@ -1,0 +1,94 @@
+{
+  "experiment_id": "EXP-01",
+  "title": "실제 LLM 평가 파일럿: cp-hoplon_doha-0003 AGN-02·AGN-04",
+  "created_at": "2026-12-21",
+  "status": "AWAITING_CREATOR_APPROVAL",
+  "data": {
+    "session_id": "cp-hoplon_doha-0003",
+    "chat_group": "CG-002",
+    "external_api_permission": "PENDING (창작자 명시 허락 필요)"
+  },
+  "units": [
+    {
+      "unit_id": "U01",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 8,
+      "sequence_end": 9
+    },
+    {
+      "unit_id": "U02",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-02",
+      "sequence_start": 4,
+      "sequence_end": 5
+    },
+    {
+      "unit_id": "U03",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-02",
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    {
+      "unit_id": "U04",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 10,
+      "sequence_end": 11
+    },
+    {
+      "unit_id": "U05",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-02",
+      "sequence_start": 6,
+      "sequence_end": 7
+    },
+    {
+      "unit_id": "U06",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-02",
+      "sequence_start": 2,
+      "sequence_end": 3
+    },
+    {
+      "unit_id": "U07",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-04",
+      "sequence_start": 0,
+      "sequence_end": 1
+    },
+    {
+      "unit_id": "U08",
+      "session_id": "cp-hoplon_doha-0003",
+      "metric_id": "AGN-02",
+      "sequence_start": 10,
+      "sequence_end": 11
+    }
+  ],
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "fallbacks": false,
+    "effort": "high",
+    "max_tokens": 16000,
+    "context_messages": 4,
+    "prompt_version": "judge-prompt-0.2",
+    "retries": 1
+  },
+  "limits": {
+    "max_requests": 10,
+    "max_cost_usd": 3.0
+  },
+  "inputs_excluded_from_judge": [
+    "기존 EvaluationResult(PENDING) 전부",
+    "인간 레이블",
+    "선정 근거(selection_rationale.HIDDEN.json)",
+    "가이드 안 데이터셋 사례 줄(프롬프트 0.2가 자동 제거)"
+  ],
+  "test_data_policy": "이 8개 단위(CG-002)를 Judge 프롬프트 개선에 쓰면, 이후 독립 테스트 데이터로 다시 쓰지 않는다.",
+  "notes": [
+    "창작자는 이전 대화에서 이 세션의 일부 PENDING 판정을 이미 보았다. 완전한 블라인드가 아니므로 레이블마다 사전 노출 여부를 기록한다.",
+    "표본 8건: 지표별 통계의 일반화를 주장하지 않는다."
+  ]
+}

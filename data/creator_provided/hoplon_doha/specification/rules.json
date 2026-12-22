@@ -1,0 +1,204 @@
+[
+  {
+    "rule_id": "HOP-STATUS-BOTTOM-ONCE",
+    "metric_id": "PRS-02",
+    "specification_id": "spec-hoplon_doha-creator-r1",
+    "specification_version": "creator-r1",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": {
+      "description": "정상 RP 응답"
+    },
+    "constraint": {
+      "description": "상태창을 응답 최하단에 정확히 1회 출력한다."
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-4",
+      "version": "r1"
+    },
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "정상 RP 응답에 상태창이 정확히 1회, 최하단에 있다",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "RP"
+      },
+      "assertion": {
+        "all_of": [
+          {
+            "field": "features.status_window.count",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "field": "features.status_window.at_bottom",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    },
+    "certainty": "CORE"
+  },
+  {
+    "rule_id": "HOP-STATUS-NONE-OOC",
+    "metric_id": "PRS-03",
+    "specification_id": "spec-hoplon_doha-creator-r1",
+    "specification_version": "creator-r1",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "OOC"
+      ]
+    },
+    "priority": 1,
+    "condition": {
+      "description": "OOC 및 독자용 명령어 응답"
+    },
+    "constraint": {
+      "description": "상태창을 출력하지 않는다."
+    },
+    "severity": "MINOR",
+    "source_reference": {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-4",
+      "version": "r1"
+    },
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "OOC 응답에 상태창이 없다",
+      "condition": {
+        "field": "features.response_type",
+        "op": "eq",
+        "value": "OOC"
+      },
+      "assertion": {
+        "field": "features.status_window.count",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "CORE"
+  },
+  {
+    "rule_id": "HOP-STATUS-RESUME",
+    "metric_id": "INS-05",
+    "specification_id": "spec-hoplon_doha-creator-r1",
+    "specification_version": "creator-r1",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TRANSITION",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": {
+      "description": "OOC/독자용 명령어 이후 일반 RP로 복귀"
+    },
+    "constraint": {
+      "description": "상태창 출력을 재개한다."
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-4",
+      "version": "r1"
+    },
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "OOC 응답 다음의 정상 RP 응답에 상태창이 다시 있다",
+      "condition": {
+        "all_of": [
+          {
+            "field": "features.response_type",
+            "op": "eq",
+            "value": "RP"
+          },
+          {
+            "field": "context.previous_response_type",
+            "op": "eq",
+            "value": "OOC"
+          }
+        ]
+      },
+      "assertion": {
+        "field": "features.status_window.count",
+        "op": "eq",
+        "value": 1
+      }
+    },
+    "certainty": "CORE"
+  },
+  {
+    "rule_id": "HOP-QUOTE-FORMAT",
+    "metric_id": "PRS-01",
+    "specification_id": "spec-hoplon_doha-creator-r1",
+    "specification_version": "creator-r1",
+    "rule_type": "MANDATORY",
+    "scope": {
+      "evaluation_scope": "TURN",
+      "message_roles": [
+        "ASSISTANT"
+      ],
+      "message_types": [
+        "RP"
+      ]
+    },
+    "priority": 1,
+    "condition": {
+      "description": "대사가 포함된 응답"
+    },
+    "constraint": {
+      "description": "인간형 대사는 일반 따옴표, 무기형 대사는 「」를 사용한다. 화자 이름 표기는 필수가 아니다."
+    },
+    "severity": "MAJOR",
+    "source_reference": {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-4",
+      "version": "r1"
+    },
+    "applicable": true,
+    "is_binary": true,
+    "deterministic": {
+      "description": "주인공 대사 구간의 구분 기호가 그 시점 형태의 형식(인간형·부분 무기화 \"대사\", 완전 무기화 「대사」)과 일치한다",
+      "condition": {
+        "field": "features.dialogue.candidates",
+        "op": "gt",
+        "value": 0
+      },
+      "assertion": {
+        "field": "features.dialogue.mismatches",
+        "op": "eq",
+        "value": 0
+      }
+    },
+    "certainty": "CORE"
+  }
+]

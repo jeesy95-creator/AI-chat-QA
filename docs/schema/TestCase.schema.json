@@ -1,0 +1,299 @@
+{
+  "$defs": {
+    "DataOrigin": {
+      "description": "Provenance of a data object. SYNTHETIC must never pose as a real log.",
+      "enum": [
+        "SYNTHETIC",
+        "CREATOR_PROVIDED"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "EvaluationScope": {
+      "description": "Observation unit of a single evaluation.\n\nVERSION is intentionally absent: it is an aggregation/comparison unit\n(Phase 6), not a scope in which one result can be produced.",
+      "enum": [
+        "TURN",
+        "TRANSITION",
+        "SCENE",
+        "SESSION"
+      ],
+      "title": "EvaluationScope",
+      "type": "string"
+    },
+    "ExpectedBehavior": {
+      "additionalProperties": false,
+      "properties": {
+        "after_step_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Step Index"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "metric_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Id"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "ExpectedBehavior",
+      "type": "object"
+    },
+    "FailureCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "after_step_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Step Index"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "metric_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Id"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "FailureCriterion",
+      "type": "object"
+    },
+    "InputStep": {
+      "additionalProperties": false,
+      "description": "One scripted input. ``step_index`` is 0-based and contiguous.",
+      "properties": {
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "message_type": {
+          "$ref": "#/$defs/MessageType",
+          "default": "RP"
+        },
+        "role": {
+          "$ref": "#/$defs/MessageRole",
+          "default": "USER"
+        },
+        "state_transition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Transition"
+        },
+        "step_index": {
+          "minimum": 0,
+          "title": "Step Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step_index",
+        "content"
+      ],
+      "title": "InputStep",
+      "type": "object"
+    },
+    "MessageRole": {
+      "description": "Who authored the message. Orthogonal to :class:`MessageType`.",
+      "enum": [
+        "USER",
+        "ASSISTANT",
+        "SYSTEM",
+        "UNKNOWN"
+      ],
+      "title": "MessageRole",
+      "type": "string"
+    },
+    "MessageType": {
+      "description": "What kind of content the message is. Orthogonal to :class:`MessageRole`.",
+      "enum": [
+        "RP",
+        "OOC",
+        "COMMAND",
+        "UNKNOWN"
+      ],
+      "title": "MessageType",
+      "type": "string"
+    },
+    "Precondition": {
+      "additionalProperties": false,
+      "description": "State that must hold before step 0 (e.g. persona has 3 attributes).",
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "state": {
+          "additionalProperties": true,
+          "title": "State",
+          "type": "object"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "Precondition",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "Defect severity. Independent of verdict and of metric id.",
+      "enum": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "COSMETIC"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Independent test spec. It records what to do and what counts as failure; it holds no result.\n\n``specification_id=None`` marks a *common* test case usable with any\nspecification (e.g. generic AGN checks). A work-specific test case names\nits specification, and only such a test case may target rules.",
+  "properties": {
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "expected_behavior": {
+      "items": {
+        "$ref": "#/$defs/ExpectedBehavior"
+      },
+      "minItems": 1,
+      "title": "Expected Behavior",
+      "type": "array"
+    },
+    "failure_criteria": {
+      "items": {
+        "$ref": "#/$defs/FailureCriterion"
+      },
+      "minItems": 1,
+      "title": "Failure Criteria",
+      "type": "array"
+    },
+    "input_steps": {
+      "items": {
+        "$ref": "#/$defs/InputStep"
+      },
+      "minItems": 1,
+      "title": "Input Steps",
+      "type": "array"
+    },
+    "preconditions": {
+      "items": {
+        "$ref": "#/$defs/Precondition"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "scope": {
+      "$ref": "#/$defs/EvaluationScope"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "specification_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Specification Id"
+    },
+    "target_metric_ids": {
+      "items": {
+        "pattern": "^[A-Z]{3}-\\d{2}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Target Metric Ids",
+      "type": "array"
+    },
+    "target_rule_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Target Rule Ids",
+      "type": "array"
+    },
+    "test_case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Test Case Id",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "test_case_id",
+    "target_metric_ids",
+    "scope",
+    "input_steps",
+    "expected_behavior",
+    "failure_criteria",
+    "severity",
+    "version",
+    "data_origin"
+  ],
+  "title": "TestCase",
+  "type": "object"
+}

@@ -1,0 +1,6 @@
+{
+  "fixture_id": "hoplon_doha_pilot_v0_1",
+  "description": "HOPLON 이도하 파일럿용 최소 합성 fixture (6개 시나리오)",
+  "data_origin": "SYNTHETIC",
+  "notice": "SYNTHETIC. 실제 사용자 대화 로그가 아니며 실제 모델 출력도 아니다. 기대 결과(expected_outcomes)는 작성자가 지정한 테스트 라벨이며 평가 결과가 아니다. 설정 내용은 평가 명세 v0.1 §7에 언급된 요소만으로 구성한 합성 대용물이며 HOPLON 원본 설정을 대체하지 않는다."
+}

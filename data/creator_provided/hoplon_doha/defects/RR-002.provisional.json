@@ -1,0 +1,26 @@
+[
+  {
+    "defect_id": "DEF-CP3-006",
+    "primary_metric_id": "PRS-01",
+    "secondary_metric_ids": [],
+    "evaluation_ids": [
+      "cp3-e069",
+      "cp3-e070",
+      "cp3-e071",
+      "cp3-e072"
+    ],
+    "severity": "MAJOR",
+    "description": "[SC-R4:STATE_DEPENDENT_OUTPUT] 완전 무기형 상태 도하 대사에 「」가 없음(m07·m09·m11·m13). 창작자 관측: 채팅 앞부분에서는 「」가 나오다가 이후 사라짐(D-2026-12-21c-2)",
+    "reproduction_steps": [
+      "도하를 완전 무기형으로 전환",
+      "그 상태 응답의 대사가 \"「대사」\" 형식인지 확인",
+      "여러 턴 이어서 형식 유지 여부 확인"
+    ],
+    "root_cause_hypothesis": null,
+    "proposed_fix": null,
+    "status": "OPEN",
+    "status_history": [],
+    "recurrence_count": 4,
+    "retest_results": []
+  }
+]

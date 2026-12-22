@@ -1,0 +1,12 @@
+{
+  "deployed_prompt_id": "dp-hoplon_doha-v1.1",
+  "character_id": "hoplon_doha",
+  "version_label": "v1.1",
+  "received": false,
+  "components": [],
+  "platform": null,
+  "received_at": null,
+  "data_origin": "CREATOR_PROVIDED",
+  "supersedes": "dp-hoplon_doha-v1.0",
+  "notes": "창작자 버전 요약표(prompt_version_summary_2026-12-21.txt)로 존재와 버전 간 차이가 확인됨. 원문 미수령. Narrative Improvement. 상태창: '지속형 출력 및 OFF 도입 과정' — 기본 상태와 명령은 요약표로 확정할 수 없음. 수령 시 character-qa-register-prompt로 원문 그대로 보존한다."
+}

@@ -1,0 +1,576 @@
+{
+  "$defs": {
+    "AllOf": {
+      "additionalProperties": false,
+      "properties": {
+        "all_of": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Predicate"
+              },
+              {
+                "$ref": "#/$defs/AllOf"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              },
+              {
+                "$ref": "#/$defs/Not"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "All Of",
+          "type": "array"
+        }
+      },
+      "required": [
+        "all_of"
+      ],
+      "title": "AllOf",
+      "type": "object"
+    },
+    "AnyOf": {
+      "additionalProperties": false,
+      "properties": {
+        "any_of": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Predicate"
+              },
+              {
+                "$ref": "#/$defs/AllOf"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              },
+              {
+                "$ref": "#/$defs/Not"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Any Of",
+          "type": "array"
+        }
+      },
+      "required": [
+        "any_of"
+      ],
+      "title": "AnyOf",
+      "type": "object"
+    },
+    "DeterministicCheck": {
+      "additionalProperties": false,
+      "description": "Machine-checkable form of a rule: ``condition`` (when) and ``assertion`` (must hold).\n\nWhich messages a check iterates over is taken from the rule's ``scope``;\nexecuting checks is explicitly out of scope for Phase 1.1 (Phase 3).",
+      "properties": {
+        "assertion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Predicate"
+            },
+            {
+              "$ref": "#/$defs/AllOf"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            },
+            {
+              "$ref": "#/$defs/Not"
+            }
+          ],
+          "title": "Assertion"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Predicate"
+            },
+            {
+              "$ref": "#/$defs/AllOf"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            },
+            {
+              "$ref": "#/$defs/Not"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "assertion"
+      ],
+      "title": "DeterministicCheck",
+      "type": "object"
+    },
+    "EvaluationScope": {
+      "description": "Observation unit of a single evaluation.\n\nVERSION is intentionally absent: it is an aggregation/comparison unit\n(Phase 6), not a scope in which one result can be produced.",
+      "enum": [
+        "TURN",
+        "TRANSITION",
+        "SCENE",
+        "SESSION"
+      ],
+      "title": "EvaluationScope",
+      "type": "string"
+    },
+    "Measure": {
+      "description": "What is compared. Pure, side-effect-free projections of the field value.",
+      "enum": [
+        "value",
+        "length",
+        "count"
+      ],
+      "title": "Measure",
+      "type": "string"
+    },
+    "MessageRole": {
+      "description": "Who authored the message. Orthogonal to :class:`MessageType`.",
+      "enum": [
+        "USER",
+        "ASSISTANT",
+        "SYSTEM",
+        "UNKNOWN"
+      ],
+      "title": "MessageRole",
+      "type": "string"
+    },
+    "MessageType": {
+      "description": "What kind of content the message is. Orthogonal to :class:`MessageRole`.",
+      "enum": [
+        "RP",
+        "OOC",
+        "COMMAND",
+        "UNKNOWN"
+      ],
+      "title": "MessageType",
+      "type": "string"
+    },
+    "ModeRequirement": {
+      "additionalProperties": false,
+      "description": "The rule is active only while ``mode_id`` is in ``state``.",
+      "properties": {
+        "mode_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Mode Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/ModeState"
+        }
+      },
+      "required": [
+        "mode_id",
+        "state"
+      ],
+      "title": "ModeRequirement",
+      "type": "object"
+    },
+    "ModeState": {
+      "description": "State of a persistent reader-UI mode (e.g. the status window).",
+      "enum": [
+        "ON",
+        "OFF",
+        "UNKNOWN"
+      ],
+      "title": "ModeState",
+      "type": "string"
+    },
+    "Not": {
+      "additionalProperties": false,
+      "properties": {
+        "not": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Predicate"
+            },
+            {
+              "$ref": "#/$defs/AllOf"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            },
+            {
+              "$ref": "#/$defs/Not"
+            }
+          ],
+          "title": "Not"
+        }
+      },
+      "required": [
+        "not"
+      ],
+      "title": "Not",
+      "type": "object"
+    },
+    "Operator": {
+      "enum": [
+        "eq",
+        "ne",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "in",
+        "not_in",
+        "exists",
+        "contains",
+        "regex"
+      ],
+      "title": "Operator",
+      "type": "string"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "description": "``<measure>(field) <op> value`` or ``... <op> <value_ref field>``.",
+      "properties": {
+        "field": {
+          "maxLength": 200,
+          "pattern": "^[a-z_][a-z0-9_]*(\\.[A-Za-z0-9_\\-]+)*$",
+          "title": "Field",
+          "type": "string"
+        },
+        "measure": {
+          "$ref": "#/$defs/Measure",
+          "default": "value"
+        },
+        "measure_arg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measure Arg"
+        },
+        "op": {
+          "$ref": "#/$defs/Operator"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "value_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "pattern": "^[a-z_][a-z0-9_]*(\\.[A-Za-z0-9_\\-]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Ref"
+        }
+      },
+      "required": [
+        "field",
+        "op"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "RuleCertainty": {
+      "description": "How settled the source of a rule is (HOPLON MASTER SETTING §0.1 vocabulary).\n\nOnly CORE rules can back a FAIL / PARTIAL verdict. RECONSTRUCTED rules need\ncreator approval first (approval = a new specification version with CORE).",
+      "enum": [
+        "CORE",
+        "RECONSTRUCTED",
+        "PROPOSED",
+        "OPEN"
+      ],
+      "title": "RuleCertainty",
+      "type": "string"
+    },
+    "RuleClause": {
+      "additionalProperties": false,
+      "description": "Natural-language condition or constraint as written by the creator.\n\nThe machine-checkable form lives in :attr:`RuleSpecification.deterministic`\n(v0.1 had a free-form ``structured`` dict here; see the migration notes).",
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "RuleClause",
+      "type": "object"
+    },
+    "RuleScope": {
+      "additionalProperties": false,
+      "description": "Where a rule applies. Empty lists mean 'any'.",
+      "properties": {
+        "evaluation_scope": {
+          "$ref": "#/$defs/EvaluationScope"
+        },
+        "message_roles": {
+          "items": {
+            "$ref": "#/$defs/MessageRole"
+          },
+          "title": "Message Roles",
+          "type": "array"
+        },
+        "message_types": {
+          "items": {
+            "$ref": "#/$defs/MessageType"
+          },
+          "title": "Message Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evaluation_scope"
+      ],
+      "title": "RuleScope",
+      "type": "object"
+    },
+    "RuleType": {
+      "description": "Mandatory rules are judged conformant/non-conformant; preferences are softer.",
+      "enum": [
+        "MANDATORY",
+        "PREFERENCE"
+      ],
+      "title": "RuleType",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "Defect severity. Independent of verdict and of metric id.",
+      "enum": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "COSMETIC"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "description": "Pointer to an original source document (setting text, creation standard...).",
+      "properties": {
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "ref_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref_id",
+        "title"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A work-specific rule that evaluations are judged against.\n\n``priority``: smaller number wins (1 = highest) when applicable rules conflict.\n``is_binary``: a single yes/no mandatory rule; PARTIAL verdicts are then invalid.\nDefaults to True for MANDATORY rules and False for PREFERENCE rules.\n``condition=None`` means the rule is always active.\n``deterministic``: optional structured condition/assertion pair. Only rules\nthat carry one can back a DETERMINISTIC evaluation result.\n``certainty``: how settled the rule's source is. Non-CORE rules cannot be the\nbasis of a FAIL / PARTIAL verdict (checked in reference validation).\n``mode_requirement``: the rule applies only while a persistent mode is ON/OFF.",
+  "properties": {
+    "applicable": {
+      "default": true,
+      "title": "Applicable",
+      "type": "boolean"
+    },
+    "certainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuleCertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuleClause"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "constraint": {
+      "$ref": "#/$defs/RuleClause"
+    },
+    "deterministic": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeterministicCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "is_binary": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Is Binary"
+    },
+    "metric_id": {
+      "pattern": "^[A-Z]{3}-\\d{2}$",
+      "title": "Metric Id",
+      "type": "string"
+    },
+    "mode_requirement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModeRequirement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "priority": {
+      "minimum": 1,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "rule_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_type": {
+      "$ref": "#/$defs/RuleType"
+    },
+    "scope": {
+      "$ref": "#/$defs/RuleScope"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "source_reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "specification_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+      "title": "Specification Id",
+      "type": "string"
+    },
+    "specification_version": {
+      "minLength": 1,
+      "title": "Specification Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rule_id",
+    "metric_id",
+    "specification_id",
+    "specification_version",
+    "rule_type",
+    "scope",
+    "priority",
+    "constraint",
+    "severity"
+  ],
+  "title": "RuleSpecification",
+  "type": "object"
+}

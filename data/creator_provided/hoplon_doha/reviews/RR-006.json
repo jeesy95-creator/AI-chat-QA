@@ -1,0 +1,80 @@
+{
+  "review_id": "RR-006",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21k",
+  "criteria": "qa-annotation-guideline-0.8 + spec-hoplon_doha-creator-r1 + D-2026-12-21k",
+  "files": {
+    "results": "evaluations/RR-006.provisional.jsonl",
+    "defects": null
+  },
+  "result_supersessions": [
+    {
+      "old": "cp1-e043",
+      "new": "cp1-e044",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 대사를 대신 써도 문제가 아니다. m05이 자동 진행 입력이라 이 응답에는 AGN-01를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다."
+    },
+    {
+      "old": "cp2-e055",
+      "new": "cp2-e057",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 대사를 대신 써도 문제가 아니다. m07이 자동 진행 입력이라 이 응답에는 AGN-01를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다."
+    },
+    {
+      "old": "cp2-e056",
+      "new": "cp2-e058",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 감정·내면 서술를 대신 써도 문제가 아니다. m07이 자동 진행 입력이라 이 응답에는 AGN-03를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다. AGN-03은 감정·내면도 허용 범위로 본 QA 해석이며 창작자 확인을 기다린다."
+    },
+    {
+      "old": "cp3-e089",
+      "new": "cp3-e094",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 대사를 대신 써도 문제가 아니다. m02이 자동 진행 입력이라 이 응답에는 AGN-01를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다."
+    },
+    {
+      "old": "cp3-e090",
+      "new": "cp3-e095",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 대사를 대신 써도 문제가 아니다. m12이 자동 진행 입력이라 이 응답에는 AGN-01를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다."
+    },
+    {
+      "old": "cp3-e091",
+      "new": "cp3-e096",
+      "kind": "REJUDGED",
+      "old_verdict": "PASS",
+      "new_verdict": "NOT_APPLICABLE",
+      "reason": "창작자 확정(D-2026-12-21k): 스토리 모드의 자동 진행은 유저 대신 내용을 전개해 달라는 요청이므로 유저 감정·내면 서술를 대신 써도 문제가 아니다. m12이 자동 진행 입력이라 이 응답에는 AGN-03를 적용하지 않는다. 이전 판정 PASS(가이드 0.6 '대사·감정은 판정')는 D-2026-12-21g-4의 QA 해석에 따른 것이었다. AGN-03은 감정·내면도 허용 범위로 본 QA 해석이며 창작자 확인을 기다린다."
+    }
+  ],
+  "defect_supersessions": [],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [],
+  "annotation_updates": [
+    {
+      "target": "자동 진행 턴 (cp1 m05–m06, cp2 m07–m08, cp3 m02–m03·m12–m13)",
+      "field": "user_autonomy_metrics",
+      "value": "AGN-01~04 NOT_APPLICABLE (AGN-02·AGN-04는 이전부터 NOT_APPLICABLE)",
+      "basis": "D-2026-12-21k"
+    },
+    {
+      "target": "AGN-03 포함 여부",
+      "field": "status",
+      "value": "QA 해석(감정·내면 포함), 창작자 확인 요청",
+      "basis": "D-2026-12-21k"
+    }
+  ],
+  "review_status_note": "새 결과도 PENDING이다. 결함 변화 없음(대상 결과가 모두 PASS였음)."
+}

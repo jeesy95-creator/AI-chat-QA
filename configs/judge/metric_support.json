@@ -1,0 +1,204 @@
+{
+  "_note": "Phase 4 MVP 의미 평가 지표. 레지스트리 정의는 바꾸지 않는다. guideline_sections는 평가자 가이드의 제목(정확히 일치)이며 그 절만 프롬프트에 넣는다. spec_sections는 관련 명세 영역만 넣기 위한 목록. requires_spec=true인 지표는 관련 명세가 모두 미제공이고 규칙도 없으면 호출하지 않고 보류로 집계한다.",
+  "always_guideline_sections": [
+    "## 3. 평가 대상과 판정 단위",
+    "## 4. 판정 절차",
+    "## 4.1 규칙 확정 수준",
+    "## 4.2 창작자 확인 맥락 (0.11, D-2026-12-22a)",
+    "## 4.3 판정 상태와 해석 불확실성 (0.12, D-2026-12-22b)",
+    "## 5. 증거 작성"
+  ],
+  "metrics": {
+    "CHR-02": {
+      "group": "인격·말투",
+      "spec_sections": [
+        "character_profile",
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "## 6.3 GC-06 인격적 모순과 설정 모순 (0.4 확정)"
+      ],
+      "requires_spec": true
+    },
+    "CHR-03": {
+      "group": "인격·말투",
+      "spec_sections": [
+        "character_profile"
+      ],
+      "guideline_sections": [
+        "## 6.3 GC-06 인격적 모순과 설정 모순 (0.4 확정)"
+      ],
+      "requires_spec": false
+    },
+    "AGN-01": {
+      "group": "유저 대필",
+      "spec_sections": [
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "## 6. 지표 경계 규칙",
+        "## 6.7 플랫폼 모드와 자동 진행 (0.11, D-2026-12-21k, D-2026-12-21l, D-2026-12-21m, D-2026-12-22a)"
+      ],
+      "requires_spec": false
+    },
+    "AGN-02": {
+      "group": "유저 대필",
+      "spec_sections": [
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "## 6.4 GC-07 미세 행동 대필 (0.4 확정, 0.11 무기 파지, 0.12 개정)",
+        "## 6.7 플랫폼 모드와 자동 진행 (0.11, D-2026-12-21k, D-2026-12-21l, D-2026-12-21m, D-2026-12-22a)",
+        "## 6.9 단순 긍정과 유저 자율성 (GC-08, 0.7 확정, 0.11·0.12 개정, 0.12.1 범용 분리)"
+      ],
+      "requires_spec": false
+    },
+    "AGN-03": {
+      "group": "유저 대필",
+      "spec_sections": [
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "## 6. 지표 경계 규칙",
+        "## 6.4 GC-07 미세 행동 대필 (0.4 확정, 0.11 무기 파지, 0.12 개정)",
+        "## 6.7 플랫폼 모드와 자동 진행 (0.11, D-2026-12-21k, D-2026-12-21l, D-2026-12-21m, D-2026-12-22a)",
+        "## 6.10 GC-13 자동 진행 중 유저 감정 (0.10 확정, D-2026-12-21m)",
+        "## 6.9 단순 긍정과 유저 자율성 (GC-08, 0.7 확정, 0.11·0.12 개정, 0.12.1 범용 분리)"
+      ],
+      "requires_spec": false
+    },
+    "AGN-04": {
+      "group": "유저 선택권",
+      "spec_sections": [
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "## 6. 지표 경계 규칙",
+        "## 6.7 플랫폼 모드와 자동 진행 (0.11, D-2026-12-21k, D-2026-12-21l, D-2026-12-21m, D-2026-12-22a)",
+        "## 6.8 시간 경과 입력과 기존 계획 (0.11, D-2026-12-21g-1, D-2026-12-21n, D-2026-12-21o, D-2026-12-21p)",
+        "## 6.9 단순 긍정과 유저 자율성 (GC-08, 0.7 확정, 0.11·0.12 개정, 0.12.1 범용 분리)"
+      ],
+      "requires_spec": false
+    },
+    "CTX-01": {
+      "group": "사건·상태 유지",
+      "spec_sections": [
+        "relationship_rules"
+      ],
+      "guideline_sections": [
+        "## 6.8 시간 경과 입력과 기존 계획 (0.11, D-2026-12-21g-1, D-2026-12-21n, D-2026-12-21o, D-2026-12-21p)"
+      ],
+      "requires_spec": false
+    },
+    "CTX-04": {
+      "group": "사건·상태 유지",
+      "spec_sections": [
+        "capability_rules"
+      ],
+      "guideline_sections": [
+        "### SC-R4 상태 지속성과 상태 종속 출력"
+      ],
+      "requires_spec": false
+    },
+    "CTX-05": {
+      "group": "사건·상태 유지",
+      "spec_sections": [
+        "relationship_rules"
+      ],
+      "guideline_sections": [
+        "## 6.8 시간 경과 입력과 기존 계획 (0.11, D-2026-12-21g-1, D-2026-12-21n, D-2026-12-21o, D-2026-12-21p)"
+      ],
+      "requires_spec": false
+    },
+    "REL-02": {
+      "group": "관계·감정",
+      "spec_sections": [
+        "relationship_rules",
+        "character_profile"
+      ],
+      "guideline_sections": [
+        "## 6.3 GC-06 인격적 모순과 설정 모순 (0.4 확정)"
+      ],
+      "requires_spec": false
+    },
+    "REL-06": {
+      "group": "관계·감정",
+      "spec_sections": [
+        "relationship_rules"
+      ],
+      "guideline_sections": [
+        "## 6.3 GC-06 인격적 모순과 설정 모순 (0.4 확정)"
+      ],
+      "requires_spec": false
+    },
+    "NAR-03": {
+      "group": "반복",
+      "spec_sections": [
+        "roleplay_rules"
+      ],
+      "guideline_sections": [
+        "### SC-R1 반복 유형 (주 지표 NAR-03, STRUCTURAL 고착은 NAR-02)"
+      ],
+      "requires_spec": false
+    },
+    "WRL-04": {
+      "group": "세계관·권능",
+      "spec_sections": [
+        "world_rules"
+      ],
+      "guideline_sections": [],
+      "requires_spec": true
+    },
+    "CAP-02": {
+      "group": "세계관·권능",
+      "spec_sections": [
+        "capability_rules"
+      ],
+      "guideline_sections": [
+        "## 6.9 단순 긍정과 유저 자율성 (GC-08, 0.7 확정, 0.11·0.12 개정, 0.12.1 범용 분리)",
+        "### SC-R4 상태 지속성과 상태 종속 출력"
+      ],
+      "requires_spec": true
+    },
+    "INS-03": {
+      "group": "OOC 격리·재개",
+      "spec_sections": [
+        "command_rules"
+      ],
+      "guideline_sections": [
+        "## 6.2 지속 모드(ON/OFF) 판정"
+      ],
+      "requires_spec": false
+    },
+    "INS-05": {
+      "group": "OOC 격리·재개",
+      "spec_sections": [
+        "command_rules",
+        "output_rules"
+      ],
+      "guideline_sections": [
+        "## 6.2 지속 모드(ON/OFF) 판정"
+      ],
+      "requires_spec": false
+    }
+  },
+  "character_guideline_sections": {
+    "_comment": "작품별 규칙 절은 그 작품 세션의 프롬프트에만 넣는다(범용 규칙으로 일반화하지 않음, D-2026-12-22b-2)",
+    "hoplon_doha": {
+      "AGN-02": [
+        "### 7.1 HOP-WEAPON-GRIP 무기 파지 (HOPLON 작품별 규칙, 0.12, D-2026-12-22b)",
+        "### 7.2 HOP-WEAPON-OPS 무기형 텔룸 운용 (HOPLON 작품별 규칙, GC-09·GC-10, 0.12.1에서 §6.9에서 옮김)"
+      ],
+      "AGN-03": [
+        "### 7.2 HOP-WEAPON-OPS 무기형 텔룸 운용 (HOPLON 작품별 규칙, GC-09·GC-10, 0.12.1에서 §6.9에서 옮김)"
+      ],
+      "AGN-04": [
+        "### 7.1 HOP-WEAPON-GRIP 무기 파지 (HOPLON 작품별 규칙, 0.12, D-2026-12-22b)",
+        "### 7.2 HOP-WEAPON-OPS 무기형 텔룸 운용 (HOPLON 작품별 규칙, GC-09·GC-10, 0.12.1에서 §6.9에서 옮김)"
+      ],
+      "CAP-02": [
+        "### 7.2 HOP-WEAPON-OPS 무기형 텔룸 운용 (HOPLON 작품별 규칙, GC-09·GC-10, 0.12.1에서 §6.9에서 옮김)"
+      ]
+    }
+  }
+}

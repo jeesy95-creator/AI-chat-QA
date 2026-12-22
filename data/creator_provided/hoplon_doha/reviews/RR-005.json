@@ -1,0 +1,43 @@
+{
+  "review_id": "RR-005",
+  "date": "2026-12-21",
+  "character_id": "hoplon_doha",
+  "basis": "data/creator_provided/hoplon_doha/decisions/creator_decisions.md#D-2026-12-21i",
+  "criteria": "qa-annotation-guideline-0.7 + spec-hoplon_doha-creator-r1 + D-2026-12-21i",
+  "files": {
+    "results": null,
+    "defects": "defects/RR-005.provisional.json"
+  },
+  "result_supersessions": [],
+  "defect_supersessions": [
+    {
+      "old": "DEF-CP3-007",
+      "new": "DEF-CP3-011",
+      "reason": "관측 사실 정정(D-2026-12-21i): '채팅 앞부분에서 나오다 이후 사라짐'(SC-R4 상태 의존 출력)이 아니라 같은 응답의 스트리밍·최종 출력 불일치. 판정·심각도·발생 수(4) 유지, 원인 귀속 제거, 원인 가설은 미검증 후보(후처리·렌더링·출력 수정)로 기록"
+    }
+  ],
+  "defect_withdrawals": [],
+  "new_results_without_predecessor": [],
+  "new_defects_without_predecessor": [],
+  "annotation_updates": [
+    {
+      "target": "cp-hoplon_doha-0003 m07·m09·m11·m13",
+      "field": "text_capture_stage",
+      "value": "FINAL_OUTPUT (스트리밍 중 표시는 로그에 없음)",
+      "basis": "D-2026-12-21i"
+    },
+    {
+      "target": "D-2026-12-21c-2 QA 해석",
+      "field": "status",
+      "value": "정정됨: 채팅 앞부분 관측 아님, 같은 응답의 스트리밍·최종 불일치",
+      "basis": "D-2026-12-21i"
+    },
+    {
+      "target": "cp3-e084~e087 사유의 [SC-R4:STATE_DEPENDENT_OUTPUT] 표기",
+      "field": "meaning",
+      "value": "판정 기준 분류(기대 형식이 그 시점의 형태에 따라 정해짐)일 뿐 원인 귀속이 아니다. 상태 지속성 실패를 뜻하지 않으며 결과는 다시 쓰지 않는다",
+      "basis": "D-2026-12-21i"
+    }
+  ],
+  "review_status_note": "결과 변경 없음. 결함 기록만 대체. 모든 결과는 PENDING이다."
+}

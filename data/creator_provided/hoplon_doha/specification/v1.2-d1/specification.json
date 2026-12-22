@@ -1,0 +1,101 @@
+{
+  "specification_id": "spec-hoplon_doha-v1.2-d1",
+  "character_id": "hoplon_doha",
+  "world_id": "hoplon",
+  "specification_version": "v1.2-d1",
+  "character_profile": {
+    "applicable": true,
+    "text": "UNPROVIDED: v1.2 프롬프트 원문을 받지 않았다. HOPLON MASTER SETTING v1.0에 대응 내용이 있지만, 실제 적용 프롬프트와 대조하기 전이므로 가져오지 않았다. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": [],
+    "character_name": "이도하"
+  },
+  "world_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: v1.2 프롬프트 원문을 받지 않았다. HOPLON MASTER SETTING v1.0에 대응 내용이 있지만, 실제 적용 프롬프트와 대조하기 전이므로 가져오지 않았다. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "capability_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: v1.2 프롬프트 원문을 받지 않았다. HOPLON MASTER SETTING v1.0에 대응 내용이 있지만, 실제 적용 프롬프트와 대조하기 전이므로 가져오지 않았다. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "relationship_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: v1.2 프롬프트 원문을 받지 않았다. HOPLON MASTER SETTING v1.0에 대응 내용이 있지만, 실제 적용 프롬프트와 대조하기 전이므로 가져오지 않았다. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "roleplay_rules": {
+    "applicable": true,
+    "text": "UNPROVIDED: v1.2 프롬프트 원문을 받지 않았다. HOPLON MASTER SETTING v1.0에 대응 내용이 있지만, 실제 적용 프롬프트와 대조하기 전이므로 가져오지 않았다. 이 영역에 근거한 판정은 UNDETERMINED로 남긴다.",
+    "structured": {},
+    "rule_ids": []
+  },
+  "command_rules": {
+    "applicable": true,
+    "text": "창작자 결정 D-2026-12-21-1: !상태창 호출 시 ON, !상태창OFF 호출 시 OFF. OOC 중 상태창 생략과 RP 복귀 시 복구는 v1.2 원문 확인 전이므로 RECONSTRUCTED.",
+    "structured": {},
+    "rule_ids": [
+      "HOP12-STATUS-NONE-OOC",
+      "HOP12-STATUS-RESUME"
+    ]
+  },
+  "output_rules": {
+    "applicable": true,
+    "text": "창작자 결정 D-2026-12-21-1: 상태창 기본 OFF. OFF 상태에서는 상태창을 출력하지 않는다. ON 상태의 출력 위치·횟수(최하단 1회)는 creator-r1 규칙 1과 표준 v1.5 §9.1 예시에서 옮긴 것으로, v1.2 원문 확인 전이므로 RECONSTRUCTED. 대사 표기 규칙은 v1.2에서 확인되지 않아 포함하지 않았다.",
+    "structured": {},
+    "rule_ids": [
+      "HOP12-STATUS-ON-BOTTOM-ONCE",
+      "HOP12-STATUS-OFF-NONE"
+    ]
+  },
+  "source_references": [
+    {
+      "ref_id": "DECISION-2026-12-21",
+      "title": "창작자 결정 (Phase 2.1)",
+      "location": "결정 1",
+      "version": "D-2026-12-21"
+    },
+    {
+      "ref_id": "CREATOR-RULES-2026-12-19",
+      "title": "창작자 확정 규칙 (Phase 2 지시)",
+      "location": "규칙 1-3",
+      "version": "r1"
+    },
+    {
+      "ref_id": "STD-1.5-9.1",
+      "title": "MASTER CREATION STANDARD",
+      "location": "§9.1 지속형 상태창 압축 예시",
+      "version": "1.5"
+    }
+  ],
+  "source_ids": [
+    "decision-hoplon_doha",
+    "world-hoplon-master-v1.0",
+    "std-master-creation-v1.5"
+  ],
+  "deployed_prompt_id": "dp-hoplon_doha-v1.2",
+  "persistent_modes": [
+    {
+      "mode_id": "STATUS_WINDOW",
+      "description": "이도하 상태창. 명시적 명령으로만 ON/OFF가 바뀐다. OOC 중 일시 생략은 OFF 전환이 아니다.",
+      "default_state": "OFF",
+      "on_commands": [
+        "!상태창"
+      ],
+      "off_commands": [
+        "!상태창OFF"
+      ],
+      "certainty": "CORE",
+      "source_reference": {
+        "ref_id": "DECISION-2026-12-21",
+        "title": "창작자 결정 (Phase 2.1)",
+        "location": "결정 1",
+        "version": "D-2026-12-21"
+      }
+    }
+  ]
+}
