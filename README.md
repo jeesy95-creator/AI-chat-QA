@@ -101,8 +101,8 @@ uv run pytest                # 전체 테스트
 ```
 CHARACTER_QA_EVALUATION_SPEC_v0.1.md   평가 명세 원본 (보존)
 CHARACTER_QA_METRIC_REGISTRY_v0.1.json 지표 레지스트리 원본 (보존)
-MASTER_CREATION_STANDARD_v1.5.md       상위 제작 표준 (v1.4 보존)
-HOPLON_MASTER_SETTING_v1.0.md          HOPLON 설정집
+MASTER_CREATION_STANDARD_v1.4/1.5.md   상위 제작 표준 (비공개: 저장소에 포함하지 않음, 해시만 등록)
+HOPLON_MASTER_SETTING_v1.0.md          HOPLON 설정집 (비공개: 저장소에 포함하지 않음, 해시만 등록)
 configs/
   metric_registry.json                 레지스트리 사본 (로더 기본 경로)
   judge/metric_support.json            Judge 지원 지표와 가이드 절 연결 (작품별 절 포함)
@@ -139,6 +139,8 @@ tests/                                 단위·통합 테스트 (해시 고정, 
 ```
 
 ## 데이터에 대해
+
+- 창작자 원본 문서(HOPLON 설정집, 제작 표준 v1.4·v1.5)는 저장소에 포함하지 않습니다. `data/sources/source_registry.json`에 해시만 등록되어 있고, 원본이 있는 환경에서는 테스트가 해시를 확인합니다.
 
 - `data/creator_provided/`는 창작자가 제공한 **실제 테스트 대화**입니다. 원문 그대로 보존합니다.
 - `data/synthetic/`는 모두 **합성 데이터**입니다. 실제 사용자 로그나 모델 출력이 아니며 실제 데이터 집계에 섞지 않습니다.

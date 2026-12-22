@@ -109,12 +109,34 @@ def test_pilot_counts_and_bundle_with_version_layers(sources, prompts, registry)
 # ---- sources ----------------------------------------------------------------
 
 
+def _private_sources() -> set[str]:
+    """Creator sources kept out of the public repository (listed by exact path in .gitignore).
+    They are still registered with their sha256; where the file is present it is verified."""
+    gi = (ROOT / ".gitignore").read_text("utf-8").splitlines()
+    start = next((i for i, ln in enumerate(gi) if ln.startswith("# Private creator sources")), None)
+    if start is None:
+        return set()
+    out = set()
+    for ln in gi[start + 1:]:
+        if not ln.strip() or ln.startswith("#"):
+            break
+        out.add(ln.strip())
+    return out
+
+
 def test_registered_sources_are_preserved_verbatim(sources):
+    private = _private_sources()
     for s in sources.sources:
         if s.path is None:
             continue
+        if not (ROOT / s.path).is_file() and s.path in private:
+            continue  # private source, not distributed with the repository; its hash stays registered
         assert (ROOT / s.path).is_file(), s.path
         assert _sha(ROOT / s.path) == s.sha256, f"{s.source_id}: {s.path} changed; update version and sha256"
+
+
+def test_private_sources_are_exactly_the_creator_originals():
+    assert _private_sources() == {"HOPLON_MASTER_SETTING_v1.0.md", "MASTER_CREATION_STANDARD_v1.4.md", "MASTER_CREATION_STANDARD_v1.5.md"}
 
 
 def test_version_layers_are_distinct(sources):

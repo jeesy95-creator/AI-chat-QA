@@ -33,3 +33,8 @@ Thumbs.db
 *.log
 tmp/
 scratch/
+
+# Private creator sources (kept on the author's machine only; hashes stay in data/sources/source_registry.json)
+HOPLON_MASTER_SETTING_v1.0.md
+MASTER_CREATION_STANDARD_v1.4.md
+MASTER_CREATION_STANDARD_v1.5.md
