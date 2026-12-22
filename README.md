@@ -1,123 +1,159 @@
 # Character QA
 
-AI 캐릭터챗 품질을 검증하는 플랫폼 독립형 QA 프레임워크입니다. 캐릭터 설정과 대화 로그를 입력으로 받아 평가하고, 결함을 기록하며, 회귀 테스트를 지원하는 것이 목표입니다. 특정 플랫폼의 API나 MCP에 의존하지 않습니다.
+AI 캐릭터챗의 품질을 검증하는 플랫폼 독립형 QA 프레임워크입니다.
 
-**현재 단계: Phase 4 — LLM-as-a-Judge MVP (패키지 0.5.0, 데이터 스키마 v0.3, taxonomy v0.1, 평가자 가이드 0.7)**
+- 입력: 캐릭터 설정(명세·규칙)과 실제 대화 로그
+- 하는 일: 지표별 평가, 결함 기록, 회귀 비교
+- 특정 플랫폼의 API나 MCP에 의존하지 않습니다.
 
-의미 평가기 설계·사용법·비용 측정·한계는 [docs/architecture/judge.md](docs/architecture/judge.md)에 있습니다. 실제 API 호출은 `--confirm-real`과 비용 상한을 지정해야 실행됩니다.
+평가는 두 가지 방식으로 합니다.
+- **결정적 검사(D):** 규칙 엔진이 형식·상태를 확인합니다.
+- **의미 평가(S):** LLM Judge가 판정합니다.
 
-엔진 설계와 사용법은 [docs/architecture/engine.md](docs/architecture/engine.md), 실제 로그 실행 예시는 [docs/pilot/engine_run_ENG-2026-12-21a.md](docs/pilot/engine_run_ENG-2026-12-21a.md)에 있습니다. 엔진 결과도 모두 PENDING이며, 합성 테스트 통과는 평가 정확도의 증명이 아닙니다.
+두 방식의 결과는 모두 **잠정(PENDING)** 이며, 사람이 확인하기 전에는 정답(Gold)이 아닙니다.
 
-Phase 2 종료 보고는 [docs/pilot/phase2_closeout.md](docs/pilot/phase2_closeout.md), Phase 3 엔진 계획은 [docs/architecture/phase3_engine_plan.md](docs/architecture/phase3_engine_plan.md), 동결 절차는 [docs/collection/dataset_freeze.md](docs/collection/dataset_freeze.md)에 있습니다.
+## 현재 상태
 
-실제 로그 3개, 잠정 평가 145건(PENDING, 재검토 RR-001~004 반영 현재 기준), 잠정 결함 고유 10건 / 발생 17건이 있습니다. CONFIRMED(Gold) 0건입니다. 인간 검토용 자료는 [docs/pilot/human_review_packet.md](docs/pilot/human_review_packet.md)이고, 새 로그 등록 절차는 [docs/collection/intake_procedure.md](docs/collection/intake_procedure.md)에 있습니다.
+**Phase 5.3: 독립 평가 준비 완료, 신규 로그 수령 대기**
 
-버전 레이어(제작 표준 / 세계관 명세 / 창작자 결정 / 실제 적용 프롬프트 / 캐릭터 명세 / 평가 기준 / 데이터 스키마)와 그 추적 방식은 [docs/architecture/version_tracking.md](docs/architecture/version_tracking.md)에 있습니다.
+| 항목 | 현재 |
+|---|---|
+| 패키지 / 데이터 스키마 / 지표 taxonomy | 0.5.0 / v0.3 / v0.1 (10 도메인, 63 지표) |
+| 평가자 가이드 | `qa-annotation-guideline-0.12.1` ([docs/annotation/annotation_guideline.md](docs/annotation/annotation_guideline.md)). 이전 판은 [archive](docs/annotation/archive/) |
+| LLM Judge 프롬프트 | `judge-prompt-0.4` (실제 API 실행은 0.3까지) |
+| 실제 로그 | HOPLON 이도하 3세션 (창작자 제공, 같은 채팅 2세션 포함) |
+| 잠정 평가 / 결함 | 현재 기준 146건 / 고유 결함 8건(발생 15건). 재검토 RR-001~RR-010 반영. 전체 이력은 결과 205건, 결함 17건으로 파일에 보존 |
+| 확정(Gold) 결과 | 0건 |
+| 테스트 | 415개 (Mock·단위 테스트. 실제 API 호출 없음) |
 
-상위 제작 기준은 `MASTER_CREATION_STANDARD_v1.5.md`입니다. 표준 조항과 지표의 대응은 [docs/standards/creation_standard_v1.5.md](docs/standards/creation_standard_v1.5.md)에 있습니다. 표준 개정은 지표나 스키마를 자동으로 바꾸지 않습니다(표준 §13.1). 단위 테스트 통과는 데이터 무결성을 뜻할 뿐이며, 작품 품질이나 평가 정확도를 증명하지 않습니다.
+**테스트 통과가 증명하는 것과 증명하지 않는 것:**
+- 데이터 무결성과 파이프라인 동작을 확인합니다.
+- 캐릭터 품질이나 평가 정확도를 증명하지 않습니다.
 
-첫 창작자 제공 세션과 그 **잠정 평가(PENDING, Gold Label 아님)**는 [data/creator_provided/](data/creator_provided/)에 있습니다. 검토 결과는 [docs/pilot/pilot_review_001.md](docs/pilot/pilot_review_001.md), [pilot_review_002.md](docs/pilot/pilot_review_002.md), [pilot_review_003.md](docs/pilot/pilot_review_003.md), 평가 기준 초안은 [docs/annotation/annotation_guideline.md](docs/annotation/annotation_guideline.md)에 있습니다.
+## 실험 기록
 
-구현된 것은 다음과 같습니다. 실제 평가기(규칙 실행 엔진, LLM)는 아직 없습니다.
-- 데이터 모델
-- 지표 레지스트리 로더
-- 단일 객체 검증과 참조 무결성 검증
-- 결함 상태 전이
-- 결정적 규칙 표현 모델(검증만 하고 실행은 하지 않음)
-- JSON Schema
-- 명시적 데이터 마이그레이션
-- 합성 fixture
+| 실험 | 내용 | 결과 요약 | 보고서 |
+|---|---|---|---|
+| EXP-01 (Baseline) | cp-0003의 8단위(AGN-02·AGN-04), 창작자 레이블 vs LLM. 가이드 0.10, 프롬프트 0.2 | 일치 3/8. 출력 검증 실패(UNKNOWN_RULE)가 16요청 중 8건 | [exp01_report.md](docs/pilot/exp01_report.md) |
+| Phase 5.1 | 가이드 0.11, 창작자 확인 맥락 오버레이, 프롬프트 0.3 | UNKNOWN_RULE 원인 수정(가이드 기준 칸 분리, 검증은 완화하지 않음) | [phase5_1_report.md](docs/pilot/phase5_1_report.md) |
+| Phase 5.2 (Regression) | 같은 8단위 재실행 | 일치 4/8, 최초 검증 성공 8/8, 판정 보류 3→1, 단위당 비용 $0.163→$0.110 | [phase5_2_report.md](docs/pilot/phase5_2_report.md) |
+| 가이드 0.12 / 0.12.1 | 해석 불확실성 규칙, 판정 상태 구분, HOPLON 작품별 규칙 분리 | 재검토 RR-009·RR-010 | [guideline_0_12_report.md](docs/pilot/guideline_0_12_report.md), [phase5_3_preparation.md](docs/pilot/phase5_3_preparation.md) |
+| EXP-02 (예정) | 신규 독립 로그 3세션(멜팅 1, 위프 2), 30단위 | 기준·프롬프트·선정 규칙 동결 완료 | [exp02_plan.md](docs/pilot/exp02_plan.md) |
 
-## 설치 / 실행
+**EXP-01·Phase 5.2의 한계:**
+- 같은 8단위를 기준 개선에 썼으므로 독립 검증이 아닙니다.
+- 창작자 1인 대비 일치율이며, 일반적인 모델 정확도가 아닙니다.
+
+## 설치와 실행
 
 ```bash
-uv sync                                                # Python 3.12 + pydantic, pytest
-uv run pytest                                          # 전체 테스트
-uv run character-qa-export-schemas --out docs/schema   # JSON Schema 재생성 (커밋본과 다르면 테스트 실패)
-uv run character-qa-migrate --src OLD --dst NEW --config CONFIG.json   # v0.1 → v0.2 (v0.2 → v0.3은 변환 불필요)
-uv run character-qa-report --char-dir data/creator_provided/hoplon_doha --out docs/pilot/dataset_report.md  # 커버리지·본문 길이 보고 (판정 없음)
-uv run character-qa-evaluate --char-dir data/creator_provided/hoplon_doha --run-id RUN-ID [--dry-run]  # 결정적 검사 실행 (결과 PENDING, 덮어쓰기 안 함)
-uv run character-qa-judge --char-dir data/creator_provided/hoplon_doha --run-id RUN-ID --dry-run [--provider anthropic]  # 의미 평가 (mock / 실제 API, 결과 PENDING)
-uv run character-qa-experiment freeze-labels EXP_DIR --char-dir CHAR_DIR   # 인간 레이블 확정 스냅샷
-uv run character-qa-experiment compare EXP_DIR --judge-run RUN_DIR      # 인간·LLM 비교
-uv run character-qa-freeze --freeze-id F-001 --char-dir data/creator_provided/hoplon_doha --groups data/creator_provided/hoplon_doha/dataset/chat_groups.json --out data/freezes/F-001.json  # 데이터셋 동결 (아직 실행 안 함)
-uv run character-qa-register-prompt --id ... --character ... --version ... --prompt-dir ... --component 'ID|TYPE|TITLE|PATH'  # 실제 적용 프롬프트 원문 보존
+uv sync                      # Python 3.12, pydantic, pytest
+uv sync --extra llm          # 실제 LLM Judge를 쓸 때 (anthropic SDK)
+uv run pytest                # 전체 테스트
 ```
 
-```python
-from character_qa.registry import load_registry
-from character_qa.io import load_fixture
-from character_qa.validation import DataBundle, validate_bundle
+| 명령 | 용도 |
+|---|---|
+| `character-qa-report --char-dir data/creator_provided/hoplon_doha --out docs/pilot/dataset_report.md` | 데이터셋 커버리지·본문 길이 보고 (판정 없음) |
+| `character-qa-evaluate --char-dir ... --run-id RUN [--dry-run]` | 결정적 검사. 결과는 PENDING이며 덮어쓰지 않음 |
+| `character-qa-judge --char-dir ... --run-id RUN --dry-run [--provider anthropic]` | 의미 평가. 기본은 mock이고 dry-run은 비용 추정만 함 |
+| `character-qa-judge ... --provider anthropic --confirm-real --max-requests N --max-cost-usd X [--prior-run DIR]` | 실제 API 평가. 요청 수·비용 상한 적용, `--prior-run`이면 실험 누적 상한 |
+| `character-qa-experiment select-units ...` | 사전 확정 규칙(`unit-selection-1`)으로 평가 단위 선정 (구조만 사용, 시드 고정) |
+| `character-qa-experiment freeze-labels EXP_DIR --char-dir ...` | 인간 레이블 동결 (Judge 실행 전) |
+| `character-qa-experiment compare EXP_DIR --judge-run RUN_DIR` | 인간·LLM 판정 비교 |
+| `character-qa-freeze ...` | 데이터셋 동결 매니페스트 (Gold/PENDING 분리, 채팅 그룹 단위 분할) |
+| `character-qa-register-prompt ...` | 실제 적용 프롬프트 원문 보존 |
+| `character-qa-export-schemas --out docs/schema` | JSON Schema 재생성 (커밋본과 다르면 테스트 실패) |
+| `character-qa-migrate ...` | 데이터 마이그레이션 (v0.1 → v0.2) |
 
-registry = load_registry()                             # 10 도메인 / 63 지표
-fixture = load_fixture("data/synthetic/hoplon_doha")   # schema v0.2 / v0.3
-issues = validate_bundle(DataBundle.from_fixture(fixture), registry)
+모든 명령은 `uv run`으로 실행합니다.
 
-# 결함 상태 전이: 허용되지 않은 전이는 DefectTransitionError
-defect = defect.transition("IN_PROGRESS", at)
-```
+**API 키:**
+- `ANTHROPIC_API_KEY` 환경 변수로만 읽습니다. 코드나 로그에 남기지 않습니다.
+- 실제 호출에는 `--confirm-real`과 상한 지정이 필요합니다.
+
+## 설계 원칙
+
+- **결과는 잠정이다.** 엔진·LLM·QA가 만든 결과는 모두 PENDING입니다. 합성 데이터의 기대 라벨은 Gold가 아닙니다.
+- **덮어쓰지 않는다.**
+  - 원본 로그, 정규화 세션, 실행 결과, 동결 스냅샷은 고치지 않습니다.
+  - 판정이 바뀌면 재검토 기록(`reviews/RR-NNN.json`)과 새 결과로 대체합니다. 테스트가 파일 해시를 고정합니다.
+- **추정하지 않는다.**
+  - 확인되지 않은 플랫폼 모드, 작성 주체, 프롬프트 버전은 UNKNOWN으로 둡니다. 판단 근거가 부족하면 UNDETERMINED입니다.
+  - 창작자가 확인한 사실은 세션을 고치지 않고 확인 맥락 오버레이(`context/*.context.json`)에 둡니다.
+  - 오버레이는 CONFIRMED와 INFERRED를 나누고, Judge에는 CONFIRMED만 보냅니다.
+- **오류를 구분한다.** 다음 세 가지는 따로 집계하며, 캐릭터 품질 결함이 아닙니다.
+  - API 오류
+  - 출력 검증 실패
+  - 예산 중단
+- **불일치를 모델 오류로 단정하지 않는다.** 인간·LLM 불일치는 기준 모호성, 맥락 부족, 명세 부족, 인간 판정 오류 가능성까지 함께 검토합니다.
+- **독립성:**
+  - 기준 개선에 쓴 데이터는 독립 테스트로 쓰지 않습니다.
+  - 독립 실험 전에 가이드·프롬프트·코드를 해시로 동결합니다(`experiments/EXP-02/criteria_freeze.json`).
+  - 인간 레이블은 Judge 실행 전에 동결하고 Judge에 제공하지 않습니다.
+- **규칙 확정 수준:** CORE 규칙만 FAIL/PARTIAL의 근거가 됩니다. RECONSTRUCTED / PROPOSED / OPEN 규칙은 위반 근거가 아닙니다.
+- **작품별 규칙의 범위:** HOPLON 고유 기준(가이드 §7)은 HOPLON 세션의 프롬프트에만 들어가고, 범용 기준으로 일반화하지 않습니다.
+
+데이터 모델의 세부 규칙(명세 참조, 평가 단위와 증거 범위, 결함 상태 전이, 경험 평가)은 [docs/architecture/data_model.md](docs/architecture/data_model.md)에 있습니다.
 
 ## 구조
 
 ```
-CHARACTER_QA_*_v0.1.*        원본 기준 문서 (보존, 수정 금지)
-MASTER_CREATION_STANDARD_v1.5.md  상위 제작 표준 (v1.4는 이전 판 보존)
-configs/metric_registry.json 레지스트리 사본 (로더 기본 경로)
-configs/creation_standard/   제작 표준 → 지표 추적표
-docs/standards/              제작 표준 반영 기록
-docs/specification/          평가 명세 사본
-docs/architecture/           data_model.md (모델·설계 결정), open_items.md (미확정·부채·진입 조건)
-docs/CHANGELOG.md            스키마 변경 이력, 하위 호환성, 마이그레이션
-docs/schema/                 내보낸 JSON Schema (11개)
+CHARACTER_QA_EVALUATION_SPEC_v0.1.md   평가 명세 원본 (보존)
+CHARACTER_QA_METRIC_REGISTRY_v0.1.json 지표 레지스트리 원본 (보존)
+MASTER_CREATION_STANDARD_v1.5.md       상위 제작 표준 (v1.4 보존)
+HOPLON_MASTER_SETTING_v1.0.md          HOPLON 설정집
+configs/
+  metric_registry.json                 레지스트리 사본 (로더 기본 경로)
+  judge/metric_support.json            Judge 지원 지표와 가이드 절 연결 (작품별 절 포함)
+  judge/pricing.json                   비용 추정용 단가
 src/character_qa/
-  schemas/                   Pydantic 모델 + Enum + 단일 객체 검증
-    expression.py            결정적 규칙 표현 (condition / assertion, 연산자 11개)
-    defect.py                결함 + 상태 전이
-  registry/                  지표 레지스트리 로더
-  validation/                다중 객체 참조 무결성 검증
-  migration.py               v0.1 → v0.2 명시적 마이그레이션
-  tracking.py                지속 모드(상태창 ON/OFF) 상태 추적
-  prompt_registry.py         실제 적용 프롬프트 원문 보존
-  reporting.py               데이터셋 로드·커버리지·본문 길이·검토 대기열 보고 (재검토 적용 현재 기준)
-  regex_safe.py              google-re2 정규식 (지원하지 않는 패턴은 오류, Python re 대체 없음)
-  engine/                    결정적 평가 엔진: semantics(3값 논리) / annotations / state / features / executor / cli
-  judge/                     LLM-as-a-Judge: provider(Mock·Anthropic) / prompt / output 검증 / runner / D·S compare / cli
-  freeze.py                  데이터셋 동결 매니페스트 (Gold/PENDING 분리, 채팅 그룹 단위 분할)
-  io.py                      JSON / JSONL 입출력, fixture 로더
-data/synthetic/hoplon_doha/  SYNTHETIC fixture v0.2 (6개 시나리오, 기대 라벨 8건)
-data/synthetic/engine_mvp/   SYNTHETIC fixture v0.3: 엔진 D01~D05 (세션 6개, 기대 라벨 63건)
-data/creator_provided/       창작자 제공 실제 로그 (raw/normalized 분리, 잠정 평가·결함), 결정 기록, 명세 버전, 프롬프트
-data/sources/                원본 소스 등록부(sha256), 설정집↔명세 대응표
-docs/pilot/                  파일럿 검토 보고
-docs/annotation/             평가자 가이드 초안
-docs/architecture/proposals/ 미반영 스키마 개선안
-data/migrations/             마이그레이션 설정 파일
-tests/data/legacy_v0_1/      v0.1 fixture 보존본 (마이그레이션 테스트 입력)
-tests/                       schemas / registry / validation / expression / defect_lifecycle / migration / creator_data(_0002) / creation_standard_map / version_tracking / dataset_reporting / freeze / engine / judge
+  schemas/                             Pydantic 모델, Enum, 단일 객체 검증, 결정적 규칙 표현
+  registry/                            지표 레지스트리 로더
+  validation/                          참조 무결성 검증
+  engine/                              결정적 평가 엔진
+  judge/                               LLM Judge: prompt / output 검증 / runner / provider(Mock·Anthropic)
+                                       / context(확인 맥락) / selection(단위 선정) / experiment / cli
+  reporting.py                         데이터셋 로드, 재검토 적용 현재 기준, 보고
+  freeze.py                            데이터셋 동결
+  prompt_registry.py                   적용 프롬프트 원문 보존
+data/
+  creator_provided/hoplon_doha/
+    sessions/<id>/raw, normalized      원본과 정규화 세션
+    evaluations/, defects/, reviews/   잠정 결과·결함, 재검토 기록 RR-001~RR-010
+    annotations/, context/             엔진 주석, 창작자 확인 맥락
+    decisions/creator_decisions.md     창작자 결정 기록 (추가 전용)
+    specification/                     명세 버전 (creator-r1, v1.2-d1~d6)
+    experiments/EXP-01/                실험 정의, 인간 레이블(동결), Judge 실행 run1·run2·run3-refined
+    experiments/EXP-02/                독립 실험 기준 동결 기록
+  synthetic/                           합성 fixture (SYNTHETIC, 실제 로그 아님)
+  sources/source_registry.json         원본·가이드·결정 기록 등록부 (sha256)
+  _templates/                          로그 등록 양식
+docs/
+  annotation/                          평가자 가이드와 이전 판
+  architecture/                        데이터 모델, 엔진, Judge, 버전 추적, 미결 항목
+  collection/                          로그 수집·등록 절차와 양식
+  pilot/                               검토·실험 보고서
+  CHANGELOG.md                         변경 이력
+tests/                                 단위·통합 테스트 (해시 고정, 동결 확인 포함)
 ```
 
-## 핵심 규칙 요약
+## 데이터에 대해
 
-- **명세 참조:** 명세는 전역 고유 `specification_id`로 참조하고, 규칙 키는 `(rule_id, specification_id)`입니다. `specification_id`가 없는 테스트 케이스는 공통 테스트입니다.
-- **평가 단위와 증거 범위:** 평가 단위는 `scope` + `target_range`이고, 증거 범위는 `Evidence.message_ids` / `reference_range`로 따로 기록합니다. scope는 지표 단위와 정확히 일치해야 합니다.
-- **경험 평가:** E 결과는 `verdict=null`에 1~5점으로 기록하며, D/S 결과와는 별도 레코드입니다.
-- **결정적 평가:** DETERMINISTIC 결과는 `deterministic` 검사를 가진 규칙을 참조해야 합니다.
-- **결함 상태:** OPEN → IN_PROGRESS → FIXED → RETEST → CLOSED 순서이고, 재검증 실패 시 IN_PROGRESS로 돌아갑니다. CLOSED에는 실제 재검증 PASS 평가가 필요합니다.
-- **추정 원인:** 증거와 분리해 `RootCauseHypothesis`에만 기록합니다. CONFIRMED 상태는 없습니다.
-- **규칙 확정 수준:** CORE 규칙만 FAIL/PARTIAL의 근거가 됩니다. RECONSTRUCTED / PROPOSED / OPEN은 창작자 승인 전에는 위반 근거가 아닙니다.
-- **버전:** 세션은 당시 명세와 실제 적용 프롬프트를 따로 참조합니다. 모르는 프롬프트 버전은 null로 둡니다. 새 규칙을 과거 평가에 소급하지 않습니다.
+- `data/creator_provided/`는 창작자가 제공한 **실제 테스트 대화**입니다. 원문 그대로 보존합니다.
+- `data/synthetic/`는 모두 **합성 데이터**입니다. 실제 사용자 로그나 모델 출력이 아니며 실제 데이터 집계에 섞지 않습니다.
+- 실제 로그 등록 절차는 [docs/collection/intake_procedure.md](docs/collection/intake_procedure.md), Phase 5.3 수집 양식은 [docs/collection/phase5_3_intake_form.md](docs/collection/phase5_3_intake_form.md)에 있습니다.
 
-자세한 내용은 [docs/architecture/data_model.md](docs/architecture/data_model.md)를 보세요.
+## 주요 문서
 
-## 합성 데이터 주의
-
-`data/synthetic/`의 데이터는 모두 **SYNTHETIC**이며 실제 사용자 로그나 실제 모델 출력이 아닙니다. `expected_outcomes.json`은 평가 결과가 아니라 작성자가 지정한 기대 라벨입니다. 설정 내용도 HOPLON 원본이 아닌 대용물입니다.
-
-| 세션 | 시나리오 | 기대 |
-|---|---|---|
-| syn-s01 | 정상 RP + 상태창 | PRS-02 PASS |
-| syn-s02 | 상태창 누락 | PRS-02 FAIL |
-| syn-s03 | `!개인기록` 정상 처리 | INS-01 PASS, INS-03 PASS |
-| syn-s04 | `!커뮤니티` 후 RP 재개 실패 | INS-05 FAIL |
-| syn-s05 | 네 번째 속성 임의 생성 | CAP-04 FAIL |
-| syn-s06 | 유저 행동·감정 대필 | AGN-02 FAIL, AGN-03 FAIL |
+- 평가 명세 사본: [docs/specification/](docs/specification/)
+- 평가자 가이드: [docs/annotation/annotation_guideline.md](docs/annotation/annotation_guideline.md)
+- 설계:
+  - [데이터 모델](docs/architecture/data_model.md)
+  - [엔진](docs/architecture/engine.md)
+  - [LLM Judge](docs/architecture/judge.md)
+  - [버전 추적](docs/architecture/version_tracking.md)
+  - [미결 항목](docs/architecture/open_items.md)
+- 제작 표준과 지표 대응: [docs/standards/creation_standard_v1.5.md](docs/standards/creation_standard_v1.5.md)
+- 데이터셋 보고 (자동 생성): [docs/pilot/dataset_report.md](docs/pilot/dataset_report.md)
+- 변경 이력: [docs/CHANGELOG.md](docs/CHANGELOG.md)
